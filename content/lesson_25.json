@@ -1,0 +1,133 @@
+{
+  "id": "25",
+  "title": "Lesson 25: Geometric and Continuous Puzzles",
+  "lesson_title": "Geometric and Continuous Puzzles",
+  "objectives": [
+    "Solve the broken-stick triangle and longest-piece problems",
+    "Work Buffon's needle, chords, and the meeting problem",
+    "Understand Bertrand's paradox and the need to specify sampling",
+    "Compute geometric probabilities on lines, squares, disks, and circles"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-25-001",
+      "front": "A stick of length 1 is broken at two independent uniform points. What is the probability the three pieces can form a triangle?",
+      "back": "<b>Intuition</b>: a triangle needs every piece shorter than 1/2; if any piece is at least half the stick it is too long for the other two to close.<br><br><b>Setup</b>: cuts \\( x, y \\sim \\text{Uniform}(0,1) \\); the pieces are \\( \\min(x,y) \\), \\( |x-y| \\), and \\( 1-\\max(x,y) \\).<br><br><b>Solution</b>: requiring all three pieces below 1/2 carves out a region of area \\( 1/4 \\) in the unit square.<br><br><b>Answer</b>: \\( 1/4 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nxy = np.sort(rng.random((4_000_000, 2)), axis=1)\np1 = xy[:, 0]; p2 = xy[:, 1] - xy[:, 0]; p3 = 1 - xy[:, 1]\nprint(((p1 &lt; 0.5) &amp; (p2 &lt; 0.5) &amp; (p3 &lt; 0.5)).mean())  # ~0.25</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "broken-stick"
+      ]
+    },
+    {
+      "uid": "probabilities-25-002",
+      "front": "Buffon's needle: a needle of length equal to the spacing between parallel floor lines is dropped at random. What is the probability it crosses a line?",
+      "back": "<b>Intuition</b>: crossing depends on the needle center's distance to the nearest line and its tilt; averaging over both brings in \\( \\pi \\).<br><br><b>Setup</b>: center distance \\( y \\sim \\text{Uniform}(0, 1/2) \\) to the nearest line, angle \\( \\theta \\sim \\text{Uniform}(0, \\pi) \\); it crosses iff \\( y \\le \\tfrac12 \\sin\\theta \\).<br><br><b>Solution</b>: \\( P = \\frac{2L}{\\pi d} = \\frac{2}{\\pi} \\) for needle length \\( L = \\) spacing \\( d \\).<br><br><b>Answer</b>: \\( 2/\\pi \\approx 0.637 \\); dropping needles even lets you estimate \\( \\pi \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\ny = rng.random(N) * 0.5\ntheta = rng.random(N) * np.pi\nprint((y &lt;= 0.5 * np.sin(theta)).mean())  # ~0.637</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "buffon-needle"
+      ]
+    },
+    {
+      "uid": "probabilities-25-003",
+      "front": "You draw two chords of a circle by picking four random points and joining them in two fixed pairs. What is the probability the chords intersect inside the circle?",
+      "back": "<b>Intuition</b>: four points can be joined into chords three ways, and only one of the three pairings makes the chords cross.<br><br><b>Setup</b>: with a fixed pairing, the chords cross iff the four points alternate around the circle.<br><br><b>Solution</b>: exactly one of the three pairings is the crossing one, so \\( P = 1/3 \\).<br><br><b>Answer</b>: \\( 1/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nang = rng.random((4_000_000, 4))   # positions around the circle\na = np.minimum(ang[:, 0], ang[:, 1]); b = np.maximum(ang[:, 0], ang[:, 1])\nc_in = (ang[:, 2] &gt; a) &amp; (ang[:, 2] &lt; b)\nd_in = (ang[:, 3] &gt; a) &amp; (ang[:, 3] &lt; b)\nprint((c_in ^ d_in).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-004",
+      "front": "Two people each arrive at a uniformly random time between noon and 1pm and wait 15 minutes for the other. What is the probability they meet?",
+      "back": "<b>Intuition</b>: plot both arrival times in a 60-by-60 square; they meet in the diagonal band where their times are within 15 minutes.<br><br><b>Setup</b>: they meet iff \\( |X - Y| \\le 15 \\) with \\( X, Y \\sim \\text{Uniform}(0, 60) \\).<br><br><b>Solution</b>: the non-meeting region is two corner triangles of total area \\( (45)^2 \\), so \\( P(\\text{meet}) = 1 - (45/60)^2 = 0.4375 \\).<br><br><b>Answer</b>: \\( 0.4375 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nt = rng.random((4_000_000, 2)) * 60\nprint((np.abs(t[:, 0] - t[:, 1]) &lt;= 15).mean())  # ~0.4375</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "meeting-problem"
+      ]
+    },
+    {
+      "uid": "probabilities-25-005",
+      "front": "Bertrand's paradox: what is the probability a 'random' chord of a circle is longer than the side of the inscribed equilateral triangle?",
+      "back": "<b>Intuition</b>: the answer depends entirely on what 'random chord' means; different natural sampling methods give different probabilities, so the question is ill-posed.<br><br><b>Three methods</b>:<ul><li>Random endpoints on the circle: \\( P = 1/3 \\).</li><li>Random midpoint uniform in the disk: \\( P = 1/4 \\).</li><li>Random distance from the center (uniform radius): \\( P = 1/2 \\).</li></ul><b>Answer</b>: there is no single answer; it is \\( 1/3 \\), \\( 1/4 \\), or \\( 1/2 \\) depending on the model.<br><br><b>Lesson</b>: always pin down the sampling mechanism before computing a continuous probability.",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "bertrand-paradox"
+      ]
+    },
+    {
+      "uid": "probabilities-25-006",
+      "front": "You break a stick at a single uniform random point. What is the probability the longer piece is at least twice the shorter?",
+      "back": "<b>Intuition</b>: the longer piece is at least twice the shorter exactly when the break lands in the outer thirds of the stick.<br><br><b>Setup</b>: break at \\( x \\sim \\text{Uniform}(0,1) \\); the shorter piece is at most \\( 1/3 \\) iff \\( x \\lt 1/3 \\) or \\( x \\gt 2/3 \\).<br><br><b>Solution</b>: \\( P = 1/3 + 1/3 = 2/3 \\).<br><br><b>Answer</b>: \\( 2/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.random(4_000_000)\nlonger = np.maximum(x, 1 - x); shorter = np.minimum(x, 1 - x)\nprint((longer &gt;= 2 * shorter).mean())  # ~0.667</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "broken-stick"
+      ]
+    },
+    {
+      "uid": "probabilities-25-007",
+      "front": "What is the expected distance between two independent uniform points on the interval [0,1]?",
+      "back": "<b>Intuition</b>: two random points are usually a moderate fraction of the interval apart, noticeably less than half.<br><br><b>Setup</b>: \\( E[|X - Y|] = \\int_0^1\\!\\int_0^1 |x - y|\\,dx\\,dy \\).<br><br><b>Solution</b>: the integral evaluates to \\( 1/3 \\).<br><br><b>Answer</b>: \\( 1/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nu = rng.random((4_000_000, 2))\nprint(np.abs(u[:, 0] - u[:, 1]).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-008",
+      "front": "What is the expected distance between two independent uniform points in the unit square?",
+      "back": "<b>Intuition</b>: distances in 2D run a bit longer relative to the side than in 1D; the exact value is a known constant.<br><br><b>Setup</b>: average the Euclidean distance over two uniform points in \\( [0,1]^2 \\).<br><br><b>Solution</b>: the exact value is \\( \\frac{2 + \\sqrt{2} + 5\\ln(1+\\sqrt{2})}{15} \\approx 0.5214 \\).<br><br><b>Answer</b>: about \\( 0.5214 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\np = rng.random((4_000_000, 4))\nd = np.hypot(p[:, 0] - p[:, 2], p[:, 1] - p[:, 3])\nprint(d.mean())  # ~0.5214</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-009",
+      "front": "A point is chosen uniformly at random inside a disk. What is the probability it lies within half the radius of the center?",
+      "back": "<b>Intuition</b>: uniform-by-area means probability scales with area, not radius, and area grows as the square of the radius.<br><br><b>Setup</b>: \\( P(\\text{within radius } r) = \\frac{\\pi r^2}{\\pi R^2} = (r/R)^2 \\).<br><br><b>Solution</b>: with \\( r/R = 1/2 \\), \\( P = (1/2)^2 = 1/4 \\).<br><br><b>Answer</b>: \\( 1/4 \\). Uniform-by-area makes the radius have CDF \\( r^2 \\), so half the points lie beyond \\( r = 1/\\sqrt{2} \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nr = np.sqrt(rng.random(4_000_000))   # radius of a uniform point in the disk\nprint((r &lt; 0.5).mean())  # ~0.25</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-010",
+      "front": "Three points are placed uniformly at random on a circle. What is the probability they all lie within some semicircle?",
+      "back": "<b>Intuition</b>: fix one point; the event holds iff the other two both fall in the half-circle running one way from it, and there are three symmetric ways to anchor this.<br><br><b>Setup</b>: for \\( n \\) points, \\( P(\\text{all in some semicircle}) = \\frac{n}{2^{n-1}} \\).<br><br><b>Solution</b>: for \\( n = 3 \\), \\( P = \\frac{3}{4} \\).<br><br><b>Answer</b>: \\( 3/4 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\na = np.sort(rng.random((4_000_000, 3)), axis=1)\ngaps = np.diff(a, axis=1)\nmaxgap = np.maximum(gaps.max(1), 1 - a[:, 2] + a[:, 0])\nprint((maxgap &gt;= 0.5).mean())  # ~0.75</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-011",
+      "front": "Three points are placed uniformly at random on a circle. What is the probability the triangle they form contains the center?",
+      "back": "<b>Intuition</b>: the triangle contains the center exactly when the three points do not all fit inside a semicircle, so it is the complement of the semicircle event.<br><br><b>Setup</b>: \\( P(\\text{contains center}) = 1 - P(\\text{all in a semicircle}) = 1 - \\frac{3}{4} \\).<br><br><b>Solution</b>: \\( 1/4 \\).<br><br><b>Answer</b>: \\( 1/4 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\na = np.sort(rng.random((4_000_000, 3)), axis=1)\ngaps = np.diff(a, axis=1)\nmaxgap = np.maximum(gaps.max(1), 1 - a[:, 2] + a[:, 0])\nprint((maxgap &lt; 0.5).mean())  # ~0.25</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-25-012",
+      "front": "A stick is broken at two independent uniform points into three pieces. What is the expected length of the longest piece?",
+      "back": "<b>Intuition</b>: the longest of three random pieces runs well over the equal share of 1/3; the expected ordered lengths follow a neat harmonic pattern.<br><br><b>Setup</b>: the ordered expected lengths are \\( 1/9 \\), \\( 5/18 \\), and \\( 11/18 \\).<br><br><b>Solution</b>: the longest has expected length \\( \\frac{1}{3}\\left(1 + \\frac12 + \\frac13\\right) = \\frac{11}{18} \\).<br><br><b>Answer</b>: \\( 11/18 \\approx 0.611 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nxy = np.sort(rng.random((4_000_000, 2)), axis=1)\npieces = np.stack([xy[:, 0], xy[:, 1] - xy[:, 0], 1 - xy[:, 1]], axis=1)\nprint(pieces.max(1).mean())  # ~0.611</code></pre>",
+      "tags": [
+        "ch25",
+        "puzzles",
+        "broken-stick"
+      ]
+    }
+  ]
+}

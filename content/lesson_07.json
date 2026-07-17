@@ -1,0 +1,143 @@
+{
+  "id": "07",
+  "title": "Lesson 07: The Expectation Toolbox",
+  "lesson_title": "The Expectation Toolbox",
+  "objectives": [
+    "Compute and reason with conditional expectation E[X|Y]",
+    "Apply the tower property and the law of total variance",
+    "Use the tail-sum formula and first-step analysis",
+    "Leverage linearity of expectation for dependent sums"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-07-001",
+      "front": "What is the conditional expectation \\( E[X \\mid Y = y] \\)?",
+      "back": "<b>Intuition</b>: it is the average of \\( X \\), but computed only within the slice of the world where \\( Y = y \\).<br><br><b>Definition</b>: \\( E[X \\mid Y = y] = \\sum_x x\\,P(X = x \\mid Y = y) \\), with an integral in the continuous case.<br><br><b>Example</b>: the expected die value given that it is even is \\( (2+4+6)/3 = 4 \\).<br><br><b>Why it matters</b>: conditioning first and averaging later is how you break a hard expectation into manageable cases.",
+      "tags": [
+        "ch07",
+        "conditional-expectation",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-07-002",
+      "front": "Why is \\( E[X \\mid Y] \\) itself a random variable, not a fixed number?",
+      "back": "<b>Intuition</b>: before you know \\( Y \\), the conditional average is unknown; it becomes a specific number only once \\( Y \\) is revealed.<br><br><b>Meaning</b>: \\( E[X \\mid Y] \\) is a function of \\( Y \\), taking the value \\( E[X \\mid Y = y] \\) when \\( Y = y \\), so it inherits randomness from \\( Y \\).<br><br><b>Example</b>: roll \\( Y \\), and \\( E[X \\mid Y] \\) is whatever the average of \\( X \\) is for that outcome.<br><br><b>Why it matters</b>: treating it as a random variable is what lets you take its own expectation and variance in the tower and total-variance laws.",
+      "tags": [
+        "ch07",
+        "conditional-expectation",
+        "random-variable"
+      ]
+    },
+    {
+      "uid": "probabilities-07-003",
+      "front": "What is the tower property (law of total expectation), and why is it useful?",
+      "back": "<b>Intuition</b>: to average \\( X \\), first average it within each case, then average those case-averages, weighting by how likely each case is.<br><br><b>Formula</b>: \\( E[X] = E[E[X \\mid Y]] = \\sum_y E[X \\mid Y = y]\\,P(Y = y) \\).<br><br><b>Example</b>: roll \\( N \\) on a die, then sum \\( N \\) dice; \\( E[\\text{sum}] = E[3.5\\,N] = 3.5 \\times 3.5 = 12.25 \\).<br><br><b>Why it matters</b>: it is the main tool for multi-stage experiments, where the first stage sets the conditions for the second.",
+      "tags": [
+        "ch07",
+        "conditional-expectation",
+        "tower-property"
+      ]
+    },
+    {
+      "uid": "probabilities-07-004",
+      "front": "What is the law of total variance, and what do its two terms mean?",
+      "back": "<b>Intuition</b>: total spread has two sources, the spread left within each group plus the spread between the group averages.<br><br><b>Formula</b>: \\( \\text{Var}(X) = E[\\text{Var}(X \\mid Y)] + \\text{Var}(E[X \\mid Y]) \\), the within-group term plus the between-group term.<br><br><b>Example</b>: if a coin decides whether you roll one die or two, part of the variance is the roll randomness (within), part is the gap between the two expected totals (between).<br><br><b>Why it matters</b>: it splits uncertainty into explained (between) and unexplained (within), the same idea as ANOVA and the bias-variance decomposition.",
+      "tags": [
+        "ch07",
+        "conditional-expectation",
+        "total-variance"
+      ]
+    },
+    {
+      "uid": "probabilities-07-005",
+      "front": "How can you compute \\( E[X] \\) for a non-negative integer variable by summing tail probabilities?",
+      "back": "<b>Intuition</b>: instead of weighting each value by its probability, count how many thresholds the variable clears.<br><br><b>Formula</b>: for \\( X \\) taking values \\( 0, 1, 2, \\dots \\), \\( E[X] = \\sum_{k=1}^{\\infty} P(X \\ge k) \\).<br><br><b>Why it works</b>: \\( X = \\sum_{k \\ge 1} \\mathbf{1}_{X \\ge k} \\), and then you take expectations.<br><br><b>Why it matters</b>: it makes maxima and waiting times easy, because their tail probabilities are often simpler than their PMFs.",
+      "tags": [
+        "ch07",
+        "expectation",
+        "tail-sum"
+      ]
+    },
+    {
+      "uid": "probabilities-07-006",
+      "front": "What is first-step analysis for computing an expected waiting time?",
+      "back": "<b>Intuition</b>: condition on what happens on the very first step, then express the remaining expected wait in terms of itself.<br><br><b>Method</b>: write \\( E = 1 + \\sum_{\\text{outcomes}} P(\\text{outcome}) \\cdot E[\\text{remaining} \\mid \\text{outcome}] \\) and solve for \\( E \\).<br><br><b>Example</b>: expected flips to the first head, \\( E = 1 + \\tfrac12(0) + \\tfrac12 E \\), giving \\( E = 2 \\).<br><br><b>Why it matters</b>: it turns waiting-time and random-walk problems into small solvable equations, with no infinite sums.",
+      "tags": [
+        "ch07",
+        "expectation",
+        "first-step-analysis"
+      ]
+    },
+    {
+      "uid": "probabilities-07-007",
+      "front": "Why does linearity of expectation let you find expected counts even when the pieces are dependent?",
+      "back": "<b>Intuition</b>: the expectation of a sum is the sum of expectations, period, regardless of any correlation between the terms.<br><br><b>Consequence</b>: to count expected occurrences, add each event's probability using indicators, ignoring how the events interact.<br><br><b>Example</b>: the expected number of fixed points of a random permutation, or of adjacent equal cards in a shuffle, fall out immediately.<br><br><b>Contrast</b>: variance does not enjoy this freedom, since \\( \\text{Var}(X+Y) \\) needs the covariance.<br><br><b>Why it matters</b>: it is the most leverage-per-effort tool in the subject.",
+      "tags": [
+        "ch07",
+        "expectation",
+        "linearity"
+      ]
+    },
+    {
+      "uid": "probabilities-07-008",
+      "front": "What does expectation tell you about a fair price, and what is its main limitation?",
+      "back": "<b>Intuition</b>: the expected value is the break-even price of a gamble; pay less and it is favorable on average, pay more and it is not.<br><br><b>Use</b>: expected value ranks decisions by long-run average payoff.<br><br><b>Limitation</b>: it ignores risk and higher moments. The St. Petersburg game has infinite expected payoff, yet no one would pay much, because variance and utility matter.<br><br><b>Why it matters</b>: expectation is the first summary to compute, but variance and utility are needed before acting on it.",
+      "tags": [
+        "ch07",
+        "expectation",
+        "decision-making"
+      ]
+    },
+    {
+      "uid": "probabilities-07-009",
+      "front": "On a fair coin, what is the expected number of flips to get the first head?",
+      "back": "<b>Intuition</b>: condition on the first flip; a head ends it immediately, a tail restarts the same wait after one wasted flip.<br><br><b>Setup</b> (first-step analysis): \\( E = 1 + \\tfrac12(0) + \\tfrac12 E \\).<br><br><b>Solution</b>: \\( \\tfrac12 E = 1 \\Rightarrow E = 2 \\), consistent with a geometric variable of success probability \\( p \\) having mean \\( 1/p = 2 \\).<br><br><b>Answer</b>: \\( 2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.geometric(0.5, 2_000_000).mean())  # ~2.0</code></pre>",
+      "tags": [
+        "ch07",
+        "exercises",
+        "first-step-analysis"
+      ]
+    },
+    {
+      "uid": "probabilities-07-010",
+      "front": "You roll a fair die to get a number \\( N \\), then roll \\( N \\) dice and add them up. What is the expected total?",
+      "back": "<b>Intuition</b>: average over the inner dice first (each averages 3.5), then average over how many there are.<br><br><b>Setup</b> (tower property): \\( E[\\text{total}] = E\\big[E[\\text{total} \\mid N]\\big] = E[3.5\\,N] \\).<br><br><b>Solution</b>: \\( 3.5 \\times E[N] = 3.5 \\times 3.5 = 12.25 \\).<br><br><b>Answer</b>: \\( 12.25 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nn = rng.integers(1, 7, N)\ndice = rng.integers(1, 7, (N, 6))\ntotal = (dice * (np.arange(6) &lt; n[:, None])).sum(1)\nprint(total.mean())  # ~12.25</code></pre>",
+      "tags": [
+        "ch07",
+        "exercises",
+        "tower-property"
+      ]
+    },
+    {
+      "uid": "probabilities-07-011",
+      "front": "You draw \\( p \\) uniformly from \\( [0,1] \\), then flip a coin that lands heads with probability \\( p \\). What is the probability of heads?",
+      "back": "<b>Intuition</b>: average the heads chance over all equally likely biases; the average bias is \\( 1/2 \\).<br><br><b>Setup</b> (total expectation): \\( P(\\text{heads}) = E[\\,P(\\text{heads} \\mid p)\\,] = E[p] \\).<br><br><b>Solution</b>: \\( E[p] = \\int_0^1 p\\,dp = 1/2 \\).<br><br><b>Answer</b>: \\( 1/2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\np = rng.random(N)\nprint((rng.random(N) &lt; p).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch07",
+        "exercises",
+        "total-expectation"
+      ]
+    },
+    {
+      "uid": "probabilities-07-012",
+      "front": "What is the expected value of the maximum of two fair dice?",
+      "back": "<b>Intuition</b>: the max leans high; use the tail-sum formula, since \\( P(\\max \\ge k) \\) is easy to write.<br><br><b>Setup</b>: \\( P(\\max \\ge k) = 1 - P(\\text{both} \\lt k) = 1 - \\left(\\frac{k-1}{6}\\right)^2 \\) for \\( k = 1, \\dots, 6 \\).<br><br><b>Solution</b>: \\( E[\\max] = \\sum_{k=1}^{6} \\left[1 - \\left(\\tfrac{k-1}{6}\\right)^2\\right] = \\frac{161}{36} \\approx 4.47 \\).<br><br><b>Answer</b>: \\( 161/36 \\approx 4.47 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (2_000_000, 2))\nprint(d.max(axis=1).mean())  # ~4.47</code></pre>",
+      "tags": [
+        "ch07",
+        "exercises",
+        "tail-sum"
+      ]
+    },
+    {
+      "uid": "probabilities-07-013",
+      "front": "Flip a fair coin: on heads you roll one die and record it; on tails you roll two dice and record their sum. Find the mean and variance of the recorded value.",
+      "back": "<b>Intuition</b>: split by the coin. The mean is a simple average of the two case means; the variance adds within-case spread to between-case spread.<br><br><b>Setup</b>: \\( E[X \\mid H] = 3.5,\\ \\text{Var}(X \\mid H) = 35/12 \\); \\( E[X \\mid T] = 7,\\ \\text{Var}(X \\mid T) = 35/6 \\).<br><br><b>Solution</b>: \\( E[X] = \\tfrac12(3.5) + \\tfrac12(7) = 5.25 \\). By total variance, \\( \\text{Var}(X) = \\tfrac12\\!\\left(\\tfrac{35}{12} + \\tfrac{35}{6}\\right) + \\tfrac{(7-5.25)^2 + (3.5-5.25)^2}{2} = 4.375 + 3.0625 = 7.4375 \\).<br><br><b>Answer</b>: \\( E[X] = 5.25 \\), \\( \\text{Var}(X) = 7.4375 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nheads = rng.random(N) &lt; 0.5\nd2 = rng.integers(1, 7, (N, 2))\nX = np.where(heads, d2[:, 0], d2.sum(1))\nprint(X.mean(), X.var())  # ~5.25, ~7.44</code></pre>",
+      "tags": [
+        "ch07",
+        "exercises",
+        "total-variance"
+      ]
+    }
+  ]
+}

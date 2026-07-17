@@ -1,0 +1,153 @@
+{
+  "id": "02",
+  "title": "Lesson 02: Counting and Combinatorics",
+  "lesson_title": "Counting and Combinatorics",
+  "objectives": [
+    "Apply the multiplication rule, permutations, and combinations",
+    "Choose the right formula across the four sampling cases",
+    "Use stars and bars and multinomial counts",
+    "Count with inclusion-exclusion"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-02-001",
+      "front": "What is the multiplication (product) rule for counting?",
+      "back": "<b>Intuition</b>: if you build an outcome through a sequence of choices, multiply the number of options available at each step.<br><br><b>Rule</b>: if step 1 has \\( m \\) options and step 2 has \\( n \\) options regardless of the first choice, there are \\( m \\times n \\) combined outcomes.<br><br><b>Examples</b>: 3 shirts and 4 pants give \\( 12 \\) outfits; a 4-digit PIN has \\( 10^4 \\) possibilities.<br><br><b>Why it matters</b>: it is the foundation under permutations, combinations, and nearly all probability counting.",
+      "tags": [
+        "ch02",
+        "counting",
+        "multiplication-rule"
+      ]
+    },
+    {
+      "uid": "probabilities-02-002",
+      "front": "What does a permutation count, and what is the formula?",
+      "back": "<b>Intuition</b>: permutations count arrangements where order matters, like seating people in a row or awarding distinct medals.<br><br><b>Formula</b>: ordered arrangements of \\( k \\) items chosen from \\( n \\) distinct items number \\( P(n,k) = \\frac{n!}{(n-k)!} = n(n-1)\\cdots(n-k+1) \\).<br><br><b>Example</b>: gold, silver, and bronze among 8 runners: \\( 8 \\times 7 \\times 6 = 336 \\). The special case \\( k=n \\) gives \\( n! \\) full orderings.<br><br><b>Why it matters</b>: <i>order matters</i> is the signal to use permutations rather than combinations.",
+      "tags": [
+        "ch02",
+        "counting",
+        "permutations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-003",
+      "front": "What does a combination count, and what is the formula?",
+      "back": "<b>Intuition</b>: combinations count selections where order does not matter, like choosing a committee or a hand of cards.<br><br><b>Formula</b>: \\( \\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!} \\), read aloud as n choose k.<br><br><b>Example</b>: 5-card hands from 52: \\( \\binom{52}{5} = 2{,}598{,}960 \\).<br><br><b>Why it matters</b>: whenever the arrangement inside your chosen group is irrelevant, use combinations.",
+      "tags": [
+        "ch02",
+        "counting",
+        "combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-004",
+      "front": "Why does \\( \\binom{n}{k} \\) equal \\( P(n,k) \\) divided by \\( k! \\)?",
+      "back": "<b>Intuition</b>: each unordered group of \\( k \\) items can be arranged in \\( k! \\) different orders, so ordered counting overcounts every group exactly \\( k! \\) times.<br><br><b>Relationship</b>: \\( \\binom{n}{k} = \\frac{P(n,k)}{k!} = \\frac{n!}{k!(n-k)!} \\).<br><br><b>Example</b>: picking 2 of \\( \\{A,B,C\\} \\) in order gives AB, BA, AC, CA, BC, CB (six); each pair appears twice, so \\( 6/2! = 3 \\) unordered pairs.<br><br><b>Why it matters</b>: recognizing the \\( k! \\) overcount is the key to knowing when to divide.",
+      "tags": [
+        "ch02",
+        "counting",
+        "combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-005",
+      "front": "What are the key identities of the binomial coefficient \\( \\binom{n}{k} \\)?",
+      "back": "<ul><li><b>Symmetry</b>: \\( \\binom{n}{k} = \\binom{n}{n-k} \\); choosing who is in equals choosing who is out.</li><li><b>Pascal's rule</b>: \\( \\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k} \\); condition on whether a fixed item is chosen.</li><li><b>Row sum</b>: \\( \\sum_{k=0}^n \\binom{n}{k} = 2^n \\); this counts every subset of \\( n \\) items.</li><li><b>Binomial theorem</b>: \\( (x+y)^n = \\sum_k \\binom{n}{k} x^k y^{n-k} \\).</li></ul><b>Why it matters</b>: these turn slow factorial computations into fast recursions and appear directly in the binomial distribution.",
+      "tags": [
+        "ch02",
+        "counting",
+        "binomial-coefficient"
+      ]
+    },
+    {
+      "uid": "probabilities-02-006",
+      "front": "How does counting change across the four cases of ordered vs unordered and with vs without replacement?",
+      "back": "<b>Intuition</b>: two independent toggles, whether order matters and whether items can repeat, give four formulas for drawing \\( k \\) from \\( n \\).<br><br><ul><li>Ordered, with replacement: \\( n^k \\).</li><li>Ordered, without replacement: \\( \\frac{n!}{(n-k)!} \\).</li><li>Unordered, without replacement: \\( \\binom{n}{k} \\).</li><li>Unordered, with replacement: \\( \\binom{n+k-1}{k} \\), by stars and bars.</li></ul><b>Why it matters</b>: identifying the two toggles instantly tells you which formula to use.",
+      "tags": [
+        "ch02",
+        "counting",
+        "sampling"
+      ]
+    },
+    {
+      "uid": "probabilities-02-007",
+      "front": "What does the stars and bars method count, and what is the formula?",
+      "back": "<b>Intuition</b>: to split \\( k \\) identical items among \\( n \\) groups, lay out \\( k \\) stars and insert \\( n-1 \\) bars to divide them; every star-and-bar arrangement is one allocation.<br><br><b>Formula</b>: the number of non-negative integer solutions of \\( x_1 + \\cdots + x_n = k \\) is \\( \\binom{n+k-1}{k} = \\binom{n+k-1}{n-1} \\).<br><br><b>Example</b>: distribute 10 identical candies among 4 kids: \\( \\binom{13}{3} = 286 \\).<br><br><b>Why it matters</b>: it is the go-to method for identical items into distinct bins, and equivalently for unordered sampling with replacement.",
+      "tags": [
+        "ch02",
+        "counting",
+        "stars-and-bars"
+      ]
+    },
+    {
+      "uid": "probabilities-02-008",
+      "front": "How many distinct arrangements are there when some of the items are identical?",
+      "back": "<b>Intuition</b>: if items repeat, swapping identical copies does not create a new arrangement, so you divide out those internal orderings.<br><br><b>Formula</b>: for a multiset with counts \\( n_1, n_2, \\dots \\) summing to \\( n \\), the number of distinct arrangements is \\( \\frac{n!}{n_1!\\,n_2!\\cdots} \\).<br><br><b>Example</b>: arrangements of the letters in MISSISSIPPI (1 M, 4 I, 4 S, 2 P): \\( \\frac{11!}{1!\\,4!\\,4!\\,2!} = 34{,}650 \\).<br><br><b>Why it matters</b>: it prevents overcounting whenever the objects are not all distinct.",
+      "tags": [
+        "ch02",
+        "counting",
+        "multinomial"
+      ]
+    },
+    {
+      "uid": "probabilities-02-009",
+      "front": "How many ways can 5 distinct books be arranged on a shelf, and how many arrangements keep a specific 2 of them side by side?",
+      "back": "<b>Intuition</b>: total arrangements is \\( 5! \\). To force two books together, glue them into a single block, then account for the block's internal order.<br><br><b>Setup</b>: treat the two glued books as one unit, leaving 4 units to arrange; the unit itself has \\( 2! \\) internal orders.<br><br><b>Solution</b>: total \\( = 5! = 120 \\); adjacent \\( = 4! \\times 2! = 24 \\times 2 = 48 \\).<br><br><b>Answer</b>: 120 total arrangements, of which 48 keep the pair adjacent, a fraction \\( 48/120 = 2/5 \\).<br><br><b>Note</b>: exact counts, no simulation needed.",
+      "tags": [
+        "ch02",
+        "exercises",
+        "permutations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-010",
+      "front": "A committee of 3 is chosen from 10 people. How many committees are possible, and how many include a specific person (say Alice)?",
+      "back": "<b>Intuition</b>: order does not matter, so use combinations. For committees containing Alice, fix her in and choose the rest.<br><br><b>Setup</b>: total is \\( \\binom{10}{3} \\); with Alice fixed, choose 2 more from the remaining 9.<br><br><b>Solution</b>: total \\( = \\binom{10}{3} = 120 \\); with Alice \\( = \\binom{9}{2} = 36 \\).<br><br><b>Answer</b>: 120 committees, of which 36 include Alice, a fraction \\( 36/120 = 3/10 \\) (each person sits on 3 of every 10 committees).<br><br><b>Note</b>: exact counts, no simulation needed.",
+      "tags": [
+        "ch02",
+        "exercises",
+        "combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-011",
+      "front": "Ten people sit in a random row of 10 seats. What is the probability that Alice and Bob end up next to each other?",
+      "back": "<b>Intuition</b>: glue the pair into a block and arrange it among the others.<br><br><b>Setup</b>: the block has \\( 2 \\) internal orders, leaving 9 units to arrange in \\( 9! \\) ways, out of \\( 10! \\) total seatings.<br><br><b>Solution</b>: \\( P = \\frac{2 \\times 9!}{10!} = \\frac{2}{10} = \\frac{1}{5} \\).<br><br><b>Answer</b>: \\( 1/5 = 0.2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 1_000_000\nseats = np.argsort(rng.random((M, 10)), axis=1)  # random seating per row\nposA = (seats == 0).argmax(1)\nposB = (seats == 1).argmax(1)\nprint((np.abs(posA - posB) == 1).mean())  # ~0.2</code></pre>",
+      "tags": [
+        "ch02",
+        "exercises",
+        "permutations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-012",
+      "front": "What is the probability that a random 5-card poker hand is a flush (all five cards the same suit, counting straight flushes)?",
+      "back": "<b>Intuition</b>: choose which suit, then choose 5 of that suit's 13 cards, over all possible 5-card hands.<br><br><b>Setup</b>: favorable \\( = 4 \\times \\binom{13}{5} \\); total \\( = \\binom{52}{5} \\).<br><br><b>Solution</b>: \\( P = \\frac{4\\binom{13}{5}}{\\binom{52}{5}} = \\frac{4 \\times 1287}{2{,}598{,}960} = \\frac{5148}{2{,}598{,}960} \\approx 0.00198 \\).<br><br><b>Answer</b>: about \\( 0.00198 \\), roughly 1 in 505.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nF = 400_000\nhands = np.argsort(rng.random((F, 52)), axis=1)[:, :5]  # 5 distinct cards\nsuits = hands // 13\nprint((suits == suits[:, :1]).all(axis=1).mean())  # ~0.00198</code></pre>",
+      "tags": [
+        "ch02",
+        "exercises",
+        "combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-02-013",
+      "front": "In how many ways can 10 identical candies be distributed among 4 distinct children, where some may get none?",
+      "back": "<b>Intuition</b>: line up 10 candies as stars and insert 3 dividers to split them into 4 groups; each divider pattern is one distribution.<br><br><b>Setup</b>: count the non-negative integer solutions of \\( x_1 + x_2 + x_3 + x_4 = 10 \\).<br><br><b>Solution</b>: \\( \\binom{10 + 4 - 1}{4 - 1} = \\binom{13}{3} = 286 \\).<br><br><b>Answer</b>: 286.<br><br><b>Note</b>: exact count, no simulation needed.",
+      "tags": [
+        "ch02",
+        "exercises",
+        "stars-and-bars"
+      ]
+    },
+    {
+      "uid": "probabilities-02-014",
+      "front": "How many integers from 1 to 100 are divisible by 2, 3, or 5?",
+      "back": "<b>Intuition</b>: add the three counts, subtract the pairwise overlaps you double counted, then add back the triple overlap.<br><br><b>Setup</b>: use \\( \\lfloor 100/d \\rfloor \\) for each divisor \\( d \\), with least common multiples for the overlaps (6, 10, 15, 30).<br><br><b>Solution</b>: \\( 50 + 33 + 20 - 16 - 10 - 6 + 3 = 74 \\).<br><br><b>Answer</b>: 74.<br><br><b>Check</b>:<br><pre><code>import numpy as np\nn = np.arange(1, 101)\nprint(((n % 2 == 0) | (n % 3 == 0) | (n % 5 == 0)).sum())  # 74</code></pre>",
+      "tags": [
+        "ch02",
+        "exercises",
+        "inclusion-exclusion"
+      ]
+    }
+  ]
+}

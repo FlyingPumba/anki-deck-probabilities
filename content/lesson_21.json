@@ -1,0 +1,133 @@
+{
+  "id": "21",
+  "title": "Lesson 21: Bayesian and Conditional Puzzles",
+  "lesson_title": "Bayesian and Conditional Puzzles",
+  "objectives": [
+    "Solve Monty Hall and see why the host's knowledge matters",
+    "Work the two-child problem and how the information arrives",
+    "Handle the three prisoners and Bertrand's box paradoxes",
+    "Avoid the prosecutor's fallacy and apply Bayesian updating"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-21-001",
+      "front": "Monty Hall: you pick one of 3 doors (one hides a car). The host, who knows the layout, opens a different door revealing a goat and offers the switch. Should you switch, and what is your win probability?",
+      "back": "<b>Intuition</b>: your first pick is right only 1/3 of the time; the host's informed reveal concentrates the remaining 2/3 onto the single other closed door.<br><br><b>Setup</b>: switching wins exactly when your initial pick was wrong.<br><br><b>Solution</b>: \\( P(\\text{initial pick correct}) = 1/3 \\), so staying wins 1/3 and switching wins the complementary \\( 2/3 \\).<br><br><b>Answer</b>: switch; you win with probability \\( 2/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\ncar = rng.integers(0, 3, N)\npick = rng.integers(0, 3, N)\nprint((pick != car).mean())  # switch wins iff first pick wrong, ~0.667</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "monty-hall"
+      ]
+    },
+    {
+      "uid": "probabilities-21-002",
+      "front": "Same as Monty Hall, but the host forgets where the car is and opens one of the other two doors at random; it happens to reveal a goat. Now what is the win probability from switching?",
+      "back": "<b>Intuition</b>: the host's reveal carried information only because he deliberately avoided the car. A random reveal that merely happens to miss the car tells you much less.<br><br><b>Setup</b>: condition on the event that the randomly opened door showed a goat.<br><br><b>Solution</b>: among those cases, the car is equally likely behind your door or the other closed one, so switching wins \\( 1/2 \\).<br><br><b>Answer</b>: \\( 1/2 \\); the host's knowledge is what made switching worth \\( 2/3 \\) before.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\ncar = rng.integers(0, 3, N)\npick = rng.integers(0, 3, N)\nopened = (pick + rng.integers(1, 3, N)) % 3   # a random non-pick door\nswitch_door = 3 - pick - opened\ngoat = opened != car                          # host happened to reveal a goat\nprint((switch_door[goat] == car[goat]).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "monty-hall"
+      ]
+    },
+    {
+      "uid": "probabilities-21-003",
+      "front": "Monty Hall with 100 doors: you pick one, the host opens 98 other doors all showing goats, leaving your door and one other. Should you switch?",
+      "back": "<b>Intuition</b>: your first pick is right only 1 in 100; the host's sweep of 98 goats piles the other 99/100 onto the single remaining door.<br><br><b>Setup</b>: switching wins exactly when your initial pick was wrong.<br><br><b>Solution</b>: \\( P(\\text{initial correct}) = 1/100 \\), so switching wins \\( 99/100 \\).<br><br><b>Answer</b>: switch; you win with probability \\( 99/100 \\). The large version makes the intuition obvious.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\ncar = rng.integers(0, 100, N)\npick = rng.integers(0, 100, N)\nprint((pick != car).mean())  # ~0.99</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "monty-hall"
+      ]
+    },
+    {
+      "uid": "probabilities-21-004",
+      "front": "A family has two children. Given that at least one is a boy, what is the probability both are boys?",
+      "back": "<b>Intuition</b>: the equally likely families are BB, BG, GB, GG; the condition only removes GG, and BB is one of the three survivors.<br><br><b>Setup</b>: sample space \\( \\{BB, BG, GB, GG\\} \\), condition on at least one boy.<br><br><b>Solution</b>: \\( P(BB \\mid \\text{at least one boy}) = \\frac{1}{3} \\).<br><br><b>Answer</b>: \\( 1/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nkids = rng.integers(0, 2, (N, 2))   # 1 = boy\nboth = kids.sum(1) == 2\nprint(both[kids.sum(1) &gt;= 1].mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "two-child"
+      ]
+    },
+    {
+      "uid": "probabilities-21-005",
+      "front": "A family has two children. Given that the eldest is a boy, what is the probability both are boys?",
+      "back": "<b>Intuition</b>: fixing a specific child (the eldest) as a boy leaves the other a fresh 50/50, unlike the vaguer at-least-one condition.<br><br><b>Setup</b>: condition on the first child being a boy, so the families are BB or BG, equally likely.<br><br><b>Solution</b>: \\( P(BB \\mid \\text{eldest boy}) = \\frac{1}{2} \\).<br><br><b>Answer</b>: \\( 1/2 \\). Contrast with \\( 1/3 \\) when you only know at least one is a boy.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nkids = rng.integers(0, 2, (N, 2))\nboth = kids.sum(1) == 2\nprint(both[kids[:, 0] == 1].mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "two-child"
+      ]
+    },
+    {
+      "uid": "probabilities-21-006",
+      "front": "You meet one of a family's two children at random, and it is a boy. What is the probability both children are boys?",
+      "back": "<b>Intuition</b>: observing a randomly met child is like fixing that child as a boy, which pins nothing about the other; this differs from being told at least one is a boy.<br><br><b>Setup</b>: meeting a boy is twice as likely from a two-boy family as from a one-boy family, which rebalances the counts.<br><br><b>Solution</b>: \\( P(BB \\mid \\text{met a boy}) = \\frac{1 \\cdot \\tfrac14}{1 \\cdot \\tfrac14 + \\tfrac12 \\cdot \\tfrac12} = \\frac{1}{2} \\).<br><br><b>Answer</b>: \\( 1/2 \\). How the information arrives (a random meeting vs a logical statement) changes the answer.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nkids = rng.integers(0, 2, (N, 2))\nboth = kids.sum(1) == 2\nseen = kids[np.arange(N), rng.integers(0, 2, N)] == 1   # a random child is a boy\nprint(both[seen].mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "two-child"
+      ]
+    },
+    {
+      "uid": "probabilities-21-007",
+      "front": "A family has two children. Given that at least one is a boy born on a Tuesday, what is the probability both are boys?",
+      "back": "<b>Intuition</b>: adding the rare Tuesday tag makes two-boy families count for more of the qualifying cases, nudging the answer from 1/3 toward 1/2.<br><br><b>Setup</b>: each child has 14 equally likely (sex, day) combinations; count families with at least one boy-born-Tuesday, then the both-boys ones among them.<br><br><b>Solution</b>: by inclusion-exclusion the qualifying outcomes number \\( 14 + 14 - 1 = 27 \\), of which 13 have two boys, so \\( P = 13/27 \\approx 0.481 \\).<br><br><b>Answer</b>: \\( 13/27 \\approx 0.481 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nsex = rng.integers(0, 2, (N, 2)); day = rng.integers(0, 7, (N, 2))\nqualifies = ((sex == 1) &amp; (day == 0)).any(1)   # a boy born Tuesday (day 0)\nprint((sex.sum(1) == 2)[qualifies].mean())  # ~0.481</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "two-child"
+      ]
+    },
+    {
+      "uid": "probabilities-21-008",
+      "front": "Three prisoners A, B, C: exactly one is pardoned (equally likely). A asks the guard to name one of the other two who will be executed, and the guard truthfully names B. Does A's pardon probability change?",
+      "back": "<b>Intuition</b>: the guard was always going to name an executed prisoner other than A, so hearing a name gives A no information about A's own fate; the odds shift onto C.<br><br><b>Setup</b>: if A is pardoned the guard names B or C at random; if C is pardoned the guard must name B; if B is pardoned the guard cannot name B.<br><br><b>Solution</b>: \\( P(A \\mid \\text{names B}) = \\frac{\\tfrac13 \\cdot \\tfrac12}{\\tfrac13 \\cdot \\tfrac12 + \\tfrac13 \\cdot 1} = \\frac{1}{3} \\); C rises to \\( 2/3 \\).<br><br><b>Answer</b>: A stays at \\( 1/3 \\); this is Monty Hall in disguise.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\npardoned = rng.integers(0, 3, N)   # 0=A, 1=B, 2=C\nnamed = np.where(pardoned == 0, rng.integers(1, 3, N),   # A: name B or C\n         np.where(pardoned == 1, 2, 1))                  # B pardoned-&gt;name C, C-&gt;name B\nprint((pardoned[named == 1] == 0).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "three-prisoners"
+      ]
+    },
+    {
+      "uid": "probabilities-21-009",
+      "front": "Three boxes hold two gold coins, two silver coins, and one of each. You pick a box at random, draw one coin, and it is gold. What is the probability the other coin in that box is also gold?",
+      "back": "<b>Intuition</b>: a drawn gold coin is twice as likely to come from the two-gold box (two gold coins) as from the mixed box (one gold coin), so the answer beats 1/2.<br><br><b>Setup</b>: condition on coins, not boxes. There are 3 gold coins overall: two in the gold-gold box, one in the mixed box.<br><br><b>Solution</b>: of those 3 gold coins, 2 have a gold partner, so \\( P = 2/3 \\).<br><br><b>Answer</b>: \\( 2/3 \\) (Bertrand's box paradox).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nbox = rng.integers(0, 3, N)   # 0=GG, 1=SS, 2=GS\nside = rng.integers(0, 2, N)\ndrew_gold = (box == 0) | ((box == 2) &amp; (side == 0))\nother_gold = (box == 0) | ((box == 2) &amp; (side == 1))\nprint(other_gold[drew_gold].mean())  # ~0.667</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "bertrand-box"
+      ]
+    },
+    {
+      "uid": "probabilities-21-010",
+      "front": "A DNA test matches 1 in a million people. A suspect from a city of about a million matches. Why is 'one in a million' not the probability the suspect is innocent?",
+      "back": "<b>Intuition</b>: in a city of a million, a one-in-a-million match is expected to hit about one innocent person by chance, so a match alone barely separates guilt from coincidence.<br><br><b>Setup</b>: about \\( 10^6 \\) innocents each match with probability \\( 10^{-6} \\), giving an expected \\( \\approx 1 \\) innocent match, plus the true criminal who matches for sure.<br><br><b>Solution</b>: given a match, the person is one of \\( \\approx 2 \\) matchers, so \\( P(\\text{guilty} \\mid \\text{match}) \\approx 1/2 \\), not \\( 1 - 10^{-6} \\).<br><br><b>Answer</b>: about \\( 1/2 \\); confusing \\( P(\\text{match} \\mid \\text{innocent}) \\) with \\( P(\\text{innocent} \\mid \\text{match}) \\) is the prosecutor's fallacy.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ninnocent_matches = rng.binomial(999_999, 1e-6, 200_000)\nprint(innocent_matches.mean())  # ~1.0 innocent match on average</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "prosecutors-fallacy"
+      ]
+    },
+    {
+      "uid": "probabilities-21-011",
+      "front": "A coin has an unknown bias, taken uniform on [0,1]. You flip it 3 times and get 3 heads. What is the probability the next flip is heads?",
+      "back": "<b>Intuition</b>: three heads shifts belief toward a head-biased coin, but the uniform prior keeps the estimate below 1, landing a bit above 3/4.<br><br><b>Setup</b>: with a uniform prior, after \\( h \\) heads in \\( n \\) flips the predictive probability is Laplace's rule of succession, \\( \\frac{h+1}{n+2} \\).<br><br><b>Solution</b>: \\( \\frac{3+1}{3+2} = \\frac{4}{5} = 0.8 \\).<br><br><b>Answer</b>: \\( 4/5 = 0.8 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\np = rng.random(N)                       # uniform prior on the bias\nflips = rng.random((N, 4)) &lt; p[:, None]\nfirst3 = flips[:, :3].all(1)            # first three all heads\nprint(flips[first3, 3].mean())  # ~0.8</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "rule-of-succession"
+      ]
+    },
+    {
+      "uid": "probabilities-21-012",
+      "front": "30% of emails are spam. The word 'free' appears in 60% of spam and 5% of legitimate email. An email contains 'free'. What is the probability it is spam?",
+      "back": "<b>Intuition</b>: 'free' is far more common in spam, so it pushes the 30% prior upward, though not all the way, since plenty of real mail uses it too.<br><br><b>Setup</b>: \\( P(S) = 0.3 \\); \\( P(\\text{free} \\mid S) = 0.6 \\); \\( P(\\text{free} \\mid S^c) = 0.05 \\).<br><br><b>Solution</b>: \\( P(S \\mid \\text{free}) = \\frac{0.6 \\times 0.3}{0.6 \\times 0.3 + 0.05 \\times 0.7} = \\frac{0.18}{0.215} \\approx 0.837 \\).<br><br><b>Answer</b>: about \\( 0.837 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\nspam = rng.random(N) &lt; 0.3\nfree = np.where(spam, rng.random(N) &lt; 0.6, rng.random(N) &lt; 0.05)\nprint((spam &amp; free).sum() / free.sum())  # ~0.837</code></pre>",
+      "tags": [
+        "ch21",
+        "puzzles",
+        "bayes"
+      ]
+    }
+  ]
+}

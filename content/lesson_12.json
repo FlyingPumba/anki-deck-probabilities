@@ -1,0 +1,133 @@
+{
+  "id": "12",
+  "title": "Lesson 12: The Normal Distribution",
+  "lesson_title": "The Normal Distribution",
+  "objectives": [
+    "Know the normal density, its parameters, and why it is ubiquitous",
+    "Standardize and use the 68-95-99.7 rule",
+    "Combine independent normals (sums, differences, averages)",
+    "Use the symmetry of the standard normal CDF for tail probabilities"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-12-001",
+      "front": "What is the normal distribution, and why does it appear everywhere?",
+      "back": "<b>Intuition</b>: a symmetric bell curve centered at its mean, with spread set by its standard deviation; it is the generic shape that sums of many small independent effects take.<br><br><b>Density</b>: \\( f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\, e^{-(x-\\mu)^2/(2\\sigma^2)} \\), with mean \\( \\mu \\) and standard deviation \\( \\sigma \\).<br><br><b>Ubiquity</b>: the central limit theorem makes averages and sums of many independent contributions approximately normal, whatever their own shapes.<br><br><b>Why it matters</b>: it is the default model for measurement error, aggregates, and test statistics.",
+      "tags": [
+        "ch12",
+        "normal",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-12-002",
+      "front": "What is standardization, and why is the standard normal so useful?",
+      "back": "<b>Intuition</b>: shift by the mean and rescale by the standard deviation, and every normal becomes the same universal curve.<br><br><b>Transformation</b>: \\( Z = \\frac{X - \\mu}{\\sigma} \\sim N(0,1) \\), the standard normal with mean 0 and variance 1.<br><br><b>Use</b>: any normal probability becomes a standard normal lookup, \\( P(X \\le x) = \\Phi\\!\\left(\\frac{x-\\mu}{\\sigma}\\right) \\).<br><br><b>Why it matters</b>: it reduces every normal question to one function \\( \\Phi \\), and \\( Z \\) reads directly as the number of standard deviations from the mean.",
+      "tags": [
+        "ch12",
+        "normal",
+        "standardization"
+      ]
+    },
+    {
+      "uid": "probabilities-12-003",
+      "front": "What is the 68-95-99.7 rule for the normal distribution?",
+      "back": "<b>Intuition</b>: for a bell curve, almost all the probability sits within a few standard deviations of the mean.<br><br><b>Rule</b>: about 68% of values lie within \\( 1\\sigma \\) of the mean, about 95% within \\( 2\\sigma \\), and about 99.7% within \\( 3\\sigma \\).<br><br><b>Example</b>: for IQ with mean 100 and \\( \\sigma = 15 \\), roughly 95% of people fall between 70 and 130.<br><br><b>Why it matters</b>: it gives instant, calculator-free estimates and flags how rare a deviation is (beyond \\( 3\\sigma \\) is very unusual).",
+      "tags": [
+        "ch12",
+        "normal",
+        "empirical-rule"
+      ]
+    },
+    {
+      "uid": "probabilities-12-004",
+      "front": "What is the distribution of a linear combination of independent normal variables?",
+      "back": "<b>Intuition</b>: normals are closed under adding and scaling, so a combination is again normal; you only track the new mean and variance.<br><br><b>Fact</b>: if \\( X_i \\sim N(\\mu_i, \\sigma_i^2) \\) are independent, then \\( \\sum_i c_i X_i \\sim N\\!\\left(\\sum_i c_i \\mu_i,\\ \\sum_i c_i^2 \\sigma_i^2\\right) \\).<br><br><b>Example</b>: \\( X - Y \\) of two independent standard normals is \\( N(0, 2) \\).<br><br><b>Why it matters</b>: this closure makes normals uniquely easy to work with and underlies regression and portfolio math.",
+      "tags": [
+        "ch12",
+        "normal",
+        "linear-combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-12-005",
+      "front": "How are the sum and the average of \\( n \\) independent identical normals distributed?",
+      "back": "<b>Intuition</b>: adding normals grows both the mean and the variance; averaging keeps the mean but shrinks the spread.<br><br><b>Facts</b>: for \\( X_i \\sim N(\\mu, \\sigma^2) \\), the sum is \\( N(n\\mu, n\\sigma^2) \\) and the average is \\( N\\!\\left(\\mu, \\frac{\\sigma^2}{n}\\right) \\).<br><br><b>Consequence</b>: the average's standard deviation is \\( \\sigma/\\sqrt{n} \\), tightening as \\( n \\) grows.<br><br><b>Why it matters</b>: it is the exact normal version of the law of large numbers and the basis of confidence intervals.",
+      "tags": [
+        "ch12",
+        "normal",
+        "sums"
+      ]
+    },
+    {
+      "uid": "probabilities-12-006",
+      "front": "What symmetry does the standard normal CDF \\( \\Phi \\) have, and how do you use it for tail probabilities?",
+      "back": "<b>Intuition</b>: the bell curve is symmetric about 0, so the left tail beyond \\( -z \\) mirrors the right tail beyond \\( z \\).<br><br><b>Identity</b>: \\( \\Phi(-z) = 1 - \\Phi(z) \\), equivalently \\( P(Z \\gt z) = P(Z \\lt -z) \\).<br><br><b>Use</b>: \\( P(|Z| \\gt z) = 2\\,(1 - \\Phi(z)) \\), and \\( P(a \\lt Z \\lt b) = \\Phi(b) - \\Phi(a) \\).<br><br><b>Example</b>: \\( P(Z \\gt 1) = 1 - \\Phi(1) \\approx 0.159 \\).<br><br><b>Why it matters</b>: symmetry halves your lookups and prevents sign mistakes.",
+      "tags": [
+        "ch12",
+        "normal",
+        "cdf"
+      ]
+    },
+    {
+      "uid": "probabilities-12-007",
+      "front": "For a standard normal \\( Z \\), what is \\( P(Z \\gt 1) \\)?",
+      "back": "<b>Intuition</b>: one standard deviation above the mean; by the 68% rule about 16% of the mass lies beyond \\( +1\\sigma \\).<br><br><b>Setup</b>: \\( P(Z \\gt 1) = 1 - \\Phi(1) \\).<br><br><b>Solution</b>: about 68% lies within \\( \\pm 1 \\), so the two tails share 32% and each is about 16%; precisely \\( 1 - \\Phi(1) \\approx 0.1587 \\).<br><br><b>Answer</b>: about \\( 0.159 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.standard_normal(5_000_000) &gt; 1).mean())  # ~0.159</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "normal"
+      ]
+    },
+    {
+      "uid": "probabilities-12-008",
+      "front": "For a standard normal, what is \\( P(|Z| \\lt 2) \\)?",
+      "back": "<b>Intuition</b>: this is the central chunk within two standard deviations, the 95 in the 68-95-99.7 rule.<br><br><b>Setup</b>: \\( P(|Z| \\lt 2) = \\Phi(2) - \\Phi(-2) = 2\\Phi(2) - 1 \\).<br><br><b>Solution</b>: \\( \\approx 0.9545 \\); the rule's 95% is the rounded version.<br><br><b>Answer</b>: about \\( 0.954 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nz = rng.standard_normal(5_000_000)\nprint((np.abs(z) &lt; 2).mean())  # ~0.954</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "empirical-rule"
+      ]
+    },
+    {
+      "uid": "probabilities-12-009",
+      "front": "IQ scores are modeled as \\( N(100, 15^2) \\). What fraction of people score above 130?",
+      "back": "<b>Intuition</b>: 130 is exactly two standard deviations above the mean, so use the upper 2.5% tail of the 95% rule.<br><br><b>Setup</b>: standardize, \\( Z = \\frac{130 - 100}{15} = 2 \\).<br><br><b>Solution</b>: \\( P(X \\gt 130) = P(Z \\gt 2) = 1 - \\Phi(2) \\approx 0.0228 \\).<br><br><b>Answer</b>: about \\( 2.3\\% \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nX = 100 + 15 * rng.standard_normal(5_000_000)\nprint((X &gt; 130).mean())  # ~0.023</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "standardization"
+      ]
+    },
+    {
+      "uid": "probabilities-12-010",
+      "front": "Let \\( X_1, X_2, X_3, X_4 \\) be independent standard normals. What is \\( P(2X_1 + 4X_2 \\gt X_3 + X_4) \\)?",
+      "back": "<b>Intuition</b>: move everything to one side; the result is a mean-zero normal, and a symmetric mean-zero variable is positive half the time.<br><br><b>Setup</b>: let \\( Y = 2X_1 + 4X_2 - X_3 - X_4 \\). Then \\( Y \\sim N(0,\\ 4 + 16 + 1 + 1) = N(0, 22) \\).<br><br><b>Solution</b>: \\( P(Y \\gt 0) = 0.5 \\) by symmetry about 0; the variance is irrelevant.<br><br><b>Answer</b>: \\( 0.5 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.standard_normal((5_000_000, 4))\nY = 2*x[:, 0] + 4*x[:, 1] - x[:, 2] - x[:, 3]\nprint((Y &gt; 0).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "linear-combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-12-011",
+      "front": "Two independent measurements satisfy \\( X \\sim N(5, 1) \\) and \\( Y \\sim N(4, 1) \\). What is \\( P(X \\gt Y) \\)?",
+      "back": "<b>Intuition</b>: look at the difference \\( X - Y \\); it is normal, centered at the gap between the means, so being positive is more likely than not.<br><br><b>Setup</b>: \\( X - Y \\sim N(5 - 4,\\ 1 + 1) = N(1, 2) \\).<br><br><b>Solution</b>: \\( P(X - Y \\gt 0) = \\Phi\\!\\left(\\frac{1}{\\sqrt 2}\\right) = \\Phi(0.707) \\approx 0.760 \\).<br><br><b>Answer</b>: about \\( 0.760 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 5_000_000\nX = 5 + rng.standard_normal(N)\nY = 4 + rng.standard_normal(N)\nprint((X &gt; Y).mean())  # ~0.760</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "linear-combinations"
+      ]
+    },
+    {
+      "uid": "probabilities-12-012",
+      "front": "What is the expected value of the maximum of two independent standard normals?",
+      "back": "<b>Intuition</b>: taking the larger of two symmetric draws gives a positive expected value, since the max leans toward the upper one.<br><br><b>Setup</b>: for two independent \\( N(0,1) \\) variables, \\( E[\\max(X,Y)] = \\frac{\\sigma}{\\sqrt{\\pi}} \\) with \\( \\sigma = 1 \\).<br><br><b>Solution</b>: \\( \\frac{1}{\\sqrt{\\pi}} \\approx 0.564 \\).<br><br><b>Answer</b>: about \\( 0.564 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 5_000_000\nm = np.maximum(rng.standard_normal(N), rng.standard_normal(N))\nprint(m.mean())  # ~0.564</code></pre>",
+      "tags": [
+        "ch12",
+        "exercises",
+        "order-statistics"
+      ]
+    }
+  ]
+}

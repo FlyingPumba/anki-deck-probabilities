@@ -1,0 +1,153 @@
+{
+  "id": "09",
+  "title": "Lesson 09: Bernoulli, Binomial, Geometric, Negative Binomial",
+  "lesson_title": "Bernoulli, Binomial, Geometric, Negative Binomial",
+  "objectives": [
+    "Build the binomial from Bernoulli trials and know its moments",
+    "Model waiting times with the geometric and negative binomial",
+    "Understand geometric memorylessness",
+    "Choose the right model from what is fixed vs random"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-09-001",
+      "front": "What is a Bernoulli random variable, and what are its mean and variance?",
+      "back": "<b>Intuition</b>: a single yes/no trial, like one coin flip, coded 1 for success and 0 for failure.<br><br><b>Definition</b>: \\( X \\sim \\text{Bernoulli}(p) \\) has \\( P(X=1)=p \\) and \\( P(X=0)=1-p \\).<br><br><b>Moments</b>: \\( E[X] = p \\), \\( \\text{Var}(X) = p(1-p) \\), maximized at \\( p = 1/2 \\), where a fair coin is most uncertain.<br><br><b>Why it matters</b>: it is the atom of discrete probability; binomial, geometric, and negative binomial are all built from independent Bernoulli trials.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "bernoulli"
+      ]
+    },
+    {
+      "uid": "probabilities-09-002",
+      "front": "What does a binomial random variable count, and what is its PMF?",
+      "back": "<b>Intuition</b>: the number of successes in a fixed number \\( n \\) of independent trials, each with the same success probability \\( p \\).<br><br><b>PMF</b>: \\( P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k} \\). The \\( \\binom{n}{k} \\) counts which trials succeed; the rest is the probability of any one such pattern.<br><br><b>Example</b>: the number of heads in 10 flips.<br><br><b>Why it matters</b>: it is the default model for counts out of a fixed number of independent yes/no trials.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-003",
+      "front": "Why are the mean and variance of a Binomial(n, p) equal to \\( np \\) and \\( np(1-p) \\)?",
+      "back": "<b>Intuition</b>: a binomial is a sum of \\( n \\) independent Bernoulli trials, so their means and variances add.<br><br><b>Derivation</b>: with \\( X = \\sum_{i=1}^n B_i \\), linearity gives \\( E[X] = np \\), and independence gives \\( \\text{Var}(X) = np(1-p) \\).<br><br><b>Example</b>: 100 fair flips have mean 50 and variance 25, so \\( \\sigma = 5 \\).<br><br><b>Why it matters</b>: decomposing into indicators is the fastest route to binomial moments and to many counting expectations.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-004",
+      "front": "What does a geometric random variable model, and what are its mean and variance?",
+      "back": "<b>Intuition</b>: the number of independent trials up to and including the first success, like waiting for the first head.<br><br><b>PMF</b>: \\( P(X = k) = (1-p)^{k-1} p \\) for \\( k = 1, 2, \\dots \\).<br><br><b>Moments</b>: \\( E[X] = \\frac{1}{p} \\), \\( \\text{Var}(X) = \\frac{1-p}{p^2} \\).<br><br><b>Example</b>: the expected number of rolls to see the first 6 is \\( 1/(1/6) = 6 \\).<br><br><b>Why it matters</b>: it is the basic waiting-time distribution and the discrete analogue of the exponential.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "geometric"
+      ]
+    },
+    {
+      "uid": "probabilities-09-005",
+      "front": "What is the memoryless property of the geometric distribution?",
+      "back": "<b>Intuition</b>: the process has no memory; after any number of failures, the wait for the next success looks brand new.<br><br><b>Statement</b>: \\( P(X > s + t \\mid X > s) = P(X > t) \\).<br><br><b>Example</b>: after 3 rolls with no 6, the expected additional rolls to the first 6 is still 6, exactly as at the start.<br><br><b>Why it matters</b>: it explains why a due outcome is a myth (the gambler's fallacy), and the geometric is the only discrete distribution with this property.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "memorylessness"
+      ]
+    },
+    {
+      "uid": "probabilities-09-006",
+      "front": "What does a negative binomial random variable count, and what is its mean?",
+      "back": "<b>Intuition</b>: the number of trials needed to collect \\( r \\) successes; it is a sum of \\( r \\) independent geometric waits.<br><br><b>Setup</b>: waiting for the \\( r \\)-th success with per-trial probability \\( p \\).<br><br><b>Moments</b>: \\( E[X] = \\frac{r}{p} \\) (add \\( r \\) geometric means) and \\( \\text{Var}(X) = \\frac{r(1-p)}{p^2} \\).<br><br><b>Example</b>: the expected number of rolls to get three 6's is \\( 3 \\times 6 = 18 \\).<br><br><b>Why it matters</b>: it generalizes the geometric from one success to several and models over-dispersed counts.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "negative-binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-007",
+      "front": "How do you decide between the binomial, geometric, and negative binomial models?",
+      "back": "<b>Intuition</b>: ask what is fixed and what is random.<br><br><ul><li><b>Binomial</b>: fixed number of trials \\( n \\), count the successes.</li><li><b>Geometric</b>: fixed target of 1 success, count the trials you wait.</li><li><b>Negative binomial</b>: fixed target of \\( r \\) successes, count the trials you wait.</li></ul>All three assume independent trials with constant \\( p \\).<br><br><b>Why it matters</b>: matching what is fixed to the right model is the first step and avoids setting up the wrong PMF.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "model-choice"
+      ]
+    },
+    {
+      "uid": "probabilities-09-008",
+      "front": "What assumptions does the binomial make, and how does its shape change with \\( p \\)?",
+      "back": "<b>Intuition</b>: the binomial needs a fixed \\( n \\), independent trials, and a constant success probability; break any of these and it no longer applies.<br><br><b>Shape</b>: symmetric and bell-like at \\( p = 1/2 \\); right-skewed for small \\( p \\), left-skewed for large \\( p \\); it concentrates near \\( np \\) as \\( n \\) grows.<br><br><b>Failure cases</b>: sampling without replacement breaks constant \\( p \\) (use the hypergeometric); a varying rate breaks the identical-trials assumption.<br><br><b>Why it matters</b>: checking the assumptions prevents misapplying the most overused discrete model.",
+      "tags": [
+        "ch09",
+        "discrete-distributions",
+        "assumptions"
+      ]
+    },
+    {
+      "uid": "probabilities-09-009",
+      "front": "A fair coin is flipped 5 times. What is the probability of exactly 3 heads?",
+      "back": "<b>Intuition</b>: count the ways to place 3 heads among 5 flips, each arrangement having probability \\( (1/2)^5 \\).<br><br><b>Setup</b>: \\( X \\sim \\text{Binomial}(5, 1/2) \\), want \\( P(X = 3) \\).<br><br><b>Solution</b>: \\( P(X=3) = \\binom{5}{3}(1/2)^3(1/2)^2 = \\frac{10}{32} = \\frac{5}{16} \\).<br><br><b>Answer</b>: \\( 5/16 = 0.3125 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.binomial(5, 0.5, 4_000_000) == 3).mean())  # ~0.3125</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-010",
+      "front": "A player makes 40% of shots. In 10 independent attempts, what is the probability of making at least 4?",
+      "back": "<b>Intuition</b>: 4 is right at the mean \\( np = 4 \\), so <i>at least 4</i> should be a bit above half. Compute via the complement of 0 to 3 makes.<br><br><b>Setup</b>: \\( X \\sim \\text{Binomial}(10, 0.4) \\), want \\( P(X \\ge 4) = 1 - P(X \\le 3) \\).<br><br><b>Solution</b>: \\( P(X \\le 3) = \\sum_{k=0}^{3}\\binom{10}{k}0.4^k 0.6^{10-k} \\approx 0.382 \\), so \\( P(X \\ge 4) \\approx 0.618 \\).<br><br><b>Answer</b>: about \\( 0.618 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.binomial(10, 0.4, 4_000_000) &gt;= 4).mean())  # ~0.618</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-011",
+      "front": "You roll a fair die until you get a 6. What is the expected number of rolls?",
+      "back": "<b>Intuition</b>: each roll succeeds with probability \\( 1/6 \\), and the expected wait for a success is the reciprocal of that chance.<br><br><b>Setup</b>: \\( X \\sim \\text{Geometric}(1/6) \\), counting rolls up to and including the first 6.<br><br><b>Solution</b>: \\( E[X] = 1/p = 6 \\).<br><br><b>Answer</b>: \\( 6 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.geometric(1/6, 4_000_000).mean())  # ~6.0</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "geometric"
+      ]
+    },
+    {
+      "uid": "probabilities-09-012",
+      "front": "You have rolled a fair die 3 times with no 6. What is the expected number of additional rolls until the first 6?",
+      "back": "<b>Intuition</b>: the die has no memory, so the three failures are irrelevant; the future wait resets to what it was at the start.<br><br><b>Setup</b>: geometric memorylessness, \\( P(X > 3 + t \\mid X > 3) = P(X > t) \\).<br><br><b>Solution</b>: the additional wait is again \\( \\text{Geometric}(1/6) \\), with expectation \\( 6 \\).<br><br><b>Answer</b>: \\( 6 \\), the same as from a fresh start.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ng = rng.geometric(1/6, 4_000_000)\npast3 = g &gt; 3\nprint((g[past3] - 3).mean())  # ~6.0</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "memorylessness"
+      ]
+    },
+    {
+      "uid": "probabilities-09-013",
+      "front": "What is the expected number of die rolls needed to get three 6's?",
+      "back": "<b>Intuition</b>: waiting for three successes is three independent geometric waits back to back, so add their expectations.<br><br><b>Setup</b>: negative binomial with \\( r = 3 \\), \\( p = 1/6 \\).<br><br><b>Solution</b>: \\( E[X] = r/p = 3 \\times 6 = 18 \\).<br><br><b>Answer</b>: \\( 18 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\n# numpy counts failures before r successes; add r for total trials\ntrials = rng.negative_binomial(3, 1/6, 4_000_000) + 3\nprint(trials.mean())  # ~18</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "negative-binomial"
+      ]
+    },
+    {
+      "uid": "probabilities-09-014",
+      "front": "Independent trials each succeed with probability 0.3. What is the probability the first success occurs exactly on the 4th trial?",
+      "back": "<b>Intuition</b>: three failures must come first, then a success, each factor independent.<br><br><b>Setup</b>: \\( X \\sim \\text{Geometric}(0.3) \\), want \\( P(X = 4) \\).<br><br><b>Solution</b>: \\( P(X = 4) = (0.7)^3 (0.3) = 0.343 \\times 0.3 = 0.1029 \\).<br><br><b>Answer</b>: \\( 0.1029 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.geometric(0.3, 4_000_000) == 4).mean())  # ~0.103</code></pre>",
+      "tags": [
+        "ch09",
+        "exercises",
+        "geometric"
+      ]
+    }
+  ]
+}

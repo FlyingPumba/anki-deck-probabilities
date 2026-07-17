@@ -1,0 +1,113 @@
+{
+  "id": "23",
+  "title": "Lesson 23: Random Walks, Gambler's Ruin, and Recursion",
+  "lesson_title": "Random Walks, Gambler's Ruin, and Recursion",
+  "objectives": [
+    "Compute gambler's ruin win probabilities and durations (fair and unfair)",
+    "Solve alternating first-to-win games",
+    "Reason about random-walk return, distance, and recurrence",
+    "Apply the ballot problem and first-passage ideas"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-23-001",
+      "front": "Gambler's ruin: you start with $3 and bet $1 on a fair coin each round, aiming to reach $10 before going broke. What is the probability you reach $10?",
+      "back": "<b>Intuition</b>: in a fair game your money is a symmetric random walk, so the chance of hitting the top before the bottom is just your starting fraction of the distance.<br><br><b>Setup</b>: absorbing barriers at 0 and \\( N = 10 \\), start \\( k = 3 \\), fair steps.<br><br><b>Solution</b>: for a fair game \\( P(\\text{reach } N) = k/N = 3/10 \\).<br><br><b>Answer</b>: \\( 0.3 \\); the path does not matter, only the endpoints.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\npos = np.full(M, 3.0); active = np.ones(M, bool)\nwhile active.any():\n    step = np.where(rng.random(M) &lt; 0.5, 1.0, -1.0)\n    pos[active] += step[active]\n    active = (pos &gt; 0) &amp; (pos &lt; 10)\nprint((pos &gt;= 10).mean())  # ~0.3</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "gamblers-ruin"
+      ]
+    },
+    {
+      "uid": "probabilities-23-002",
+      "front": "In the fair gambler's ruin starting at $3 with a target of $10, what is the expected number of bets until the game ends?",
+      "back": "<b>Intuition</b>: games starting near the middle of the range wander longest before hitting a barrier; near an edge they end quickly.<br><br><b>Setup</b>: fair walk, absorbing at 0 and \\( N = 10 \\), start \\( k = 3 \\).<br><br><b>Solution</b>: the expected duration is \\( k(N - k) = 3 \\times 7 = 21 \\).<br><br><b>Answer</b>: \\( 21 \\) bets.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\npos = np.full(M, 3.0); active = np.ones(M, bool); steps = np.zeros(M)\nwhile active.any():\n    step = np.where(rng.random(M) &lt; 0.5, 1.0, -1.0)\n    pos[active] += step[active]\n    steps[active] += 1\n    active = (pos &gt; 0) &amp; (pos &lt; 10)\nprint(steps.mean())  # ~21</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "gamblers-ruin"
+      ]
+    },
+    {
+      "uid": "probabilities-23-003",
+      "front": "Repeat the gambler's ruin (start $3, target $10) but now each bet wins with probability only 0.4. What happens to the chance of reaching $10?",
+      "back": "<b>Intuition</b>: a small per-bet disadvantage compounds over many bets, collapsing the win probability far below the fair-game 0.3.<br><br><b>Setup</b>: with win probability \\( p = 0.4 \\), let \\( r = q/p = 0.6/0.4 = 1.5 \\).<br><br><b>Solution</b>: \\( P(\\text{reach } N) = \\frac{r^k - 1}{r^N - 1} = \\frac{1.5^3 - 1}{1.5^{10} - 1} \\approx 0.042 \\).<br><br><b>Answer</b>: about \\( 0.042 \\), roughly seven times worse than the fair game.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\npos = np.full(M, 3.0); active = np.ones(M, bool)\nwhile active.any():\n    step = np.where(rng.random(M) &lt; 0.4, 1.0, -1.0)   # win prob 0.4\n    pos[active] += step[active]\n    active = (pos &gt; 0) &amp; (pos &lt; 10)\nprint((pos &gt;= 10).mean())  # ~0.042</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "gamblers-ruin"
+      ]
+    },
+    {
+      "uid": "probabilities-23-004",
+      "front": "Two players alternately roll a die, and the first to roll a 6 wins. What is the probability the player who goes first wins?",
+      "back": "<b>Intuition</b>: the first player gets the first shot each round, a slight edge; sum the chances they win on their 1st, 2nd, and later turns.<br><br><b>Setup</b>: player 1 wins on their \\( k \\)-th turn if both players missed the previous \\( k-1 \\) rounds, then player 1 rolls a 6.<br><br><b>Solution</b>: \\( P = \\sum_{k \\ge 0} \\left(\\tfrac{5}{6}\\right)^{2k}\\tfrac{1}{6} = \\frac{1/6}{1 - (5/6)^2} = \\frac{6}{11} \\).<br><br><b>Answer</b>: \\( 6/11 \\approx 0.545 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nrolls = rng.integers(1, 7, (1_000_000, 60))\nfirst6 = (rolls == 6).argmax(1)\nprint((first6 % 2 == 0).mean())  # ~0.545 (index 0 = player 1's turn)</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "alternating-game"
+      ]
+    },
+    {
+      "uid": "probabilities-23-005",
+      "front": "You and a friend alternately flip a fair coin; the first to flip heads wins, and you go first. What is your probability of winning?",
+      "back": "<b>Intuition</b>: the same alternating structure as the die game but with success probability \\( 1/2 \\), giving the first mover a bigger edge.<br><br><b>Setup</b>: \\( P = \\sum_{k \\ge 0} (1/2)^{2k}(1/2) \\).<br><br><b>Solution</b>: \\( P = \\frac{1/2}{1 - 1/4} = \\frac{2}{3} \\).<br><br><b>Answer</b>: \\( 2/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nflips = rng.random((1_000_000, 40)) &lt; 0.5\nfirst = flips.argmax(1)\nprint((first % 2 == 0).mean())  # ~0.667</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "alternating-game"
+      ]
+    },
+    {
+      "uid": "probabilities-23-006",
+      "front": "A token starts at 0 and takes 10 fair steps of +1 or -1. What is the probability it is back at 0 after the 10 steps?",
+      "back": "<b>Intuition</b>: returning to 0 needs exactly 5 ups and 5 downs; count those arrangements out of all step sequences.<br><br><b>Setup</b>: choose which 5 of the 10 steps are up, over \\( 2^{10} \\) equally likely sequences.<br><br><b>Solution</b>: \\( P = \\frac{\\binom{10}{5}}{2^{10}} = \\frac{252}{1024} \\approx 0.246 \\).<br><br><b>Answer</b>: about \\( 0.246 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = np.where(rng.random((2_000_000, 10)) &lt; 0.5, 1, -1).sum(1)\nprint((s == 0).mean())  # ~0.246</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "random-walk"
+      ]
+    },
+    {
+      "uid": "probabilities-23-007",
+      "front": "After 100 fair +1/-1 steps, roughly how far from the origin do you expect to be, in absolute distance?",
+      "back": "<b>Intuition</b>: the position has mean 0 but its spread grows like \\( \\sqrt{n} \\), so typical distance scales with the square root of the number of steps, not linearly.<br><br><b>Setup</b>: the position after \\( n \\) steps has variance \\( n \\), and its expected absolute value is \\( E[|S_n|] \\approx \\sqrt{2n/\\pi} \\).<br><br><b>Solution</b>: for \\( n = 100 \\), \\( \\sqrt{200/\\pi} \\approx 7.98 \\) (the exact mean is about 7.96).<br><br><b>Answer</b>: about \\( 8 \\) steps away, growing like \\( \\sqrt{n} \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = np.where(rng.random((500_000, 100)) &lt; 0.5, 1, -1).sum(1)\nprint(np.abs(s).mean())  # ~7.96</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "random-walk"
+      ]
+    },
+    {
+      "uid": "probabilities-23-008",
+      "front": "For a symmetric random walk, is the walker guaranteed to return to the start? How does the answer depend on dimension?",
+      "back": "<b>Intuition</b>: in low dimensions the walker keeps recrossing its home region, but in higher dimensions there is enough room to wander off and never come back.<br><br><b>Polya's theorem</b>: the symmetric lattice walk is recurrent (returns to the origin with probability 1) in 1D and 2D, but transient in 3D and above.<br><br><b>Numbers</b>: in 3D the probability of ever returning is only about \\( 0.34 \\). The saying goes, a drunk man finds his way home, but a drunk bird may not.<br><br><b>Answer</b>: certain return in 1D and 2D; about a \\( 34\\% \\) chance in 3D.<br><br><b>Note</b>: even where return is certain (2D), the expected return time is infinite.",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "recurrence"
+      ]
+    },
+    {
+      "uid": "probabilities-23-009",
+      "front": "In a fair walk on the integers you will reach +1 eventually with probability 1. What is the expected number of steps to first reach +1?",
+      "back": "<b>Intuition</b>: reaching +1 is certain, but the walk often plunges deep negative first, and those rare long excursions are heavy enough to make the average time infinite.<br><br><b>Setup</b>: let \\( E \\) be the expected first-passage time to \\( +1 \\). First-step analysis gives \\( E = 1 + \\tfrac12(0) + \\tfrac12(2E) \\), since from \\( -1 \\) you must climb two levels.<br><br><b>Solution</b>: \\( E = 1 + E \\) has no finite solution, so \\( E = \\infty \\).<br><br><b>Answer</b>: infinite, even though +1 is reached with probability 1. This is null recurrence.<br><br><b>Note</b>: a probability-1 event can still have infinite expected waiting time.",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "first-passage"
+      ]
+    },
+    {
+      "uid": "probabilities-23-010",
+      "front": "In an election candidate A gets 6 votes and B gets 4. If votes are counted in a random order, what is the probability A is strictly ahead throughout the entire count?",
+      "back": "<b>Intuition</b>: treat each A as \\( +1 \\) and each B as \\( -1 \\); you want the running total to stay strictly positive the whole way, a reflection-principle count.<br><br><b>Setup</b>: the ballot problem gives \\( P(\\text{A always ahead}) = \\frac{a - b}{a + b} \\) for \\( a > b \\).<br><br><b>Solution</b>: \\( \\frac{6 - 4}{6 + 4} = \\frac{2}{10} = 0.2 \\).<br><br><b>Answer</b>: \\( 0.2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 1_000_000\nseq = np.zeros((M, 10), int); seq[:, :6] = 1; seq[:, 6:] = -1\nidx = np.argsort(rng.random((M, 10)), axis=1)\nseq = np.take_along_axis(seq, idx, axis=1)\nprint((seq.cumsum(1) &gt; 0).all(1).mean())  # ~0.2</code></pre>",
+      "tags": [
+        "ch23",
+        "puzzles",
+        "ballot-problem"
+      ]
+    }
+  ]
+}

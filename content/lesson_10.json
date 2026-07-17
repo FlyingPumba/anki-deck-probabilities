@@ -1,0 +1,133 @@
+{
+  "id": "10",
+  "title": "Lesson 10: Poisson and Hypergeometric",
+  "lesson_title": "Poisson and Hypergeometric",
+  "objectives": [
+    "Model rare event counts with the Poisson distribution",
+    "Understand the Poisson limit of the binomial and Poisson processes",
+    "Use the hypergeometric for sampling without replacement",
+    "Know when the binomial approximates the hypergeometric"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-10-001",
+      "front": "What does the Poisson distribution model, and what are its mean and variance?",
+      "back": "<b>Intuition</b>: it counts how many rare, independent events happen in a fixed window of time or space, like calls to a hotline in an hour.<br><br><b>PMF</b>: \\( P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!} \\) for \\( k = 0, 1, 2, \\dots \\).<br><br><b>Moments</b>: \\( E[X] = \\text{Var}(X) = \\lambda \\), a single rate parameter.<br><br><b>Why it matters</b>: it is the standard model for event counts and the limiting case of many-trial, small-probability binomials.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "poisson"
+      ]
+    },
+    {
+      "uid": "probabilities-10-002",
+      "front": "Why does a Binomial(n, p) with large \\( n \\) and small \\( p \\) become a Poisson?",
+      "back": "<b>Intuition</b>: with many chances but each unlikely, the count of successes stops depending on \\( n \\) and \\( p \\) separately and depends only on their product.<br><br><b>Limit</b>: as \\( n \\to \\infty \\), \\( p \\to 0 \\) with \\( np = \\lambda \\) fixed, \\( \\text{Binomial}(n,p) \\to \\text{Poisson}(\\lambda) \\).<br><br><b>Example</b>: 1000 items each defective with probability 0.002 give roughly \\( \\text{Poisson}(2) \\).<br><br><b>Why it matters</b>: it lets you replace an awkward binomial with a one-parameter Poisson and explains why Poisson describes rare events.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "poisson-limit"
+      ]
+    },
+    {
+      "uid": "probabilities-10-003",
+      "front": "What happens when you add independent Poisson counts, and what is the Poisson process view?",
+      "back": "<b>Intuition</b>: merging independent streams of rare events just pools their rates.<br><br><b>Fact</b>: if \\( X \\sim \\text{Poisson}(\\lambda_1) \\) and \\( Y \\sim \\text{Poisson}(\\lambda_2) \\) are independent, then \\( X + Y \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2) \\).<br><br><b>Process view</b>: events arriving at constant rate \\( \\lambda \\) form a Poisson process, where the count in any interval of length \\( t \\) is \\( \\text{Poisson}(\\lambda t) \\) and disjoint intervals are independent.<br><br><b>Why it matters</b>: this additivity makes the Poisson the natural model for combining event sources.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "poisson-process"
+      ]
+    },
+    {
+      "uid": "probabilities-10-004",
+      "front": "What assumptions underlie the Poisson model for event counts?",
+      "back": "<b>Intuition</b>: events must be independent, occur at a steady average rate, and not clump into simultaneous bursts.<br><br><b>Conditions</b>: (1) events in disjoint intervals are independent; (2) the rate \\( \\lambda \\) is constant over the window; (3) two events cannot occur at exactly the same instant.<br><br><b>Failure cases</b>: contagious events (one triggers another) break independence; rush-hour traffic breaks the constant rate.<br><br><b>Why it matters</b>: when these hold the count is Poisson, and checking them prevents misusing it for clustered or time-varying data.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "assumptions"
+      ]
+    },
+    {
+      "uid": "probabilities-10-005",
+      "front": "What does the hypergeometric distribution model, and how does it differ from the binomial?",
+      "back": "<b>Intuition</b>: it counts successes when you draw without replacement from a finite population, so each draw changes the odds for the next.<br><br><b>Setup</b>: a population of \\( N \\) items with \\( K \\) successes; draw \\( n \\) without replacement; \\( X \\) = successes drawn.<br><br><b>PMF</b>: \\( P(X = k) = \\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}} \\), with mean \\( n\\frac{K}{N} \\).<br><br><b>Contrast</b>: the binomial assumes replacement (constant \\( p \\)); the hypergeometric does not.<br><br><b>Why it matters</b>: it is the correct model for sampling from a fixed pool, like cards or quality inspection.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "hypergeometric"
+      ]
+    },
+    {
+      "uid": "probabilities-10-006",
+      "front": "When is the binomial a good approximation to the hypergeometric?",
+      "back": "<b>Intuition</b>: if you take only a tiny bite of a huge population, removing a few items barely changes the composition, so with and without replacement look the same.<br><br><b>Rule of thumb</b>: when the sample is small relative to the population (say \\( n \\lt 0.05\\,N \\)), \\( \\text{Hypergeometric}(N, K, n) \\approx \\text{Binomial}(n, K/N) \\).<br><br><b>Example</b>: sampling 5 voters from millions is effectively binomial.<br><br><b>Why it matters</b>: it justifies treating survey sampling as independent binomial trials.",
+      "tags": [
+        "ch10",
+        "discrete-distributions",
+        "approximation"
+      ]
+    },
+    {
+      "uid": "probabilities-10-007",
+      "front": "A call center receives calls at an average rate of 3 per hour (Poisson process). What is the probability of exactly 5 calls in a given hour?",
+      "back": "<b>Intuition</b>: plug the rate into the Poisson PMF with \\( \\lambda = 3 \\) and \\( k = 5 \\).<br><br><b>Setup</b>: \\( X \\sim \\text{Poisson}(3) \\).<br><br><b>Solution</b>: \\( P(X = 5) = \\frac{3^5 e^{-3}}{5!} = \\frac{243\\,e^{-3}}{120} \\approx 0.1008 \\).<br><br><b>Answer</b>: about \\( 0.101 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.poisson(3, 4_000_000) == 5).mean())  # ~0.101</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "poisson"
+      ]
+    },
+    {
+      "uid": "probabilities-10-008",
+      "front": "Emails arrive at an average of 2 per minute (Poisson). What is the probability of at least one email in a given minute?",
+      "back": "<b>Intuition</b>: it is easier to compute the chance of zero and subtract from 1.<br><br><b>Setup</b>: \\( X \\sim \\text{Poisson}(2) \\), want \\( P(X \\ge 1) = 1 - P(X = 0) \\).<br><br><b>Solution</b>: \\( P(X = 0) = e^{-2} \\approx 0.135 \\), so \\( P(X \\ge 1) = 1 - e^{-2} \\approx 0.865 \\).<br><br><b>Answer</b>: about \\( 0.865 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.poisson(2, 4_000_000) &gt;= 1).mean())  # ~0.865</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "poisson"
+      ]
+    },
+    {
+      "uid": "probabilities-10-009",
+      "front": "Out of 1000 independent items, each defective with probability 0.002, what is the probability of zero defects (using the Poisson approximation)?",
+      "back": "<b>Intuition</b>: many trials, tiny probability, so the count is approximately Poisson with \\( \\lambda = np = 2 \\).<br><br><b>Setup</b>: the exact model is \\( \\text{Binomial}(1000, 0.002) \\); approximate by \\( \\text{Poisson}(2) \\).<br><br><b>Solution</b>: \\( P(X = 0) \\approx e^{-2} \\approx 0.135 \\); the exact binomial \\( 0.998^{1000} \\approx 0.1351 \\) agrees.<br><br><b>Answer</b>: about \\( 0.135 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.binomial(1000, 0.002, 4_000_000) == 0).mean())  # ~0.135</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "poisson-limit"
+      ]
+    },
+    {
+      "uid": "probabilities-10-010",
+      "front": "Two independent Poisson streams have rates 2 and 3 per minute. What is the probability their combined count in a minute equals 4?",
+      "back": "<b>Intuition</b>: independent Poisson streams merge into one Poisson whose rate is the sum, so use \\( \\lambda = 5 \\).<br><br><b>Setup</b>: total \\( \\sim \\text{Poisson}(2 + 3) = \\text{Poisson}(5) \\), want \\( P(\\text{total} = 4) \\).<br><br><b>Solution</b>: \\( P(\\text{total} = 4) = \\frac{5^4 e^{-5}}{4!} = \\frac{625\\,e^{-5}}{24} \\approx 0.1755 \\).<br><br><b>Answer</b>: about \\( 0.176 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ntotal = rng.poisson(2, 4_000_000) + rng.poisson(3, 4_000_000)\nprint((total == 4).mean())  # ~0.176</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "poisson-process"
+      ]
+    },
+    {
+      "uid": "probabilities-10-011",
+      "front": "You are dealt 5 cards from a standard deck. What is the probability of getting exactly 2 aces?",
+      "back": "<b>Intuition</b>: choose 2 of the 4 aces and 3 of the 48 non-aces, over all 5-card hands; this is sampling without replacement.<br><br><b>Setup</b>: hypergeometric with \\( N = 52 \\), \\( K = 4 \\) aces, \\( n = 5 \\).<br><br><b>Solution</b>: \\( P(X = 2) = \\frac{\\binom{4}{2}\\binom{48}{3}}{\\binom{52}{5}} = \\frac{6 \\times 17296}{2{,}598{,}960} \\approx 0.0399 \\).<br><br><b>Answer</b>: about \\( 0.0399 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.hypergeometric(4, 48, 5, 4_000_000) == 2).mean())  # ~0.040</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "hypergeometric"
+      ]
+    },
+    {
+      "uid": "probabilities-10-012",
+      "front": "What is the expected number of aces in a 5-card hand?",
+      "back": "<b>Intuition</b>: use indicators; each of the 5 cards is an ace with probability \\( 4/52 \\), and linearity adds them even though the draws are dependent.<br><br><b>Setup</b>: \\( X = \\sum_{i=1}^{5} \\mathbf{1}_{\\text{card } i \\text{ is an ace}} \\), equivalently the hypergeometric mean \\( nK/N \\).<br><br><b>Solution</b>: \\( E[X] = 5 \\times \\frac{4}{52} = \\frac{5}{13} \\approx 0.385 \\).<br><br><b>Answer</b>: \\( 5/13 \\approx 0.385 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.hypergeometric(4, 48, 5, 4_000_000).mean())  # ~0.385</code></pre>",
+      "tags": [
+        "ch10",
+        "exercises",
+        "hypergeometric"
+      ]
+    }
+  ]
+}

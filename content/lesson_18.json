@@ -1,0 +1,133 @@
+{
+  "id": "18",
+  "title": "Lesson 18: Concentration and Limit Theorems",
+  "lesson_title": "Concentration and Limit Theorems",
+  "objectives": [
+    "State the law of large numbers (weak and strong)",
+    "State and apply the central limit theorem and its conditions",
+    "Distinguish the LLN (limit) from the CLT (fluctuations)",
+    "Use exponential concentration (Hoeffding) and 1/sqrt(n) standard error"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-18-001",
+      "front": "What does the law of large numbers say, and what is the difference between its weak and strong forms?",
+      "back": "<b>Intuition</b>: average enough independent draws and the sample mean settles on the true mean; luck averages out.<br><br><b>Statement</b>: for i.i.d. \\( X_i \\) with mean \\( \\mu \\), the sample mean \\( \\bar X_n \\to \\mu \\).<br><br><b>Weak vs strong</b>: the weak law says \\( \\bar X_n \\) converges in probability (for any tolerance, the chance of exceeding it vanishes); the strong law says it converges almost surely (the sequence itself lands at \\( \\mu \\) with probability 1).<br><br><b>Why it matters</b>: it is the guarantee that makes averaging, polling, and Monte Carlo estimation work.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "lln"
+      ]
+    },
+    {
+      "uid": "probabilities-18-002",
+      "front": "What does the central limit theorem say?",
+      "back": "<b>Intuition</b>: add up many small independent effects and, whatever their individual shapes, the total looks bell-shaped.<br><br><b>Statement</b>: for i.i.d. \\( X_i \\) with mean \\( \\mu \\) and variance \\( \\sigma^2 \\), the standardized sum \\( \\frac{\\sum X_i - n\\mu}{\\sigma\\sqrt{n}} \\) converges to \\( N(0,1) \\).<br><br><b>Equivalently</b>: \\( \\bar X_n \\approx N(\\mu, \\sigma^2/n) \\).<br><br><b>Why it matters</b>: it explains why the normal distribution is everywhere and justifies normal-based confidence intervals and tests.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "clt"
+      ]
+    },
+    {
+      "uid": "probabilities-18-003",
+      "front": "What conditions does the classical central limit theorem require, and when can it fail?",
+      "back": "<b>Intuition</b>: the bell shape emerges when many comparable independent pieces add up, with none dominating.<br><br><b>Conditions</b>: independent, identically distributed terms with finite mean and finite variance.<br><br><b>Failure cases</b>: heavy-tailed variables with infinite variance (for example Cauchy) do not converge to a normal; strong dependence or a single dominant term also breaks it.<br><br><b>Rate</b>: the approximation improves as \\( n \\) grows, faster for less skewed variables.<br><br><b>Why it matters</b>: knowing the conditions keeps you from applying normal approximations where they do not hold.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "clt"
+      ]
+    },
+    {
+      "uid": "probabilities-18-004",
+      "front": "How do the law of large numbers and the central limit theorem describe different things?",
+      "back": "<b>Intuition</b>: the LLN says where the average goes; the CLT says how it wobbles on the way there.<br><br><b>Contrast</b>: the LLN states \\( \\bar X_n \\to \\mu \\) (the center converges); the CLT describes the fluctuations, which shrink like \\( 1/\\sqrt{n} \\) and are approximately normal after rescaling.<br><br><b>Together</b>: \\( \\bar X_n \\approx \\mu + \\frac{\\sigma}{\\sqrt n} Z \\) with \\( Z \\sim N(0,1) \\).<br><br><b>Why it matters</b>: one gives the limit, the other gives the error bars around it.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "comparison"
+      ]
+    },
+    {
+      "uid": "probabilities-18-005",
+      "front": "What do Chernoff and Hoeffding bounds add beyond Chebyshev?",
+      "back": "<b>Intuition</b>: for a sum of many independent variables, the tails decay exponentially, far faster than Chebyshev's \\( 1/k^2 \\).<br><br><b>Hoeffding</b>: for the mean of \\( n \\) independent variables bounded in \\( [0,1] \\), \\( P(|\\bar X - \\mu| \\ge \\varepsilon) \\le 2e^{-2n\\varepsilon^2} \\).<br><br><b>Contrast</b>: the exponential in \\( n \\) makes these bounds tight enough for high-probability guarantees, unlike the polynomial Chebyshev bound.<br><br><b>Why it matters</b>: they are the backbone of concentration of measure, learning theory, and randomized algorithm analysis.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "concentration"
+      ]
+    },
+    {
+      "uid": "probabilities-18-006",
+      "front": "Why does estimation error shrink like \\( 1/\\sqrt{n} \\), and what does that imply for sample size?",
+      "back": "<b>Intuition</b>: averaging \\( n \\) independent measurements cuts the standard deviation by \\( \\sqrt n \\), so error falls slowly.<br><br><b>Fact</b>: the standard error of the sample mean is \\( \\sigma/\\sqrt n \\), so a 95% interval has half-width about \\( 1.96\\,\\sigma/\\sqrt n \\).<br><br><b>Consequence</b>: halving the error needs about four times the data; estimating a proportion within \\( \\pm 1\\% \\) at 95% confidence needs about \\( n \\approx (1.96/0.01)^2 \\times 0.25 \\approx 9600 \\).<br><br><b>Why it matters</b>: it sets realistic expectations for how much data precision costs.",
+      "tags": [
+        "ch18",
+        "limit-theorems",
+        "standard-error"
+      ]
+    },
+    {
+      "uid": "probabilities-18-007",
+      "front": "As you average more and more fair dice, what does the sample mean approach, and roughly how close is it after 10000 rolls?",
+      "back": "<b>Intuition</b>: by the law of large numbers the average converges to the theoretical mean 3.5, with error shrinking like \\( 1/\\sqrt n \\).<br><br><b>Setup</b>: single-die mean 3.5 and standard deviation \\( \\approx 1.71 \\), so the mean of 10000 has standard error \\( \\approx 1.71/100 = 0.017 \\).<br><br><b>Solution</b>: the sample mean lands within a few hundredths of 3.5.<br><br><b>Answer</b>: it approaches 3.5; after 10000 rolls typically within about \\( \\pm 0.02 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.integers(1, 7, 10_000).mean())  # ~3.5</code></pre>",
+      "tags": [
+        "ch18",
+        "exercises",
+        "lln"
+      ]
+    },
+    {
+      "uid": "probabilities-18-008",
+      "front": "You average 30 independent \\( \\text{Uniform}(0,1) \\) values. Using the CLT, estimate \\( P(\\bar X \\gt 0.55) \\).",
+      "back": "<b>Intuition</b>: the average of 30 uniforms is approximately normal, centered at 0.5 with a small spread.<br><br><b>Setup</b>: \\( \\bar X \\approx N(0.5,\\ \\sigma^2/n) \\) with \\( \\sigma^2 = 1/12 \\), so the standard error is \\( \\sqrt{(1/12)/30} \\approx 0.0527 \\).<br><br><b>Solution</b>: \\( z = \\frac{0.55 - 0.5}{0.0527} \\approx 0.95 \\), so \\( P(\\bar X \\gt 0.55) \\approx 1 - \\Phi(0.95) \\approx 0.171 \\).<br><br><b>Answer</b>: about \\( 0.171 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nm = rng.random((1_000_000, 30)).mean(axis=1)\nprint((m &gt; 0.55).mean())  # ~0.171</code></pre>",
+      "tags": [
+        "ch18",
+        "exercises",
+        "clt"
+      ]
+    },
+    {
+      "uid": "probabilities-18-009",
+      "front": "Estimate the probability of getting at least 60 heads in 100 fair coin flips using the normal approximation.",
+      "back": "<b>Intuition</b>: the count of heads is approximately \\( N(np, np(1-p)) \\), so standardize and use the normal tail.<br><br><b>Setup</b>: \\( X \\approx N(50, 25) \\), so \\( \\sigma = 5 \\). With a continuity correction, use 59.5.<br><br><b>Solution</b>: \\( z = \\frac{59.5 - 50}{5} = 1.9 \\), so \\( P(X \\ge 60) \\approx 1 - \\Phi(1.9) \\approx 0.0287 \\); the exact binomial is \\( \\approx 0.0285 \\).<br><br><b>Answer</b>: about \\( 0.028 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint((rng.binomial(100, 0.5, 4_000_000) &gt;= 60).mean())  # ~0.028</code></pre>",
+      "tags": [
+        "ch18",
+        "exercises",
+        "clt"
+      ]
+    },
+    {
+      "uid": "probabilities-18-010",
+      "front": "For the mean of 200 independent fair coins, bound \\( P(|\\bar X - 0.5| \\ge 0.1) \\) with Hoeffding, and compare to the truth.",
+      "back": "<b>Intuition</b>: Hoeffding gives an exponentially small tail for a bounded average, far tighter than Chebyshev.<br><br><b>Setup</b>: values in \\( [0,1] \\), \\( n = 200 \\), \\( \\varepsilon = 0.1 \\), bound \\( 2e^{-2n\\varepsilon^2} \\).<br><br><b>Solution</b>: \\( 2e^{-2 \\times 200 \\times 0.01} = 2e^{-4} \\approx 0.037 \\); the true probability is far smaller, around \\( 0.004 \\).<br><br><b>Answer</b>: at most about \\( 0.037 \\); actual \\( \\approx 0.004 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nm = (rng.random((300_000, 200)) &lt; 0.5).mean(axis=1)\nprint((np.abs(m - 0.5) &gt;= 0.1).mean())  # ~0.004, under the 0.037 bound</code></pre>",
+      "tags": [
+        "ch18",
+        "exercises",
+        "concentration"
+      ]
+    },
+    {
+      "uid": "probabilities-18-011",
+      "front": "You average 100 independent \\( \\text{Exponential}(1) \\) waits. Using the CLT, estimate \\( P(\\bar X \\gt 1.1) \\).",
+      "back": "<b>Intuition</b>: even though a single exponential is skewed, the average of 100 is nearly normal by the CLT.<br><br><b>Setup</b>: \\( \\bar X \\approx N(1,\\ 1/100) \\), since \\( \\text{Exponential}(1) \\) has mean 1 and variance 1; standard error \\( 0.1 \\).<br><br><b>Solution</b>: \\( z = \\frac{1.1 - 1}{0.1} = 1 \\), so \\( P(\\bar X \\gt 1.1) \\approx 1 - \\Phi(1) \\approx 0.159 \\).<br><br><b>Answer</b>: about \\( 0.159 \\) (a touch off due to residual skew).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nm = rng.exponential(1, (400_000, 100)).mean(axis=1)\nprint((m &gt; 1.1).mean())  # ~0.158</code></pre>",
+      "tags": [
+        "ch18",
+        "exercises",
+        "clt"
+      ]
+    },
+    {
+      "uid": "probabilities-18-012",
+      "front": "How many samples do you need to estimate a proportion within \\( \\pm 1\\% \\) at 95% confidence (worst case)?",
+      "back": "<b>Intuition</b>: the margin of error is \\( 1.96 \\) standard errors, and a proportion's variance is largest at \\( p = 0.5 \\), so plan for that worst case.<br><br><b>Setup</b>: margin \\( = 1.96\\sqrt{\\frac{p(1-p)}{n}} \\le 0.01 \\), maximized at \\( p(1-p) = 0.25 \\).<br><br><b>Solution</b>: \\( n \\ge \\frac{1.96^2 \\times 0.25}{0.01^2} = \\frac{0.9604}{0.0001} = 9604 \\).<br><br><b>Answer</b>: about \\( 9604 \\) samples.<br><br><b>Note</b>: this is the arithmetic behind a poll's margin of error; since error scales as \\( 1/\\sqrt n \\), tenfold precision costs a hundredfold data.",
+      "tags": [
+        "ch18",
+        "exercises",
+        "standard-error"
+      ]
+    }
+  ]
+}

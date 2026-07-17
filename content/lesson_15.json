@@ -1,0 +1,133 @@
+{
+  "id": "15",
+  "title": "Lesson 15: Sums, Convolutions, and Moment Generating Functions",
+  "lesson_title": "Sums, Convolutions, and Moment Generating Functions",
+  "objectives": [
+    "Find distributions of sums via convolution",
+    "Know which families are closed under addition",
+    "Use the MGF to generate moments and identify distributions",
+    "Turn sums into products of MGFs"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-15-001",
+      "front": "How do you find the distribution of the sum of two independent random variables?",
+      "back": "<b>Intuition</b>: to land on a total \\( s \\), the two parts must split \\( s \\) between them somehow, so you sum over all the splits.<br><br><b>Method</b>: the PMF or PDF of \\( X + Y \\) is the convolution of the two, mixing every way the pieces add to the target.<br><br><b>Example</b>: for two dice, \\( P(\\text{sum}=7) \\) collects all pairs \\( (k, 7-k) \\).<br><br><b>Why it matters</b>: sums appear constantly (totals, averages, repeated trials), and convolution is the general tool for their distributions.",
+      "tags": [
+        "ch15",
+        "sums",
+        "convolution"
+      ]
+    },
+    {
+      "uid": "probabilities-15-002",
+      "front": "What is the convolution formula for the sum \\( Z = X + Y \\) of independent variables?",
+      "back": "<b>Intuition</b>: fix one variable at a value, force the other to make up the rest, and add over all choices.<br><br><b>Formulas</b>: discrete \\( p_Z(z) = \\sum_k p_X(k)\\,p_Y(z - k) \\); continuous \\( f_Z(z) = \\int f_X(x)\\,f_Y(z - x)\\,dx \\).<br><br><b>Example</b>: the sum of two \\( \\text{Uniform}(0,1) \\) has a triangular density on \\( [0,2] \\), peaking at 1.<br><br><b>Why it matters</b>: it is the exact mechanism behind sums, though moment generating functions are often faster.",
+      "tags": [
+        "ch15",
+        "sums",
+        "convolution"
+      ]
+    },
+    {
+      "uid": "probabilities-15-003",
+      "front": "Which distributions stay in the same family when you add independent copies?",
+      "back": "<b>Intuition</b>: some families are closed under addition, so summing keeps the same shape with combined parameters.<br><br><ul><li>\\( \\text{Binomial}(m,p) + \\text{Binomial}(n,p) = \\text{Binomial}(m+n,p) \\) (same \\( p \\)).</li><li>\\( \\text{Poisson}(\\lambda_1) + \\text{Poisson}(\\lambda_2) = \\text{Poisson}(\\lambda_1 + \\lambda_2) \\).</li><li>\\( N(\\mu_1,\\sigma_1^2) + N(\\mu_2,\\sigma_2^2) = N(\\mu_1+\\mu_2,\\ \\sigma_1^2+\\sigma_2^2) \\).</li><li>\\( k \\) i.i.d. \\( \\text{Exponential}(\\lambda) \\) sum to \\( \\text{Gamma}(k,\\lambda) \\).</li></ul><b>Why it matters</b>: recognizing closure saves you from convolving and gives the answer instantly.",
+      "tags": [
+        "ch15",
+        "sums",
+        "closure"
+      ]
+    },
+    {
+      "uid": "probabilities-15-004",
+      "front": "What is the moment generating function, and what makes it a fingerprint of a distribution?",
+      "back": "<b>Intuition</b>: the MGF packs all the moments of a distribution into a single function you can differentiate.<br><br><b>Definition</b>: \\( M_X(t) = E[e^{tX}] \\), when it exists near \\( t = 0 \\).<br><br><b>Fingerprint</b>: if two variables have the same MGF, they have the same distribution (uniqueness).<br><br><b>Why it matters</b>: it turns hard questions about sums and moments into easy algebra and identification.",
+      "tags": [
+        "ch15",
+        "mgf",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-15-005",
+      "front": "How does the MGF generate the moments of a distribution?",
+      "back": "<b>Intuition</b>: the \\( n \\)-th derivative of \\( M_X \\) at 0 pulls out the \\( n \\)-th moment, because differentiating \\( e^{tX} \\) brings down a factor of \\( X \\).<br><br><b>Rule</b>: \\( M_X^{(n)}(0) = E[X^n] \\). So \\( M'(0) = E[X] \\) and \\( M''(0) = E[X^2] \\), giving \\( \\text{Var}(X) = M''(0) - M'(0)^2 \\).<br><br><b>Example</b>: for \\( \\text{Exponential}(\\lambda) \\), \\( M(t) = \\frac{\\lambda}{\\lambda - t} \\) gives \\( E[X] = 1/\\lambda \\) and \\( E[X^2] = 2/\\lambda^2 \\).<br><br><b>Why it matters</b>: it is a mechanical way to get moments without integrating each one.",
+      "tags": [
+        "ch15",
+        "mgf",
+        "moments"
+      ]
+    },
+    {
+      "uid": "probabilities-15-006",
+      "front": "Why is the MGF of a sum of independent variables the product of their MGFs?",
+      "back": "<b>Intuition</b>: the exponential of a sum factors into a product, and independence lets you split the expectation.<br><br><b>Fact</b>: for independent \\( X, Y \\), \\( M_{X+Y}(t) = E[e^{t(X+Y)}] = E[e^{tX}]E[e^{tY}] = M_X(t)M_Y(t) \\).<br><br><b>Use</b>: multiply MGFs, recognize the product, and read off the sum's distribution, which proves the closure results directly. Multiplying two Poisson MGFs gives another Poisson MGF with the summed rate.<br><br><b>Why it matters</b>: it converts convolution (hard) into multiplication (easy).",
+      "tags": [
+        "ch15",
+        "mgf",
+        "sums"
+      ]
+    },
+    {
+      "uid": "probabilities-15-007",
+      "front": "What is the probability that two fair dice sum to 7, viewed as a convolution?",
+      "back": "<b>Intuition</b>: for a total of 7, the first die can be any value 1 to 6 and the second is forced to complete it, always possible.<br><br><b>Setup</b>: \\( P(\\text{sum}=7) = \\sum_{k=1}^{6} P(X_1 = k)\\,P(X_2 = 7 - k) \\).<br><br><b>Solution</b>: each of the 6 terms is \\( \\frac{1}{6}\\cdot\\frac{1}{6} = \\frac{1}{36} \\), giving \\( 6/36 = 1/6 \\). Seven is the most likely sum, the peak of the triangular convolution.<br><br><b>Answer</b>: \\( 1/6 \\approx 0.167 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (3_000_000, 2))\nprint((d.sum(axis=1) == 7).mean())  # ~0.167</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "convolution"
+      ]
+    },
+    {
+      "uid": "probabilities-15-008",
+      "front": "If \\( X \\sim \\text{Binomial}(10, 0.5) \\) and \\( Y \\sim \\text{Binomial}(10, 0.5) \\) are independent, what is \\( P(X + Y = 10) \\)?",
+      "back": "<b>Intuition</b>: binomials with the same \\( p \\) add, so the total is 20 independent flips, and 10 heads is the center.<br><br><b>Setup</b>: \\( X + Y \\sim \\text{Binomial}(20, 0.5) \\).<br><br><b>Solution</b>: \\( P(X+Y = 10) = \\binom{20}{10}(0.5)^{20} = \\frac{184756}{1048576} \\approx 0.1762 \\).<br><br><b>Answer</b>: about \\( 0.176 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\ntotal = rng.binomial(10, 0.5, N) + rng.binomial(10, 0.5, N)\nprint((total == 10).mean())  # ~0.176</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "closure"
+      ]
+    },
+    {
+      "uid": "probabilities-15-009",
+      "front": "What are the mean and variance of the sum of 12 independent \\( \\text{Uniform}(0,1) \\) variables, and why is this sum a handy trick?",
+      "back": "<b>Intuition</b>: means and variances of independent variables add, so scale the single-uniform values by 12.<br><br><b>Setup</b>: each uniform has mean \\( 1/2 \\) and variance \\( 1/12 \\).<br><br><b>Solution</b>: sum mean \\( = 12 \\times \\tfrac12 = 6 \\), variance \\( = 12 \\times \\tfrac{1}{12} = 1 \\). By the central limit theorem the sum is close to \\( N(6, 1) \\), so \\( (\\text{sum} - 6) \\) is a quick approximate standard normal.<br><br><b>Answer</b>: mean 6, variance 1 (approximately standard normal after centering).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = rng.random((2_000_000, 12)).sum(axis=1)\nprint(s.mean(), s.var())  # ~6, ~1</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "sums"
+      ]
+    },
+    {
+      "uid": "probabilities-15-010",
+      "front": "For two independent \\( \\text{Uniform}(0,1) \\) variables, what is \\( P(X + Y \\lt 0.5) \\)?",
+      "back": "<b>Intuition</b>: the sum has a triangular density on \\( [0,2] \\) peaking at 1; near 0 the density is small, so little probability lies below 0.5.<br><br><b>Setup</b>: geometrically, \\( X + Y \\lt 0.5 \\) is the corner triangle of the unit square with legs 0.5.<br><br><b>Solution</b>: area \\( = \\tfrac12 (0.5)^2 = 0.125 \\).<br><br><b>Answer</b>: \\( 0.125 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = rng.random((3_000_000, 2)).sum(axis=1)\nprint((s &lt; 0.5).mean())  # ~0.125</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "convolution"
+      ]
+    },
+    {
+      "uid": "probabilities-15-011",
+      "front": "Let \\( X \\) and \\( Y \\) be independent \\( \\text{Exponential}(1) \\) waits. What is \\( P(X + Y \\lt 1) \\)?",
+      "back": "<b>Intuition</b>: the sum of exponentials is a Gamma (an Erlang), the waiting time for the 2nd event in a rate-1 Poisson process.<br><br><b>Setup</b>: \\( X + Y \\sim \\text{Gamma}(2, 1) \\), whose CDF is \\( F(t) = 1 - e^{-t}(1 + t) \\).<br><br><b>Solution</b>: \\( P(X + Y \\lt 1) = 1 - e^{-1}(1 + 1) = 1 - 2e^{-1} \\approx 0.264 \\).<br><br><b>Answer</b>: about \\( 0.264 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 3_000_000\ns = rng.exponential(1, N) + rng.exponential(1, N)\nprint((s &lt; 1).mean())  # ~0.264</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "closure"
+      ]
+    },
+    {
+      "uid": "probabilities-15-012",
+      "front": "Using the MGF of an \\( \\text{Exponential}(1) \\), find \\( E[X] \\) and \\( E[X^2] \\).",
+      "back": "<b>Intuition</b>: the MGF is a moment machine; differentiate it at 0 to read off moments without integrating.<br><br><b>Setup</b>: for \\( \\text{Exponential}(\\lambda) \\), \\( M(t) = \\frac{\\lambda}{\\lambda - t} \\); here \\( \\lambda = 1 \\), so \\( M(t) = (1 - t)^{-1} \\).<br><br><b>Solution</b>: \\( M'(t) = (1-t)^{-2} \\Rightarrow E[X] = M'(0) = 1 \\); \\( M''(t) = 2(1-t)^{-3} \\Rightarrow E[X^2] = M''(0) = 2 \\). Then \\( \\text{Var}(X) = 2 - 1 = 1 \\).<br><br><b>Answer</b>: \\( E[X] = 1 \\), \\( E[X^2] = 2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.exponential(1, 3_000_000)\nprint(x.mean(), (x**2).mean())  # ~1, ~2</code></pre>",
+      "tags": [
+        "ch15",
+        "exercises",
+        "mgf"
+      ]
+    }
+  ]
+}

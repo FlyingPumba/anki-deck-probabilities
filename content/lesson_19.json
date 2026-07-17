@@ -1,0 +1,133 @@
+{
+  "id": "19",
+  "title": "Lesson 19: Monte Carlo with numpy",
+  "lesson_title": "Monte Carlo with numpy",
+  "objectives": [
+    "Estimate probabilities and expectations by averaging simulated trials",
+    "Know the 1/sqrt(N) convergence rate and standard error",
+    "Seed for reproducibility and vectorize for speed",
+    "Estimate integrals and classic probabilities by simulation"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-19-001",
+      "front": "What is the core idea of a Monte Carlo estimate?",
+      "back": "<b>Intuition</b>: instead of computing a probability or expectation exactly, simulate the random experiment many times and average the results; the law of large numbers pulls that average to the true value.<br><br><b>Method</b>: for a probability, average an indicator (the fraction of trials where the event occurs); for an expectation, average the quantity of interest.<br><br><b>Example</b>: estimate \\( P(\\text{event}) \\) as (successful trials) / (total trials).<br><br><b>Why it matters</b>: it turns any probability question you can simulate into a computation, even when the math is hard or unknown.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "principle"
+      ]
+    },
+    {
+      "uid": "probabilities-19-002",
+      "front": "How fast does a Monte Carlo estimate converge, and what does that cost?",
+      "back": "<b>Intuition</b>: the estimate is a sample mean, so its error shrinks like the standard error of an average, not linearly in the number of trials.<br><br><b>Rate</b>: the error scales as \\( 1/\\sqrt{N} \\), so cutting the error in half needs four times the samples, and one more decimal digit of accuracy needs a hundred times more.<br><br><b>Consequence</b>: Monte Carlo is easy to code but expensive for high precision.<br><br><b>Why it matters</b>: knowing the \\( 1/\\sqrt N \\) rate sets expectations and motivates variance-reduction tricks.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "convergence"
+      ]
+    },
+    {
+      "uid": "probabilities-19-003",
+      "front": "Why and how do you seed the random generator in a simulation?",
+      "back": "<b>Intuition</b>: a fixed seed makes the draws reproducible, so you and others get the same numbers every run, which is essential for debugging and verifying.<br><br><b>Method</b>: create a generator with a seed, <code>rng = np.random.default_rng(0)</code>, and draw all randomness from it.<br><br><b>Modern practice</b>: prefer the <code>Generator</code> API over the legacy global <code>np.random.seed</code>.<br><br><b>Why it matters</b>: reproducibility is a requirement for trustworthy experiments, and a shared seed lets a reviewer rerun and confirm.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "reproducibility"
+      ]
+    },
+    {
+      "uid": "probabilities-19-004",
+      "front": "Why should Monte Carlo simulations be vectorized rather than written as Python loops?",
+      "back": "<b>Intuition</b>: generating all trials at once as arrays and operating on them with numpy is far faster than looping one trial at a time, because the work runs in compiled code.<br><br><b>Pattern</b>: draw a whole array (or matrix) of samples, apply boolean masks and reductions like <code>.mean()</code>, and avoid per-trial Python.<br><br><b>Example</b>: <code>(rng.random(N) &lt; p).mean()</code> simulates \\( N \\) Bernoulli trials in one line.<br><br><b>Why it matters</b>: vectorization is what makes millions of trials run in a fraction of a second.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "vectorization"
+      ]
+    },
+    {
+      "uid": "probabilities-19-005",
+      "front": "How do you estimate a probability versus an expectation by simulation?",
+      "back": "<b>Intuition</b>: a probability is just the expectation of an indicator, so both are averages, differing only in what you average.<br><br><b>Probability</b>: compute the boolean condition per trial and take its mean, giving the fraction of successes.<br><br><b>Expectation</b>: compute the numeric quantity per trial and take its mean.<br><br><b>Example</b>: \\( P(\\text{sum} \\gt 10) \\) is <code>(sums &gt; 10).mean()</code>; \\( E[\\text{sum}] \\) is <code>sums.mean()</code>.<br><br><b>Why it matters</b>: seeing both as sample means unifies the whole simulation toolkit.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "estimation"
+      ]
+    },
+    {
+      "uid": "probabilities-19-006",
+      "front": "How do you gauge the uncertainty of a Monte Carlo estimate?",
+      "back": "<b>Intuition</b>: since the estimate is a sample mean, it comes with a standard error telling you how much it would wobble across reruns.<br><br><b>Formula</b>: for estimating a probability \\( p \\) from \\( N \\) trials, the standard error is \\( \\sqrt{p(1-p)/N} \\); a rough 95% interval is the estimate plus or minus twice that.<br><br><b>Example</b>: estimating \\( p \\approx 0.5 \\) with \\( N = 10^4 \\) gives standard error \\( 0.005 \\), so about \\( \\pm 0.01 \\).<br><br><b>Why it matters</b>: an estimate without its error is incomplete, and the standard error tells you whether \\( N \\) is large enough.",
+      "tags": [
+        "ch19",
+        "monte-carlo",
+        "standard-error"
+      ]
+    },
+    {
+      "uid": "probabilities-19-007",
+      "front": "How do you estimate \\( \\pi \\) with Monte Carlo, and what value should you get?",
+      "back": "<b>Intuition</b>: scatter random points in the unit square; the fraction landing inside the quarter circle equals the ratio of areas, which is \\( \\pi/4 \\).<br><br><b>Setup</b>: draw \\( (x, y) \\) uniform on \\( [0,1]^2 \\); a point is inside if \\( x^2 + y^2 \\le 1 \\).<br><br><b>Solution</b>: \\( \\pi \\approx 4 \\times (\\text{fraction inside}) \\).<br><br><b>Answer</b>: about \\( 3.1416 \\); accuracy improves like \\( 1/\\sqrt N \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nxy = rng.random((4_000_000, 2))\ninside = (xy[:, 0]**2 + xy[:, 1]**2) &lt;= 1\nprint(4 * inside.mean())  # ~3.14</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "monte-carlo"
+      ]
+    },
+    {
+      "uid": "probabilities-19-008",
+      "front": "Estimate the probability that three fair dice sum to at least 15, and give the exact value.",
+      "back": "<b>Intuition</b>: simulate many triples, take the fraction with sum at least 15, and cross-check against a direct count.<br><br><b>Setup</b>: sums range 3 to 18; count outcomes with sum \\( \\ge 15 \\) out of \\( 6^3 = 216 \\).<br><br><b>Solution</b>: favorable counts are 15:10, 16:6, 17:3, 18:1, totaling 20, so \\( P = 20/216 \\approx 0.0926 \\).<br><br><b>Answer</b>: \\( 20/216 \\approx 0.093 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = rng.integers(1, 7, (4_000_000, 3)).sum(axis=1)\nprint((s &gt;= 15).mean())  # ~0.093</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "monte-carlo"
+      ]
+    },
+    {
+      "uid": "probabilities-19-009",
+      "front": "Estimate the expected value of the maximum of three fair dice.",
+      "back": "<b>Intuition</b>: average the per-trial maximum; the tail-sum formula gives the exact value to compare against.<br><br><b>Setup</b>: \\( E[\\max] = \\sum_{k=1}^{6}\\left[1 - \\left(\\frac{k-1}{6}\\right)^3\\right] \\).<br><br><b>Solution</b>: this equals \\( 6 - \\frac{0+1+8+27+64+125}{216} = 6 - \\frac{225}{216} \\approx 4.958 \\).<br><br><b>Answer</b>: about \\( 4.958 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.integers(1, 7, (4_000_000, 3)).max(axis=1).mean())  # ~4.96</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "monte-carlo"
+      ]
+    },
+    {
+      "uid": "probabilities-19-010",
+      "front": "How can you estimate the integral \\( \\int_0^1 e^{-x^2}\\,dx \\) by Monte Carlo?",
+      "back": "<b>Intuition</b>: an integral over \\( [0,1] \\) is the average value of the integrand, and averaging at random uniform points estimates that mean.<br><br><b>Setup</b>: \\( \\int_0^1 g(x)\\,dx = E[g(U)] \\) for \\( U \\sim \\text{Uniform}(0,1) \\), so average \\( e^{-U^2} \\).<br><br><b>Solution</b>: the estimate converges to \\( \\approx 0.7468 \\) (the true value has no elementary closed form).<br><br><b>Answer</b>: about \\( 0.7468 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nu = rng.random(4_000_000)\nprint(np.exp(-u**2).mean())  # ~0.747</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "monte-carlo"
+      ]
+    },
+    {
+      "uid": "probabilities-19-011",
+      "front": "Estimate by simulation the probability that among 23 people at least two share a birthday.",
+      "back": "<b>Intuition</b>: with 23 people there are \\( \\binom{23}{2} = 253 \\) pairs, each a chance to collide, so a match is more likely than intuition suggests.<br><br><b>Setup</b>: simulate rooms of 23 random birthdays (365 days) and check each room for a repeat.<br><br><b>Solution</b>: the estimate lands near the exact \\( 1 - \\frac{365!/(365-23)!}{365^{23}} \\approx 0.5073 \\).<br><br><b>Answer</b>: about \\( 0.507 \\), better than even odds.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ndays = rng.integers(0, 365, (1_000_000, 23))\ndays.sort(axis=1)\nmatch = (np.diff(days, axis=1) == 0).any(axis=1)\nprint(match.mean())  # ~0.507</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "monte-carlo"
+      ]
+    },
+    {
+      "uid": "probabilities-19-012",
+      "front": "You estimate \\( P(\\text{heads}) = 0.5 \\) by simulation at \\( N = 100, 10^4, 10^6 \\). How should the error behave?",
+      "back": "<b>Intuition</b>: the estimate is a sample mean, so its typical error is the standard error \\( \\sqrt{p(1-p)/N} \\), shrinking like \\( 1/\\sqrt N \\).<br><br><b>Setup</b>: the standard error at \\( N \\) is \\( \\sqrt{0.25/N} = 0.5/\\sqrt N \\).<br><br><b>Solution</b>: about \\( 0.05 \\) at \\( N=100 \\), \\( 0.005 \\) at \\( N=10^4 \\), \\( 0.0005 \\) at \\( N=10^6 \\); each 10-fold jump in \\( N \\) tightens the error by \\( \\sqrt{10} \\approx 3.2 \\).<br><br><b>Answer</b>: error falls like \\( 1/\\sqrt N \\), so 100x more samples buys 10x accuracy.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nfor N in (100, 10_000, 1_000_000):\n    print(N, (rng.random(N) &lt; 0.5).mean())  # approaches 0.5</code></pre>",
+      "tags": [
+        "ch19",
+        "exercises",
+        "convergence"
+      ]
+    }
+  ]
+}

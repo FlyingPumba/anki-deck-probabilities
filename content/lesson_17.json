@@ -1,0 +1,133 @@
+{
+  "id": "17",
+  "title": "Lesson 17: Jensen, Cauchy-Schwarz, and the Union Bound",
+  "lesson_title": "Jensen, Cauchy-Schwarz, and the Union Bound",
+  "objectives": [
+    "Recognize convex and concave functions",
+    "Apply Jensen's inequality and its consequences",
+    "Use Cauchy-Schwarz and see why correlation is bounded",
+    "Bound the probability of many events with the union bound"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-17-001",
+      "front": "What is a convex function, and what is the quick test for convexity?",
+      "back": "<b>Intuition</b>: a convex function curves upward like a bowl, so the chord between any two points lies above the curve.<br><br><b>Definition</b>: \\( g \\) is convex if \\( g(tx + (1-t)y) \\le t\\,g(x) + (1-t)g(y) \\) for all \\( t \\in [0,1] \\).<br><br><b>Test</b>: if \\( g'' \\ge 0 \\) everywhere, \\( g \\) is convex; if \\( g'' \\le 0 \\), it is concave.<br><br><b>Examples</b>: \\( x^2, e^x, 1/x \\) (on positives) are convex; \\( \\ln x, \\sqrt{x} \\) are concave.<br><br><b>Why it matters</b>: convexity is the exact condition that fixes which way Jensen's inequality points.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "convexity"
+      ]
+    },
+    {
+      "uid": "probabilities-17-002",
+      "front": "What does Jensen's inequality say for a convex function?",
+      "back": "<b>Intuition</b>: averaging inside a bowl-shaped function undershoots, because the curve bends up away from its chords.<br><br><b>Statement</b>: for convex \\( g \\), \\( E[g(X)] \\ge g(E[X]) \\); for concave \\( g \\), the inequality flips.<br><br><b>Picture</b>: the average of the function values sits above the function of the average.<br><br><b>Example</b>: \\( E[X^2] \\ge (E[X])^2 \\), which is just \\( \\text{Var}(X) \\ge 0 \\).<br><br><b>Why it matters</b>: it relates the mean of a transformed variable to the transform of the mean, appearing all over statistics and information theory.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "jensen"
+      ]
+    },
+    {
+      "uid": "probabilities-17-003",
+      "front": "What useful facts fall out of Jensen's inequality?",
+      "back": "<b>Intuition</b>: pick a convex or concave function and Jensen hands you a free inequality between two expectations.<br><br><ul><li>\\( E[X^2] \\ge (E[X])^2 \\) (variance is non-negative).</li><li>\\( E[1/X] \\ge 1/E[X] \\) for positive \\( X \\), since \\( 1/x \\) is convex.</li><li>\\( E[\\ln X] \\le \\ln E[X] \\), since \\( \\ln \\) is concave.</li><li>AM-GM: the arithmetic mean is at least the geometric mean.</li></ul><b>Why it matters</b>: these show up in estimator bias, the EM algorithm, and entropy bounds.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "jensen"
+      ]
+    },
+    {
+      "uid": "probabilities-17-004",
+      "front": "What does the Cauchy-Schwarz inequality say for random variables, and what famous fact follows?",
+      "back": "<b>Intuition</b>: two variables can align only so much; their expected product cannot exceed the product of their sizes.<br><br><b>Statement</b>: \\( (E[XY])^2 \\le E[X^2]\\,E[Y^2] \\).<br><br><b>Consequence</b>: applied to centered variables, it forces the correlation into \\( [-1, 1] \\), since \\( \\rho^2 = \\frac{\\text{Cov}(X,Y)^2}{\\text{Var}(X)\\text{Var}(Y)} \\le 1 \\).<br><br><b>Equality</b>: holds when \\( Y \\) is a linear function of \\( X \\).<br><br><b>Why it matters</b>: it is why correlation is bounded and underlies many variance and estimation bounds.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "cauchy-schwarz"
+      ]
+    },
+    {
+      "uid": "probabilities-17-005",
+      "front": "What is the union bound (Boole's inequality), and when is it most useful?",
+      "back": "<b>Intuition</b>: the chance that at least one of several events happens is no more than the sum of their chances, because overlaps get counted more than once in that sum.<br><br><b>Statement</b>: \\( P\\!\\left(\\bigcup_i A_i\\right) \\le \\sum_i P(A_i) \\).<br><br><b>Best used</b>: when the events are rare (so overlaps are tiny and the bound is nearly tight) and you only need an upper bound.<br><br><b>Why it matters</b>: it needs no independence and is the workhorse for controlling many bad events at once.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "union-bound"
+      ]
+    },
+    {
+      "uid": "probabilities-17-006",
+      "front": "How is the AM-GM inequality a consequence of Jensen (or convexity)?",
+      "back": "<b>Intuition</b>: because \\( \\ln \\) is concave, the log of an average is at least the average of the logs, which rearranges into arithmetic mean at least geometric mean.<br><br><b>Statement</b>: for non-negative numbers, \\( \\frac{x_1 + \\cdots + x_n}{n} \\ge \\sqrt[n]{x_1 \\cdots x_n} \\).<br><br><b>Derivation</b>: apply Jensen to \\( \\ln \\) with equal weights, then exponentiate.<br><br><b>Equality</b>: only when all the values are equal.<br><br><b>Why it matters</b>: it links a pure-algebra inequality to the probabilistic Jensen inequality and appears in optimization and information theory.",
+      "tags": [
+        "ch17",
+        "inequalities",
+        "am-gm"
+      ]
+    },
+    {
+      "uid": "probabilities-17-007",
+      "front": "For a fair die, compare \\( E[X^2] \\) with \\( (E[X])^2 \\). What is the gap?",
+      "back": "<b>Intuition</b>: since \\( x^2 \\) is convex, Jensen guarantees \\( E[X^2] \\ge (E[X])^2 \\), and the shortfall is exactly the variance.<br><br><b>Setup</b>: \\( E[X] = 3.5 \\), \\( E[X^2] = 91/6 \\).<br><br><b>Solution</b>: \\( E[X^2] = 91/6 \\approx 15.17 \\) while \\( (E[X])^2 = 12.25 \\); the gap is \\( 35/12 = \\text{Var}(X) \\).<br><br><b>Answer</b>: \\( E[X^2] \\approx 15.17 \\ge 12.25 \\), gap \\( = 35/12 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, 4_000_000)\nprint((d**2).mean(), d.mean()**2)  # ~15.17, ~12.25</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "jensen"
+      ]
+    },
+    {
+      "uid": "probabilities-17-008",
+      "front": "For a fair die, compare \\( E[1/X] \\) with \\( 1/E[X] \\).",
+      "back": "<b>Intuition</b>: \\( 1/x \\) is convex, so Jensen gives \\( E[1/X] \\ge 1/E[X] \\); the reciprocal of the average understates the average reciprocal.<br><br><b>Setup</b>: \\( E[X] = 3.5 \\), so \\( 1/E[X] = 2/7 \\approx 0.286 \\).<br><br><b>Solution</b>: \\( E[1/X] = \\frac{1}{6}\\left(1 + \\tfrac12 + \\tfrac13 + \\tfrac14 + \\tfrac15 + \\tfrac16\\right) = \\frac{49}{120} \\approx 0.408 \\), which exceeds \\( 0.286 \\).<br><br><b>Answer</b>: \\( E[1/X] \\approx 0.408 \\ge 0.286 = 1/E[X] \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, 4_000_000)\nprint((1/d).mean(), 1/d.mean())  # ~0.408, ~0.286</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "jensen"
+      ]
+    },
+    {
+      "uid": "probabilities-17-009",
+      "front": "Let \\( X \\sim \\text{Uniform}(1,2) \\). Compare \\( E[\\ln X] \\) with \\( \\ln E[X] \\).",
+      "back": "<b>Intuition</b>: \\( \\ln \\) is concave, so Jensen flips: \\( E[\\ln X] \\le \\ln E[X] \\).<br><br><b>Setup</b>: \\( E[X] = 1.5 \\), so \\( \\ln E[X] = \\ln 1.5 \\approx 0.405 \\).<br><br><b>Solution</b>: \\( E[\\ln X] = \\int_1^2 \\ln x\\,dx = [x\\ln x - x]_1^2 = 2\\ln 2 - 1 \\approx 0.386 \\), which is below \\( 0.405 \\).<br><br><b>Answer</b>: \\( E[\\ln X] \\approx 0.386 \\le 0.405 = \\ln E[X] \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.uniform(1, 2, 4_000_000)\nprint(np.log(x).mean(), np.log(x.mean()))  # ~0.386, ~0.405</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "jensen"
+      ]
+    },
+    {
+      "uid": "probabilities-17-010",
+      "front": "Verify Cauchy-Schwarz for \\( X \\sim N(0,1) \\) and \\( Y = 0.5X + \\varepsilon \\) with independent \\( \\varepsilon \\sim N(0,1) \\), and connect it to correlation.",
+      "back": "<b>Intuition</b>: Cauchy-Schwarz caps how large \\( E[XY] \\) can be relative to the sizes of \\( X \\) and \\( Y \\); for centered variables that cap is exactly \\( |\\rho| \\le 1 \\).<br><br><b>Setup</b>: check \\( (E[XY])^2 \\le E[X^2]E[Y^2] \\). Here \\( E[X^2] = 1 \\), \\( E[Y^2] = 0.25 + 1 = 1.25 \\), \\( E[XY] = 0.5 \\).<br><br><b>Solution</b>: \\( (0.5)^2 = 0.25 \\le 1.25 \\); the ratio \\( 0.25/1.25 = 0.2 = \\rho^2 \\), so \\( |\\rho| \\approx 0.447 \\le 1 \\).<br><br><b>Answer</b>: the inequality holds, and the ratio equals \\( \\rho^2 \\le 1 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\nX = rng.standard_normal(N)\nY = 0.5 * X + rng.standard_normal(N)\nprint((X*Y).mean()**2, (X**2).mean() * (Y**2).mean())  # ~0.25 &lt;= ~1.25</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "cauchy-schwarz"
+      ]
+    },
+    {
+      "uid": "probabilities-17-011",
+      "front": "Three independent events each have probability 0.1. Bound the probability that at least one occurs, and compare to the exact value.",
+      "back": "<b>Intuition</b>: summing the three chances overcounts the overlaps, giving an upper bound that is close when the events are rare.<br><br><b>Setup</b>: union bound \\( P(\\cup A_i) \\le \\sum P(A_i) = 3 \\times 0.1 \\).<br><br><b>Solution</b>: bound \\( = 0.3 \\); the exact value (independent) is \\( 1 - 0.9^3 = 0.271 \\), just under the bound.<br><br><b>Answer</b>: at most \\( 0.3 \\); exact \\( \\approx 0.271 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ne = rng.random((4_000_000, 3)) &lt; 0.1\nprint(e.any(axis=1).mean())  # ~0.271, under the 0.3 bound</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "union-bound"
+      ]
+    },
+    {
+      "uid": "probabilities-17-012",
+      "front": "A system has 10 independent components, each failing with probability 0.05. Bound the probability that at least one fails.",
+      "back": "<b>Intuition</b>: for rare, numerous events the union bound is a fast, safe overestimate of the any-failure probability.<br><br><b>Setup</b>: union bound \\( \\le 10 \\times 0.05 \\).<br><br><b>Solution</b>: bound \\( = 0.5 \\); the exact value (independent) is \\( 1 - 0.95^{10} \\approx 0.401 \\).<br><br><b>Answer</b>: at most \\( 0.5 \\); exact \\( \\approx 0.401 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nfails = rng.random((4_000_000, 10)) &lt; 0.05\nprint(fails.any(axis=1).mean())  # ~0.401, under the 0.5 bound</code></pre>",
+      "tags": [
+        "ch17",
+        "exercises",
+        "union-bound"
+      ]
+    }
+  ]
+}

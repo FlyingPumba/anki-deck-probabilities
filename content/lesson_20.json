@@ -1,0 +1,133 @@
+{
+  "id": "20",
+  "title": "Lesson 20: Simulating and Plotting Distributions",
+  "lesson_title": "Simulating and Plotting Distributions",
+  "objectives": [
+    "Build empirical PMFs, histograms, and empirical CDFs from samples",
+    "Check analytic answers against simulation",
+    "Sample from custom discrete distributions",
+    "Recognize common simulation pitfalls"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-20-001",
+      "front": "How do you build an empirical PMF from simulated samples?",
+      "back": "<b>Intuition</b>: count how often each value appears and divide by the total to get probabilities.<br><br><b>Method</b>: for non-negative integers, <code>np.bincount(samples)</code> gives counts per value; for general values, <code>np.unique(samples, return_counts=True)</code>. Divide counts by their sum to normalize.<br><br><b>Plot</b>: a stem or bar plot of value versus probability shows the PMF.<br><br><b>Why it matters</b>: it turns raw simulation output into the discrete distribution you can compare against theory.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "pmf"
+      ]
+    },
+    {
+      "uid": "probabilities-20-002",
+      "front": "How do you visualize the distribution of continuous samples, and what does density=True do?",
+      "back": "<b>Intuition</b>: a histogram groups samples into bins and shows how many fall in each, approximating the density.<br><br><b>Method</b>: <code>plt.hist(samples, bins=50, density=True)</code>; setting <code>density=True</code> scales the bars so the total area is 1, matching a PDF.<br><br><b>Caution</b>: too few bins hides structure, too many makes it noisy.<br><br><b>Why it matters</b>: overlaying the histogram with the theoretical PDF is the standard visual check that samples follow the intended distribution.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "histogram"
+      ]
+    },
+    {
+      "uid": "probabilities-20-003",
+      "front": "What is the empirical CDF, and how do you compute it from samples?",
+      "back": "<b>Intuition</b>: the empirical CDF at \\( x \\) is the fraction of samples that are at most \\( x \\), a staircase rising from 0 to 1.<br><br><b>Method</b>: sort the samples, and plot the sorted values against \\( \\frac{1}{N}, \\frac{2}{N}, \\dots, 1 \\).<br><br><b>Convergence</b>: by the law of large numbers it approaches the true CDF everywhere as \\( N \\) grows.<br><br><b>Why it matters</b>: it needs no binning choices and is a clean way to read off quantiles like the median from simulation.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "empirical-cdf"
+      ]
+    },
+    {
+      "uid": "probabilities-20-004",
+      "front": "How does simulation serve as a check on an analytic probability answer?",
+      "back": "<b>Intuition</b>: if your formula and a large simulation disagree, one of them is wrong, and the simulation is usually the easier one to trust.<br><br><b>Method</b>: code the experiment, run many trials, and compare the empirical estimate to your computed value; they should agree within a few standard errors.<br><br><b>Caveat</b>: agreement is strong evidence, not proof, and a subtly wrong simulation can match a wrong formula.<br><br><b>Why it matters</b>: this cross-check is the backbone method of this entire deck.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "verification"
+      ]
+    },
+    {
+      "uid": "probabilities-20-005",
+      "front": "How do you sample from a custom discrete distribution in numpy?",
+      "back": "<b>Intuition</b>: give each outcome its probability weight and let the generator pick accordingly.<br><br><b>Method</b>: <code>rng.choice(values, size=N, p=weights)</code>, where the weights are non-negative and sum to 1.<br><br><b>Example</b>: <code>rng.choice([1,2,3], size=N, p=[0.2,0.3,0.5])</code> draws with those probabilities, so the sample mean approaches \\( 1(0.2)+2(0.3)+3(0.5)=2.3 \\).<br><br><b>Why it matters</b>: it lets you simulate any discrete model, from loaded dice to categorical outcomes.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "sampling"
+      ]
+    },
+    {
+      "uid": "probabilities-20-006",
+      "front": "What are common pitfalls when estimating a distribution by simulation?",
+      "back": "<b>Intuition</b>: simulations can mislead if you use too little data, poor bins, or a mishandled random stream.<br><br><ul><li><b>Too few samples</b>: noisy estimates; check the standard error before trusting a number.</li><li><b>Bin choice</b>: histograms distort with too few or too many bins.</li><li><b>Rare events</b>: estimating a tiny probability needs enormous \\( N \\) to see enough occurrences.</li><li><b>Seeding</b>: reusing or mismanaging seeds can create hidden correlations between runs.</li></ul><b>Why it matters</b>: awareness of these keeps simulation an honest check rather than a source of false confidence.",
+      "tags": [
+        "ch20",
+        "simulation",
+        "pitfalls"
+      ]
+    },
+    {
+      "uid": "probabilities-20-007",
+      "front": "Simulate two dice and build the PMF of their sum. What probability do you get for a sum of 7?",
+      "back": "<b>Intuition</b>: count how often each sum occurs and normalize; 7 should be the tallest bar.<br><br><b>Setup</b>: use <code>np.bincount</code> on the sums, then divide by the total.<br><br><b>Solution</b>: the sum of 7 has 6 of 36 equally likely outcomes, so \\( P = 6/36 = 1/6 \\approx 0.167 \\).<br><br><b>Answer</b>: about \\( 0.167 \\), the peak of the triangular PMF.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = rng.integers(1, 7, (4_000_000, 2)).sum(axis=1)\npmf = np.bincount(s) / len(s)\nprint(pmf[7])  # ~0.167</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "pmf"
+      ]
+    },
+    {
+      "uid": "probabilities-20-008",
+      "front": "Simulate a \\( \\text{Poisson}(3) \\) and check its mean and variance against theory.",
+      "back": "<b>Intuition</b>: the Poisson is the rare distribution whose mean and variance are equal, both \\( \\lambda \\).<br><br><b>Setup</b>: draw many \\( \\text{Poisson}(3) \\) samples and compute the sample mean and variance.<br><br><b>Solution</b>: both should be close to \\( \\lambda = 3 \\).<br><br><b>Answer</b>: mean \\( \\approx 3 \\), variance \\( \\approx 3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\np = rng.poisson(3, 4_000_000)\nprint(p.mean(), p.var())  # ~3, ~3</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "verification"
+      ]
+    },
+    {
+      "uid": "probabilities-20-009",
+      "front": "Simulate an exponential with scale 2 (rate 0.5) and confirm its mean from the samples.",
+      "back": "<b>Intuition</b>: numpy's exponential takes the scale (the mean), which is the reciprocal of the rate.<br><br><b>Setup</b>: draw <code>rng.exponential(2, N)</code>; the theoretical mean is the scale, 2.<br><br><b>Solution</b>: the sample mean converges to 2, and a histogram shows the characteristic decaying shape.<br><br><b>Answer</b>: mean \\( \\approx 2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.exponential(2, 4_000_000)   # scale = mean = 2\nprint(x.mean())  # ~2</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "histogram"
+      ]
+    },
+    {
+      "uid": "probabilities-20-010",
+      "front": "Estimate the median of an \\( \\text{Exponential}(1) \\) from samples. What value should it be?",
+      "back": "<b>Intuition</b>: the median is the 50th percentile, read off the empirical CDF (or via <code>np.median</code>); the right skew puts it below the mean of 1.<br><br><b>Setup</b>: draw many \\( \\text{Exponential}(1) \\) samples and take the sample median.<br><br><b>Solution</b>: the median solves \\( 1 - e^{-m} = 0.5 \\), so \\( m = \\ln 2 \\approx 0.693 \\).<br><br><b>Answer</b>: about \\( 0.693 \\), below the mean of 1.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(np.median(rng.exponential(1, 4_000_000)))  # ~0.693</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "empirical-cdf"
+      ]
+    },
+    {
+      "uid": "probabilities-20-011",
+      "front": "Sample from a distribution taking values 1, 2, 3 with probabilities 0.2, 0.3, 0.5. What sample mean should you see?",
+      "back": "<b>Intuition</b>: give the weights to <code>rng.choice</code> and average; the mean is the probability-weighted sum of the values.<br><br><b>Setup</b>: <code>rng.choice([1,2,3], size=N, p=[0.2,0.3,0.5])</code>.<br><br><b>Solution</b>: \\( E[X] = 1(0.2) + 2(0.3) + 3(0.5) = 2.3 \\).<br><br><b>Answer</b>: about \\( 2.3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nc = rng.choice([1, 2, 3], size=4_000_000, p=[0.2, 0.3, 0.5])\nprint(c.mean())  # ~2.3</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "sampling"
+      ]
+    },
+    {
+      "uid": "probabilities-20-012",
+      "front": "From simulated standard normals, estimate the fraction of values within one standard deviation of the mean.",
+      "back": "<b>Intuition</b>: this is the 68 in the 68-95-99.7 rule; simulate and count the fraction with \\( |Z| \\lt 1 \\).<br><br><b>Setup</b>: draw many \\( N(0,1) \\) samples and compute the fraction with absolute value below 1.<br><br><b>Solution</b>: the fraction converges to \\( \\Phi(1) - \\Phi(-1) \\approx 0.6827 \\).<br><br><b>Answer</b>: about \\( 0.683 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nz = rng.standard_normal(4_000_000)\nprint((np.abs(z) &lt; 1).mean())  # ~0.683</code></pre>",
+      "tags": [
+        "ch20",
+        "exercises",
+        "verification"
+      ]
+    }
+  ]
+}

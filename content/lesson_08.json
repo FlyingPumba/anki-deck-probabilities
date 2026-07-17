@@ -1,0 +1,143 @@
+{
+  "id": "08",
+  "title": "Lesson 08: Variance, Covariance, and Correlation",
+  "lesson_title": "Variance, Covariance, and Correlation",
+  "objectives": [
+    "Define covariance and the correlation coefficient",
+    "Compute the variance of sums using covariance",
+    "Understand why uncorrelated does not mean independent",
+    "Apply these to sample means and portfolio risk"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-08-001",
+      "front": "What does covariance measure, and what do its sign and magnitude tell you?",
+      "back": "<b>Intuition</b>: covariance measures whether two variables move together, positive when they rise and fall together, negative when one rises as the other falls.<br><br><b>Definition</b>: \\( \\text{Cov}(X,Y) = E[(X - \\mu_X)(Y - \\mu_Y)] = E[XY] - E[X]E[Y] \\).<br><br><b>Reading it</b>: the sign is meaningful, but the magnitude depends on the units of \\( X \\) and \\( Y \\), so it is hard to interpret on its own.<br><br><b>Why it matters</b>: it is the building block for the variance of sums and for correlation.",
+      "tags": [
+        "ch08",
+        "covariance",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-08-002",
+      "front": "What is the correlation coefficient, and why is it easier to interpret than covariance?",
+      "back": "<b>Intuition</b>: correlation is covariance rescaled by the two standard deviations, stripping out units so it always lands in \\( [-1, 1] \\).<br><br><b>Formula</b>: \\( \\rho_{XY} = \\frac{\\text{Cov}(X,Y)}{\\sigma_X \\sigma_Y} \\).<br><br><b>Reading it</b>: \\( +1 \\) is a perfect positive linear relation, \\( -1 \\) perfect negative, \\( 0 \\) no linear relation.<br><br><b>Why it matters</b>: unlike covariance, correlation is comparable across problems and scale-invariant, so the correlation of heights is the same in inches or centimeters.",
+      "tags": [
+        "ch08",
+        "correlation",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-08-003",
+      "front": "Why is \\( \\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X,Y) \\)?",
+      "back": "<b>Intuition</b>: when you add two variables their individual spreads combine, plus an interaction term for how they co-move.<br><br><b>Derivation</b>: expand \\( E[((X-\\mu_X)+(Y-\\mu_Y))^2] \\), which produces the two variances and twice the covariance.<br><br><b>Consequences</b>: positive covariance makes the sum more volatile; negative covariance calms it; for independent variables the covariance is 0, so variances simply add.<br><br><b>Why it matters</b>: this is the core formula behind portfolio risk and error propagation.",
+      "tags": [
+        "ch08",
+        "variance",
+        "covariance"
+      ]
+    },
+    {
+      "uid": "probabilities-08-004",
+      "front": "Does independence imply zero covariance, and does zero covariance imply independence?",
+      "back": "<b>Intuition</b>: independence is a strong statement about the whole joint distribution; zero covariance only rules out a linear relationship.<br><br><b>Facts</b>: independence \\( \\Rightarrow \\text{Cov} = 0 \\) (hence \\( \\rho = 0 \\)). The converse fails: variables can be uncorrelated yet strongly dependent through a nonlinear relationship.<br><br><b>Exception</b>: for jointly normal variables, zero correlation does imply independence.<br><br><b>Why it matters</b>: uncorrelated is not the same as independent, a classic trap in modeling and in interviews.",
+      "tags": [
+        "ch08",
+        "correlation",
+        "common-trap"
+      ]
+    },
+    {
+      "uid": "probabilities-08-005",
+      "front": "Give a concrete example of two variables that are uncorrelated but not independent.",
+      "back": "<b>Intuition</b>: a symmetric U-shaped relationship has no linear tilt, so covariance is 0, yet knowing one variable pins down the other.<br><br><b>Example</b>: let \\( X \\sim \\text{Uniform}(-1,1) \\) and \\( Y = X^2 \\). By symmetry \\( E[X] = 0 \\) and \\( E[X^3] = 0 \\).<br><br><b>Computation</b>: \\( \\text{Cov}(X, Y) = E[X^3] - E[X]E[X^2] = 0 \\), so \\( \\rho = 0 \\). But \\( Y \\) is a deterministic function of \\( X \\), so they are as dependent as possible.<br><br><b>Why it matters</b>: it shows correlation captures only linear association and misses curved dependence.",
+      "tags": [
+        "ch08",
+        "correlation",
+        "common-trap"
+      ]
+    },
+    {
+      "uid": "probabilities-08-006",
+      "front": "What are the key algebraic properties of covariance?",
+      "back": "<ul><li>Symmetry: \\( \\text{Cov}(X,Y) = \\text{Cov}(Y,X) \\).</li><li>Self: \\( \\text{Cov}(X,X) = \\text{Var}(X) \\).</li><li>Bilinearity: \\( \\text{Cov}(aX + b,\\ cY + d) = ac\\,\\text{Cov}(X,Y) \\); shifts do not matter, scales pull out.</li><li>Additivity: \\( \\text{Cov}(X, Y+Z) = \\text{Cov}(X,Y) + \\text{Cov}(X,Z) \\).</li></ul><b>Intuition</b>: covariance behaves like a product that is linear in each slot.<br><br><b>Why it matters</b>: these rules expand the variance of any linear combination, \\( \\text{Var}(\\sum_i a_i X_i) = \\sum_i \\sum_j a_i a_j \\text{Cov}(X_i, X_j) \\).",
+      "tags": [
+        "ch08",
+        "covariance",
+        "properties"
+      ]
+    },
+    {
+      "uid": "probabilities-08-007",
+      "front": "Why does the variance of the sample mean shrink like \\( \\sigma^2 / n \\)?",
+      "back": "<b>Intuition</b>: averaging independent noises lets them partly cancel, so the average is far steadier than any single measurement.<br><br><b>Derivation</b>: for i.i.d. \\( X_i \\) with variance \\( \\sigma^2 \\), \\( \\text{Var}\\!\\left(\\frac{1}{n}\\sum X_i\\right) = \\frac{1}{n^2}\\sum \\sigma^2 = \\frac{\\sigma^2}{n} \\).<br><br><b>Consequence</b>: the standard error is \\( \\sigma / \\sqrt{n} \\), so halving the error needs four times the data.<br><br><b>Why it matters</b>: it is the quantitative heart of the law of large numbers and of sample-size planning.",
+      "tags": [
+        "ch08",
+        "variance",
+        "sample-mean"
+      ]
+    },
+    {
+      "uid": "probabilities-08-008",
+      "front": "What does a correlation of 0.7 actually claim, and what does it not?",
+      "back": "<b>Intuition</b>: correlation summarizes only the straight-line part of a relationship, and only its strength and direction.<br><br><b>Claims</b>: the values cluster around an upward-sloping line, moderately tightly.<br><br><b>Does not claim</b>: any particular slope (that depends on the variances), causation, or anything about curved patterns. Anscombe's quartet shows four data sets with identical correlation but very different shapes.<br><br><b>Why it matters</b>: correlation is a useful but narrow summary, and it must never be read as causation.",
+      "tags": [
+        "ch08",
+        "correlation",
+        "interpretation"
+      ]
+    },
+    {
+      "uid": "probabilities-08-009",
+      "front": "Roll two fair dice. Let \\( X \\) be the first die and \\( Y = X_1 + X_2 \\) the sum. What is the correlation between \\( X \\) and \\( Y \\)?",
+      "back": "<b>Intuition</b>: the first die is part of the sum, so they move together, but the second die adds independent noise that keeps the correlation below 1.<br><br><b>Setup</b>: \\( \\text{Cov}(X, Y) = \\text{Cov}(X_1, X_1 + X_2) = \\text{Var}(X_1) = \\tfrac{35}{12} \\); \\( \\text{Var}(X) = \\tfrac{35}{12} \\), \\( \\text{Var}(Y) = \\tfrac{35}{6} \\).<br><br><b>Solution</b>: \\( \\rho = \\frac{35/12}{\\sqrt{(35/12)(35/6)}} = \\sqrt{\\tfrac{1}{2}} = \\frac{1}{\\sqrt{2}} \\approx 0.707 \\).<br><br><b>Answer</b>: \\( 1/\\sqrt{2} \\approx 0.707 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (2_000_000, 2)).astype(float)\nprint(np.corrcoef(d[:, 0], d.sum(1))[0, 1])  # ~0.707</code></pre>",
+      "tags": [
+        "ch08",
+        "exercises",
+        "correlation"
+      ]
+    },
+    {
+      "uid": "probabilities-08-010",
+      "front": "Let \\( X \\sim \\text{Uniform}(-1,1) \\) and \\( Y = X^2 \\). Show they are uncorrelated yet dependent.",
+      "back": "<b>Intuition</b>: the parabola is symmetric about 0, so there is no upward or downward linear tilt, yet \\( Y \\) is fully determined by \\( X \\).<br><br><b>Setup</b>: by symmetry \\( E[X] = 0 \\) and \\( E[X^3] = 0 \\).<br><br><b>Solution</b>: \\( \\text{Cov}(X, Y) = E[X \\cdot X^2] - E[X]E[X^2] = 0 \\), so \\( \\rho = 0 \\). But \\( Y = X^2 \\) is a function of \\( X \\) (large exactly when \\( |X| \\) is large), so they are dependent.<br><br><b>Answer</b>: correlation 0, yet fully dependent.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.uniform(-1, 1, 2_000_000)\nprint(np.cov(x, x ** 2)[0, 1])  # ~0.000</code></pre>",
+      "tags": [
+        "ch08",
+        "exercises",
+        "common-trap"
+      ]
+    },
+    {
+      "uid": "probabilities-08-011",
+      "front": "You average the results of 10 independent fair dice. What is the variance of that average?",
+      "back": "<b>Intuition</b>: averaging independent rolls lets high and low results cancel, so the average varies much less than a single die.<br><br><b>Setup</b>: each die has variance \\( 35/12 \\), and the rolls are independent.<br><br><b>Solution</b>: \\( \\text{Var}\\!\\left(\\frac{1}{10}\\sum_{i=1}^{10} X_i\\right) = \\frac{1}{10}\\cdot\\frac{35}{12} = \\frac{35}{120} \\approx 0.292 \\).<br><br><b>Answer</b>: \\( 35/120 \\approx 0.292 \\), a tenfold reduction from \\( 2.92 \\) for one die.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nm = rng.integers(1, 7, (2_000_000, 10)).mean(axis=1)\nprint(m.var())  # ~0.292</code></pre>",
+      "tags": [
+        "ch08",
+        "exercises",
+        "sample-mean"
+      ]
+    },
+    {
+      "uid": "probabilities-08-012",
+      "front": "Draw two cards without replacement. Let \\( A = 1 \\) if the first is an ace and \\( B = 1 \\) if the second is an ace. Is their covariance positive or negative?",
+      "back": "<b>Intuition</b>: an ace spent on the first draw leaves fewer aces for the second, so the indicators tend to move oppositely; expect a small negative covariance.<br><br><b>Setup</b>: \\( E[A] = E[B] = 1/13 \\); \\( E[AB] = P(\\text{both aces}) = \\frac{4}{52}\\cdot\\frac{3}{51} = \\frac{1}{221} \\).<br><br><b>Solution</b>: \\( \\text{Cov}(A,B) = \\frac{1}{221} - \\left(\\frac{1}{13}\\right)^2 = \\frac{1}{221} - \\frac{1}{169} \\approx -0.00139 \\).<br><br><b>Answer</b>: negative, about \\( -0.00139 \\), reflecting sampling without replacement.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nc1 = rng.integers(0, 52, N)\nc2 = rng.integers(0, 51, N); c2 = c2 + (c2 &gt;= c1)\nA = (c1 % 13 == 0).astype(float)\nB = (c2 % 13 == 0).astype(float)\nprint(np.mean(A * B) - A.mean() * B.mean())  # ~ -0.0014</code></pre>",
+      "tags": [
+        "ch08",
+        "exercises",
+        "covariance"
+      ]
+    },
+    {
+      "uid": "probabilities-08-013",
+      "front": "Two assets each have return variance 1. You hold the equal-weight portfolio \\( \\tfrac12 X + \\tfrac12 Y \\). How does the portfolio variance depend on their correlation \\( \\rho \\)?",
+      "back": "<b>Intuition</b>: combining assets averages their risk, and the less correlated they are, the more the fluctuations cancel; perfect negative correlation can remove risk entirely.<br><br><b>Setup</b>: \\( \\text{Var}(aX + bY) = a^2\\text{Var}(X) + b^2\\text{Var}(Y) + 2ab\\,\\text{Cov}(X,Y) \\), with \\( a = b = \\tfrac12 \\), unit variances, and \\( \\text{Cov} = \\rho \\).<br><br><b>Solution</b>: \\( \\text{Var} = \\tfrac14 + \\tfrac14 + 2\\cdot\\tfrac14\\rho = \\tfrac12(1 + \\rho) \\). So \\( \\rho = 1 \\) gives 1 (no benefit), \\( \\rho = 0 \\) gives \\( 0.5 \\), \\( \\rho = -1 \\) gives 0.<br><br><b>Answer</b>: \\( \\text{Var} = \\tfrac12(1 + \\rho) \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nrho = 0.5\nz1 = rng.standard_normal(N)\nz2 = rng.standard_normal(N)\nY = rho * z1 + np.sqrt(1 - rho ** 2) * z2   # var 1, corr rho with z1\nport = 0.5 * z1 + 0.5 * Y\nprint(port.var())  # ~0.75</code></pre>",
+      "tags": [
+        "ch08",
+        "exercises",
+        "portfolio"
+      ]
+    }
+  ]
+}

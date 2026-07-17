@@ -1,0 +1,133 @@
+{
+  "id": "11",
+  "title": "Lesson 11: Uniform, Exponential, and the Poisson Process",
+  "lesson_title": "Uniform, Exponential, and the Poisson Process",
+  "objectives": [
+    "Model continuous waiting times with the exponential",
+    "Understand exponential memorylessness and its link to the Poisson process",
+    "Handle competing exponential clocks (minimums)",
+    "See the uniform as the seed for simulating other distributions"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-11-001",
+      "front": "What does the exponential distribution model, and what are its density and mean?",
+      "back": "<b>Intuition</b>: it is the waiting time until the next event when events occur at a constant rate, like the time to the next bus at a Poisson stop.<br><br><b>Density</b>: \\( f(x) = \\lambda e^{-\\lambda x} \\) for \\( x \\ge 0 \\).<br><br><b>Moments</b>: \\( E[X] = 1/\\lambda \\), \\( \\text{Var}(X) = 1/\\lambda^2 \\).<br><br><b>Example</b>: buses at rate 4 per hour give a mean wait of \\( 1/4 \\) hour, or 15 minutes.<br><br><b>Why it matters</b>: it is the continuous waiting-time distribution and the interarrival time of a Poisson process.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "exponential"
+      ]
+    },
+    {
+      "uid": "probabilities-11-002",
+      "front": "What is the memoryless property of the exponential distribution?",
+      "back": "<b>Intuition</b>: the wait does not age; having waited a while does not change how much longer you must wait.<br><br><b>Statement</b>: \\( P(X > s + t \\mid X > s) = P(X > t) \\).<br><br><b>Example</b>: if a bus has not come for 10 minutes, the expected additional wait is the full mean again, not less.<br><br><b>Fact</b>: the exponential is the only continuous distribution with this property (the geometric is its discrete counterpart).<br><br><b>Why it matters</b>: it models processes with no wear or memory and is why a Poisson process restarts fresh at every instant.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "memorylessness"
+      ]
+    },
+    {
+      "uid": "probabilities-11-003",
+      "front": "How are the exponential and Poisson distributions two views of the same process?",
+      "back": "<b>Intuition</b>: count the events and you get a Poisson; time the gaps between them and you get an exponential.<br><br><b>Link</b>: in a Poisson process with rate \\( \\lambda \\), the number of events in an interval of length \\( t \\) is \\( \\text{Poisson}(\\lambda t) \\), while the times between consecutive events are independent \\( \\text{Exponential}(\\lambda) \\).<br><br><b>Consistency</b>: a mean gap of \\( 1/\\lambda \\) means about \\( \\lambda \\) events per unit time.<br><br><b>Why it matters</b>: switching between the counting view and the timing view is a standard interview move.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "poisson-process"
+      ]
+    },
+    {
+      "uid": "probabilities-11-004",
+      "front": "If several independent exponential clocks compete, what is the distribution of the first to ring?",
+      "back": "<b>Intuition</b>: with several independent event streams, the first event overall arrives faster, at the combined rate.<br><br><b>Fact</b>: for independent \\( X_i \\sim \\text{Exponential}(\\lambda_i) \\), the minimum is \\( \\text{Exponential}(\\sum_i \\lambda_i) \\), and \\( P(X_j \\text{ is first}) = \\frac{\\lambda_j}{\\sum_i \\lambda_i} \\).<br><br><b>Example</b>: servers at rates 2 and 3 have a first finish at rate 5, and the rate-2 server wins with probability \\( 2/5 \\).<br><br><b>Why it matters</b>: this competing-risks result underlies queueing and reliability models.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "competing-risks"
+      ]
+    },
+    {
+      "uid": "probabilities-11-005",
+      "front": "Why is the uniform distribution the foundation for simulating other distributions?",
+      "back": "<b>Intuition</b>: a random number generator produces \\( \\text{Uniform}(0,1) \\) values, and every other distribution is built by transforming these.<br><br><b>Method</b>: inverse-transform sampling sets \\( X = F^{-1}(U) \\) with \\( U \\sim \\text{Uniform}(0,1) \\), so \\( X \\) has CDF \\( F \\).<br><br><b>Example</b>: \\( -\\ln(U)/\\lambda \\) yields an \\( \\text{Exponential}(\\lambda) \\).<br><br><b>Why it matters</b>: it explains how a single uniform source generates exponentials, normals, and everything else in simulation.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "uniform"
+      ]
+    },
+    {
+      "uid": "probabilities-11-006",
+      "front": "How do the exponential and geometric distributions relate as waiting times?",
+      "back": "<b>Intuition</b>: they answer the same question, how long until the first success, one in continuous time and one in discrete trials.<br><br><b>Parallels</b>: both are memoryless; the geometric has mean \\( 1/p \\) in trials, the exponential mean \\( 1/\\lambda \\) in time.<br><br><b>Limit</b>: a geometric wait with a small success probability per tiny time step converges to an exponential as the steps shrink.<br><br><b>Why it matters</b>: recognizing the discrete-continuous pairing lets you carry intuition from one to the other.",
+      "tags": [
+        "ch11",
+        "continuous-distributions",
+        "exponential"
+      ]
+    },
+    {
+      "uid": "probabilities-11-007",
+      "front": "Buses arrive as a Poisson process at rate 4 per hour. What is your expected waiting time for the next bus?",
+      "back": "<b>Intuition</b>: interarrival times are exponential, and the exponential mean is the reciprocal of the rate.<br><br><b>Setup</b>: wait \\( \\sim \\text{Exponential}(\\lambda = 4 \\text{ per hour}) \\).<br><br><b>Solution</b>: \\( E[\\text{wait}] = 1/\\lambda = 1/4 \\) hour \\( = 15 \\) minutes.<br><br><b>Answer</b>: 15 minutes.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nw = rng.exponential(1/4, 5_000_000)   # scale = 1/rate\nprint(w.mean())  # ~0.25 hours</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "exponential"
+      ]
+    },
+    {
+      "uid": "probabilities-11-008",
+      "front": "With buses at rate 4 per hour (exponential waits), what is the probability you wait more than 30 minutes?",
+      "back": "<b>Intuition</b>: the exponential tail decays as \\( e^{-\\lambda t} \\); plug in half an hour.<br><br><b>Setup</b>: \\( P(X \\gt t) = e^{-\\lambda t} \\), with \\( \\lambda = 4 \\) per hour and \\( t = 0.5 \\) hour.<br><br><b>Solution</b>: \\( P(X \\gt 0.5) = e^{-4 \\times 0.5} = e^{-2} \\approx 0.135 \\).<br><br><b>Answer</b>: about \\( 0.135 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nw = rng.exponential(1/4, 5_000_000)\nprint((w &gt; 0.5).mean())  # ~0.135</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "exponential"
+      ]
+    },
+    {
+      "uid": "probabilities-11-009",
+      "front": "You have already waited 10 minutes for a bus (rate 4 per hour, exponential). What is your expected additional wait?",
+      "back": "<b>Intuition</b>: the exponential is memoryless, so the time already spent is irrelevant; the remaining wait resets to the full mean.<br><br><b>Setup</b>: \\( E[X - s \\mid X > s] = E[X] \\) for the exponential.<br><br><b>Solution</b>: the expected additional wait is again \\( 1/\\lambda = 15 \\) minutes.<br><br><b>Answer</b>: 15 minutes, unchanged by the 10 already waited.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nw = rng.exponential(1/4, 5_000_000)\nwaited = w &gt; 1/6            # 10 minutes = 1/6 hour\nprint((w[waited] - 1/6).mean())  # ~0.25 hours</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "memorylessness"
+      ]
+    },
+    {
+      "uid": "probabilities-11-010",
+      "front": "Two servers process a job independently at rates 2 and 3 per hour. What is the probability the rate-2 server finishes first, and what is the expected time until one finishes?",
+      "back": "<b>Intuition</b>: independent exponential clocks compete; the first finish arrives at the combined rate, and each wins in proportion to its own rate.<br><br><b>Setup</b>: \\( T_i \\sim \\text{Exponential}(\\lambda_i) \\) with \\( \\lambda_1 = 2, \\lambda_2 = 3 \\).<br><br><b>Solution</b>: \\( P(T_1 \\text{ first}) = \\frac{2}{2+3} = 0.4 \\); \\( \\min \\sim \\text{Exponential}(5) \\), so \\( E[\\min] = 1/5 = 0.2 \\) hour (12 minutes).<br><br><b>Answer</b>: \\( P = 0.4 \\); expected time \\( 0.2 \\) hour.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 5_000_000\nt1 = rng.exponential(1/2, N)   # rate 2\nt2 = rng.exponential(1/3, N)   # rate 3\nprint((t1 &lt; t2).mean(), np.minimum(t1, t2).mean())  # ~0.4, ~0.2</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "competing-risks"
+      ]
+    },
+    {
+      "uid": "probabilities-11-011",
+      "front": "For an exponential distribution with rate 1, compare the median and the mean.",
+      "back": "<b>Intuition</b>: the exponential is right-skewed, with a long tail of large values that pulls the mean above the median.<br><br><b>Setup</b>: the median solves \\( F(m) = 1 - e^{-\\lambda m} = 0.5 \\); the mean is \\( 1/\\lambda \\).<br><br><b>Solution</b>: \\( m = \\frac{\\ln 2}{\\lambda} \\approx 0.693 \\) while the mean is \\( 1 \\), so the mean exceeds the median.<br><br><b>Answer</b>: median \\( \\approx 0.693 \\), mean \\( 1 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.exponential(1, 5_000_000)\nprint(np.median(x), x.mean())  # ~0.693, ~1.0</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "median-vs-mean"
+      ]
+    },
+    {
+      "uid": "probabilities-11-012",
+      "front": "For an exponential distribution, what is the probability of a value below the mean?",
+      "back": "<b>Intuition</b>: because of the right skew, most of the probability sits below the mean, so this should exceed 0.5.<br><br><b>Setup</b>: the mean is \\( 1/\\lambda \\), and \\( P(X \\lt t) = 1 - e^{-\\lambda t} \\).<br><br><b>Solution</b>: \\( P(X \\lt 1/\\lambda) = 1 - e^{-1} \\approx 0.632 \\), the same for any rate.<br><br><b>Answer</b>: about \\( 0.632 \\); the mean sits near the 63rd percentile.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.exponential(1, 5_000_000)   # mean = 1\nprint((x &lt; 1).mean())  # ~0.632</code></pre>",
+      "tags": [
+        "ch11",
+        "exercises",
+        "exponential"
+      ]
+    }
+  ]
+}

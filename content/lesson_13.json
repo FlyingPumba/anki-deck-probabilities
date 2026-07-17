@@ -1,0 +1,133 @@
+{
+  "id": "13",
+  "title": "Lesson 13: Joint Distributions",
+  "lesson_title": "Joint Distributions",
+  "objectives": [
+    "Read joint, marginal, and conditional distributions",
+    "Test independence via factorization of the joint",
+    "Compute expectations of functions of two variables (2D LOTUS)",
+    "Understand the bivariate normal and its correlation structure"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-13-001",
+      "front": "What does a joint distribution describe, and how is it specified for two variables?",
+      "back": "<b>Intuition</b>: it captures how two random variables behave together, not just each on its own, including how they co-vary.<br><br><b>Specification</b>: discrete uses a joint PMF \\( p(x,y) = P(X=x, Y=y) \\); continuous uses a joint PDF \\( f(x,y) \\), where probability is the volume under the surface over a region.<br><br><b>Requirement</b>: values are non-negative and sum or integrate to 1.<br><br><b>Why it matters</b>: questions like independence, correlation, or \\( P(X+Y \\le c) \\) need the joint, since the marginals alone cannot answer them.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-13-002",
+      "front": "How do you recover the marginal distribution of one variable from a joint distribution?",
+      "back": "<b>Intuition</b>: to focus on \\( X \\) alone, gather up all the ways \\( Y \\) could have turned out, summing over them.<br><br><b>Method</b>: \\( p_X(x) = \\sum_y p(x,y) \\) (discrete) or \\( f_X(x) = \\int f(x,y)\\,dy \\) (continuous).<br><br><b>Name</b>: it is called marginal because you sum along the margins of the joint table.<br><br><b>Why it matters</b>: it collapses a two-variable description down to one, letting you study each variable separately when needed.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "marginal"
+      ]
+    },
+    {
+      "uid": "probabilities-13-003",
+      "front": "How is a conditional distribution obtained from a joint distribution?",
+      "back": "<b>Intuition</b>: fix the value of one variable, take that slice of the joint, and rescale it so it sums to 1.<br><br><b>Formula</b>: \\( p_{Y \\mid X}(y \\mid x) = \\frac{p(x,y)}{p_X(x)} \\), with the analogous ratio of densities in the continuous case.<br><br><b>Interpretation</b>: the slice at \\( X = x \\), renormalized, gives the distribution of \\( Y \\) knowing \\( X = x \\).<br><br><b>Why it matters</b>: conditional distributions are how you update beliefs about one variable after observing another, the joint version of conditional probability.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "conditional"
+      ]
+    },
+    {
+      "uid": "probabilities-13-004",
+      "front": "What does it mean for two random variables to be independent, in terms of their joint distribution?",
+      "back": "<b>Intuition</b>: independence means the joint holds no more information than the two separate stories; knowing one tells you nothing about the other.<br><br><b>Criterion</b>: \\( X \\) and \\( Y \\) are independent if and only if the joint factors, \\( p(x,y) = p_X(x)\\,p_Y(y) \\) for all \\( x, y \\) (densities in the continuous case).<br><br><b>Consequence</b>: then \\( E[XY] = E[X]E[Y] \\) and \\( \\text{Cov}(X,Y) = 0 \\).<br><br><b>Why it matters</b>: factorization is the clean test, and it is what lets you multiply and separate the two variables.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "independence"
+      ]
+    },
+    {
+      "uid": "probabilities-13-005",
+      "front": "How do you compute the expectation of a function of two variables, such as \\( E[XY] \\)?",
+      "back": "<b>Intuition</b>: average the function value over the joint distribution, weighting each pair \\( (x,y) \\) by its joint probability.<br><br><b>Rule</b> (2D LOTUS): \\( E[g(X,Y)] = \\sum_x \\sum_y g(x,y)\\,p(x,y) \\), an integral in the continuous case.<br><br><b>Special case</b>: if \\( X \\) and \\( Y \\) are independent, \\( E[XY] = E[X]E[Y] \\); otherwise the covariance term makes them differ.<br><br><b>Why it matters</b>: it is the tool for expected products, sums, distances, and any two-variable quantity.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "lotus"
+      ]
+    },
+    {
+      "uid": "probabilities-13-006",
+      "front": "What makes the bivariate normal distribution special regarding correlation and independence?",
+      "back": "<b>Intuition</b>: it is the joint bell surface for two normals, and its entire dependence is captured by a single correlation \\( \\rho \\).<br><br><b>Key facts</b>: each marginal is normal, each conditional is normal, and, uniquely, zero correlation implies full independence for jointly normal variables.<br><br><b>Shape</b>: the contours are ellipses, which \\( \\rho \\) tilts and stretches.<br><br><b>Warning</b>: two normal marginals do not guarantee a joint bivariate normal, so the zero-correlation-implies-independence rule needs the joint to actually be bivariate normal.<br><br><b>Why it matters</b>: it is the workhorse joint model in statistics and finance.",
+      "tags": [
+        "ch13",
+        "joint-distributions",
+        "bivariate-normal"
+      ]
+    },
+    {
+      "uid": "probabilities-13-007",
+      "front": "Roll two fair dice. Using the joint distribution, what is the probability the sum is 5?",
+      "back": "<b>Intuition</b>: the 36 ordered pairs are equally likely; count those that add to 5.<br><br><b>Setup</b>: the pairs summing to 5 are (1,4), (2,3), (3,2), (4,1).<br><br><b>Solution</b>: \\( P(\\text{sum} = 5) = 4/36 = 1/9 \\).<br><br><b>Answer</b>: \\( 1/9 \\approx 0.111 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (4_000_000, 2))\nprint((d.sum(axis=1) == 5).mean())  # ~0.111</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "joint-distributions"
+      ]
+    },
+    {
+      "uid": "probabilities-13-008",
+      "front": "For two dice, let \\( X \\) be the minimum and \\( Y \\) the maximum. Are \\( X \\) and \\( Y \\) independent?",
+      "back": "<b>Intuition</b>: the minimum can never exceed the maximum, so knowing one constrains the other; they cannot be independent.<br><br><b>Setup</b>: check whether \\( P(X = x, Y = y) = P(X=x)P(Y=y) \\).<br><br><b>Solution</b>: \\( P(X = 3, Y = 2) = 0 \\) because the min cannot exceed the max, yet \\( P(X = 3) > 0 \\) and \\( P(Y = 2) > 0 \\), so the joint does not factor.<br><br><b>Answer</b>: not independent (strongly dependent through the constraint \\( X \\le Y \\)).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (4_000_000, 2))\nmn, mx = d.min(1), d.max(1)\nprint(((mn == 3) &amp; (mx == 2)).mean())  # 0.0</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "independence"
+      ]
+    },
+    {
+      "uid": "probabilities-13-009",
+      "front": "For two fair dice, what is \\( E[\\min \\cdot \\max] \\)?",
+      "back": "<b>Intuition</b>: whatever the dice show, the smaller times the larger is just the product of the two face values, so the min-max product equals \\( X_1 X_2 \\).<br><br><b>Setup</b>: \\( \\min(X_1,X_2)\\cdot\\max(X_1,X_2) = X_1 X_2 \\) for every outcome.<br><br><b>Solution</b>: with independent dice, \\( E[X_1 X_2] = E[X_1]E[X_2] = 3.5 \\times 3.5 = 12.25 \\).<br><br><b>Answer</b>: \\( 12.25 \\). Note the min and max are dependent, yet this particular product still separates.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (4_000_000, 2))\nprint((d.min(1) * d.max(1)).mean())  # ~12.25</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "lotus"
+      ]
+    },
+    {
+      "uid": "probabilities-13-010",
+      "front": "Let \\( X, Y \\) be independent uniforms on \\( [0,1] \\). What is \\( P(X + Y \\le 1) \\)?",
+      "back": "<b>Intuition</b>: the pair is uniform over the unit square, so probability equals area; the region \\( x + y \\le 1 \\) is the lower triangle.<br><br><b>Setup</b>: the joint density is 1 on the square, so \\( P = \\text{area}(x + y \\le 1) \\).<br><br><b>Solution</b>: the triangle with vertices \\( (0,0), (1,0), (0,1) \\) has area \\( \\tfrac12 \\).<br><br><b>Answer</b>: \\( 1/2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nxy = rng.random((4_000_000, 2))\nprint((xy.sum(axis=1) &lt;= 1).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "geometric-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-13-011",
+      "front": "Two independent uniforms on \\( [0,1] \\) are sorted into \\( X = \\min \\) and \\( Y = \\max \\). What are \\( E[X] \\) and \\( E[Y] \\)?",
+      "back": "<b>Intuition</b>: sorting sends the pair into the triangle \\( 0 \\le x \\le y \\le 1 \\); the smaller sits around the lower third, the larger around the upper two-thirds.<br><br><b>Setup</b>: these are the order statistics of two uniforms, with \\( E[\\min] = \\frac{1}{n+1} \\) and \\( E[\\max] = \\frac{n}{n+1} \\) for \\( n = 2 \\).<br><br><b>Solution</b>: \\( E[X] = 1/3 \\) and \\( E[Y] = 2/3 \\); they sum to 1, since \\( X + Y \\) equals the two original values.<br><br><b>Answer</b>: \\( E[X] = 1/3 \\), \\( E[Y] = 2/3 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nxy = rng.random((4_000_000, 2))\nprint(xy.min(1).mean(), xy.max(1).mean())  # ~0.333, ~0.667</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "order-statistics"
+      ]
+    },
+    {
+      "uid": "probabilities-13-012",
+      "front": "Let \\( X, Y \\) be standard normals with correlation \\( \\rho = 0.5 \\). What is \\( P(X > 0 \\text{ and } Y > 0) \\)?",
+      "back": "<b>Intuition</b>: with no correlation the quadrant probability would be \\( 1/4 \\); positive correlation makes both being positive together more likely.<br><br><b>Setup</b>: for a standard bivariate normal, \\( P(X > 0, Y > 0) = \\frac{1}{4} + \\frac{\\arcsin \\rho}{2\\pi} \\).<br><br><b>Solution</b>: with \\( \\rho = 0.5 \\), \\( \\arcsin(0.5) = \\pi/6 \\), so \\( P = \\frac14 + \\frac{\\pi/6}{2\\pi} = \\frac14 + \\frac{1}{12} = \\frac13 \\).<br><br><b>Answer</b>: \\( 1/3 \\approx 0.333 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\nrho = 0.5\nz1 = rng.standard_normal(N)\nz2 = rho * z1 + np.sqrt(1 - rho ** 2) * rng.standard_normal(N)\nprint(((z1 &gt; 0) &amp; (z2 &gt; 0)).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch13",
+        "exercises",
+        "bivariate-normal"
+      ]
+    }
+  ]
+}

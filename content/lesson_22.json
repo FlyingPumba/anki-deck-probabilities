@@ -1,0 +1,133 @@
+{
+  "id": "22",
+  "title": "Lesson 22: Expected-Value and Waiting-Time Puzzles",
+  "lesson_title": "Expected-Value and Waiting-Time Puzzles",
+  "objectives": [
+    "Solve pattern waiting times with first-step state analysis",
+    "Work the coupon collector and distinct-coupon problems",
+    "Handle random walks (ant on a cube) and indicator counts",
+    "Set up self-referential expectation equations"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-22-001",
+      "front": "What is the expected number of fair-coin flips to get two heads in a row (HH)?",
+      "back": "<b>Intuition</b>: track how far into the pattern you are; a tail always sends you back to the start, which costs extra flips.<br><br><b>Setup</b> (states by progress): let \\( E_0 \\) be from scratch and \\( E_1 \\) after one head. \\( E_0 = 1 + \\tfrac12 E_1 + \\tfrac12 E_0 \\); \\( E_1 = 1 + \\tfrac12(0) + \\tfrac12 E_0 \\).<br><br><b>Solution</b>: from the second, \\( E_1 = 1 + \\tfrac12 E_0 \\); substituting gives \\( E_0 = 6 \\).<br><br><b>Answer</b>: \\( 6 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nf = rng.random((2_000_000, 250)) &lt; 0.5      # True = heads\nhit = f[:, :-1] &amp; f[:, 1:]                   # positions where HH starts\nprint((hit.argmax(1) + 2)[hit.any(1)].mean())  # ~6</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "waiting-time"
+      ]
+    },
+    {
+      "uid": "probabilities-22-002",
+      "front": "What is the expected number of fair-coin flips to see the pattern HT (a head immediately followed by a tail)?",
+      "back": "<b>Intuition</b>: once you get a head you keep the progress; further heads just wait for the eventual tail, so you never fully restart.<br><br><b>Setup</b>: \\( E_0 = 1 + \\tfrac12 E_1 + \\tfrac12 E_0 \\) (need a head first); \\( E_1 = 1 + \\tfrac12(0) + \\tfrac12 E_1 \\) (have a head, waiting for a tail).<br><br><b>Solution</b>: \\( E_1 = 2 \\), and \\( E_0 = 2 + E_1 = 4 \\).<br><br><b>Answer</b>: \\( 4 \\). Different patterns of the same length can differ: HT takes 4 but HH takes 6.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nf = rng.random((2_000_000, 250)) &lt; 0.5\nhit = f[:, :-1] &amp; ~f[:, 1:]\nprint((hit.argmax(1) + 2)[hit.any(1)].mean())  # ~4</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "waiting-time"
+      ]
+    },
+    {
+      "uid": "probabilities-22-003",
+      "front": "What is the expected number of fair-coin flips to get three heads in a row (HHH)?",
+      "back": "<b>Intuition</b>: any tail resets all progress, and longer target runs make resets costlier, so the wait grows fast with run length.<br><br><b>Setup</b>: states by the current run of heads (0, 1, 2), each tail returning to state 0.<br><br><b>Solution</b>: the general result is \\( E = 2^{n+1} - 2 \\) flips for \\( n \\) heads in a row, so \\( n = 3 \\) gives \\( 2^4 - 2 = 14 \\).<br><br><b>Answer</b>: \\( 14 \\) (and \\( n \\) heads in a row needs \\( 2^{n+1} - 2 \\)).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nf = rng.random((2_000_000, 250)) &lt; 0.5\nhit = f[:, :-2] &amp; f[:, 1:-1] &amp; f[:, 2:]\nprint((hit.argmax(1) + 3)[hit.any(1)].mean())  # ~14</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "waiting-time"
+      ]
+    },
+    {
+      "uid": "probabilities-22-004",
+      "front": "What is the expected number of fair-coin flips to see the pattern HTH?",
+      "back": "<b>Intuition</b>: a failed attempt can leave you partway, because the last H of a broken HTH can begin a new one; self-overlap makes the wait longer than for a non-overlapping pattern.<br><br><b>Setup</b>: solve the state recursion, or use the pattern's overlap (correlation) structure.<br><br><b>Solution</b>: \\( E[\\text{HTH}] = 10 \\), versus \\( 8 \\) for HTT and \\( 14 \\) for HHH.<br><br><b>Answer</b>: \\( 10 \\); overlapping patterns like HTH and THT wait longer than non-overlapping ones like HHT.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nf = rng.random((2_000_000, 250)) &lt; 0.5\nhit = f[:, :-2] &amp; ~f[:, 1:-1] &amp; f[:, 2:]\nprint((hit.argmax(1) + 3)[hit.any(1)].mean())  # ~10</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "waiting-time"
+      ]
+    },
+    {
+      "uid": "probabilities-22-005",
+      "front": "A cereal brand includes one of 6 equally likely toys per box. How many boxes do you expect to buy to collect all 6?",
+      "back": "<b>Intuition</b>: early toys are easy, but the last few are rare because most boxes repeat what you have; add up the waits for each new toy.<br><br><b>Setup</b>: getting the \\( k \\)-th new toy is geometric with success probability \\( \\frac{6-(k-1)}{6} \\), so it takes \\( \\frac{6}{6-k+1} \\) boxes on average.<br><br><b>Solution</b>: \\( E = 6\\left(\\tfrac11 + \\tfrac12 + \\tfrac13 + \\tfrac14 + \\tfrac15 + \\tfrac16\\right) = 6 H_6 = 14.7 \\).<br><br><b>Answer</b>: \\( 6 H_6 = 14.7 \\) boxes; in general \\( n \\) coupons need about \\( n \\ln n \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM, H = 500_000, 90\ndraws = rng.integers(0, 6, (M, H))\nfirsts = np.stack([(draws == c).argmax(1) for c in range(6)], axis=1)\nprint((firsts.max(1) + 1).mean())  # ~14.7</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "coupon-collector"
+      ]
+    },
+    {
+      "uid": "probabilities-22-006",
+      "front": "You buy 6 boxes, each with one of 6 equally likely toys. What is the expected number of distinct toys you end up with?",
+      "back": "<b>Intuition</b>: use indicators; each toy type is either present or not, and by symmetry each has the same chance of appearing at least once.<br><br><b>Setup</b>: \\( P(\\text{type } c \\text{ appears}) = 1 - (5/6)^6 \\); sum over the 6 types by linearity.<br><br><b>Solution</b>: \\( E[\\text{distinct}] = 6\\left(1 - (5/6)^6\\right) \\approx 3.99 \\).<br><br><b>Answer</b>: about \\( 3.99 \\) distinct toys.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(0, 6, (2_000_000, 6))\ndistinct = sum((d == c).any(1) for c in range(6))\nprint(distinct.mean())  # ~3.99</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "coupon-collector"
+      ]
+    },
+    {
+      "uid": "probabilities-22-007",
+      "front": "An ant starts at a corner of a cube and each step walks along a random edge to an adjacent corner. What is the expected number of steps to reach the opposite corner?",
+      "back": "<b>Intuition</b>: group corners by distance from the start (0, 1, 2, 3 edges away) and set up expected steps between distance classes, using the cube's symmetry.<br><br><b>Setup</b>: let \\( E_d \\) be expected steps from distance \\( d \\). \\( E_0 = 1 + E_1 \\); \\( E_1 = 1 + \\tfrac13 E_0 + \\tfrac23 E_2 \\); \\( E_2 = 1 + \\tfrac23 E_1 + \\tfrac13 E_3 \\); \\( E_3 = 0 \\).<br><br><b>Solution</b>: solving the system gives \\( E_0 = 10 \\).<br><br><b>Answer</b>: \\( 10 \\) steps.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\npos = np.zeros(M, dtype=int); steps = np.zeros(M, dtype=int); active = np.ones(M, bool)\nwhile active.any():\n    b = rng.integers(0, 3, int(active.sum()))   # flip one of 3 coordinate bits\n    pos[active] ^= (1 &lt;&lt; b)\n    steps[active] += 1\n    active = pos != 7                            # 7 = opposite corner\nprint(steps.mean())  # ~10</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "random-walk"
+      ]
+    },
+    {
+      "uid": "probabilities-22-008",
+      "front": "8 people board an elevator in a building with 10 floors, each choosing a floor independently and uniformly. What is the expected number of floors where it stops?",
+      "back": "<b>Intuition</b>: use indicators per floor; a floor is a stop unless all 8 people avoid it.<br><br><b>Setup</b>: \\( P(\\text{floor } k \\text{ is a stop}) = 1 - (9/10)^8 \\); sum over the 10 floors by linearity.<br><br><b>Solution</b>: \\( E[\\text{stops}] = 10\\left(1 - (9/10)^8\\right) \\approx 5.70 \\).<br><br><b>Answer</b>: about \\( 5.70 \\) stops.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nf = rng.integers(0, 10, (2_000_000, 8))\nstops = sum((f == k).any(1) for k in range(10))\nprint(stops.mean())  # ~5.70</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "indicators"
+      ]
+    },
+    {
+      "uid": "probabilities-22-009",
+      "front": "You deal a well-shuffled deck one card at a time. What is the expected position of the first ace?",
+      "back": "<b>Intuition</b>: the 4 aces split the 48 non-aces into 5 gaps of equal expected size, so the first ace sits about one-fifth of the way in.<br><br><b>Setup</b>: by symmetry the 48 non-aces are spread evenly among the 5 slots around the 4 aces, giving an expected \\( 48/5 \\) non-aces before the first ace.<br><br><b>Solution</b>: \\( E[\\text{position}] = \\frac{48}{5} + 1 = \\frac{53}{5} = 10.6 \\).<br><br><b>Answer</b>: \\( 10.6 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ndeck = np.argsort(rng.random((500_000, 52)), axis=1)   # cards 0..3 are the aces\nprint(((deck &lt; 4).argmax(1) + 1).mean())  # ~10.6</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "symmetry"
+      ]
+    },
+    {
+      "uid": "probabilities-22-010",
+      "front": "You shuffle 10 distinct numbers and read them left to right. How many are 'records' (larger than everything before them) on average?",
+      "back": "<b>Intuition</b>: position \\( i \\) is a record if its value is the largest of the first \\( i \\), which by symmetry happens with probability \\( 1/i \\); add these with indicators.<br><br><b>Setup</b>: \\( E[\\text{records}] = \\sum_{i=1}^{n} \\frac{1}{i} = H_n \\).<br><br><b>Solution</b>: for \\( n = 10 \\), \\( H_{10} \\approx 2.93 \\).<br><br><b>Answer</b>: about \\( 2.93 \\); the count of records grows only like \\( \\ln n \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nperm = np.argsort(rng.random((2_000_000, 10)), axis=1)\nrecords = (perm == np.maximum.accumulate(perm, axis=1)).sum(1)\nprint(records.mean())  # ~2.93</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "indicators"
+      ]
+    },
+    {
+      "uid": "probabilities-22-011",
+      "front": "You roll a fair die and win its value in dollars, but rolling a 6 lets you roll again and add (repeatedly). What is the expected payoff?",
+      "back": "<b>Intuition</b>: a 6 pays 6 and grants a fresh independent game, so the expected total satisfies a self-referential equation.<br><br><b>Setup</b>: \\( E = \\frac{1+2+3+4+5}{6} + \\frac{1}{6}(6 + E) \\), splitting the stop faces from the roll-again face.<br><br><b>Solution</b>: \\( E = \\frac{21 + E}{6} \\Rightarrow 5E = 21 \\Rightarrow E = 4.2 \\).<br><br><b>Answer</b>: \\( 4.2 \\), above the plain-die 3.5 thanks to the reroll bonus.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 2_000_000\ntotal = np.zeros(M); active = np.ones(M, bool)\nwhile active.any():\n    r = rng.integers(1, 7, M)\n    total[active] += r[active]\n    active = active &amp; (r == 6)\nprint(total.mean())  # ~4.2</code></pre>",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "recursion"
+      ]
+    },
+    {
+      "uid": "probabilities-22-012",
+      "front": "A coin is flipped until the first head; if it appears on flip \\( k \\), you win \\( 2^k \\) dollars. What is the expected payoff, and why is that paradoxical?",
+      "back": "<b>Intuition</b>: each doubling of the prize exactly cancels the halving of its probability, so every outcome contributes the same fixed amount to the expectation.<br><br><b>Setup</b>: \\( P(\\text{first head on flip } k) = (1/2)^k \\), paying \\( 2^k \\), so each term contributes \\( (1/2)^k \\cdot 2^k = 1 \\).<br><br><b>Solution</b>: \\( E[\\text{payoff}] = \\sum_{k=1}^{\\infty} 1 = \\infty \\).<br><br><b>Answer</b>: the expectation is infinite, yet no one would pay much to play. This St. Petersburg paradox shows expected value alone ignores risk, and utility or a finite bankroll is needed.<br><br><b>Note</b>: a simulated average keeps drifting upward as you add trials and never settles, the signature of an infinite mean.",
+      "tags": [
+        "ch22",
+        "puzzles",
+        "st-petersburg"
+      ]
+    }
+  ]
+}

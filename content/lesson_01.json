@@ -1,0 +1,153 @@
+{
+  "id": "01",
+  "title": "Lesson 01: The Language of Probability",
+  "lesson_title": "The Language of Probability",
+  "objectives": [
+    "Understand sample spaces, events, and the probability axioms",
+    "Use the complement rule and inclusion-exclusion",
+    "Apply classical (equally likely) probability correctly",
+    "Interpret probability as long-run frequency"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-01-001",
+      "front": "What is a sample space, and why is it the starting point for any probability problem?",
+      "back": "<b>Intuition</b>: before computing anything, you list every possible outcome. The sample space is that complete list, the universe of what can happen.<br><br><b>Definition</b>: the set \\( \\Omega \\) of all possible outcomes of an experiment, exactly one of which occurs.<br><br><b>Examples</b>: one die roll gives \\( \\Omega = \\{1,2,3,4,5,6\\} \\); two coin flips give \\( \\Omega = \\{HH, HT, TH, TT\\} \\).<br><br><b>Why it matters</b>: choosing the right sample space, ideally one with equally likely outcomes, turns a probability question into a counting question.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "sample-space"
+      ]
+    },
+    {
+      "uid": "probabilities-01-002",
+      "front": "What is an event, and how does it relate to the sample space?",
+      "back": "<b>Intuition</b>: an event is a yes or no question about the outcome, such as did the die show an even number.<br><br><b>Definition</b>: an event is any subset \\( A \\subseteq \\Omega \\). The outcome satisfies the event if it lies in that subset.<br><br><b>Combining events</b> uses set operations: <i>A and B</i> is \\( A \\cap B \\), <i>A or B</i> is \\( A \\cup B \\), <i>not A</i> is \\( A^c \\).<br><br><b>Example</b>: for a die, <i>even</i> is \\( A = \\{2,4,6\\} \\).<br><br><b>Why it matters</b>: framing questions as subsets lets you use set algebra to compute probabilities.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "events"
+      ]
+    },
+    {
+      "uid": "probabilities-01-003",
+      "front": "What are the three axioms that any probability must satisfy?",
+      "back": "<b>Intuition</b>: probabilities are shares of a fixed pie of total size 1.<br><br><b>Kolmogorov's axioms</b>:<ol><li>Non-negativity: \\( P(A) \\ge 0 \\).</li><li>Normalization: \\( P(\\Omega) = 1 \\), meaning something must happen.</li><li>Additivity: if \\( A_1, A_2, \\dots \\) are disjoint, then \\( P(\\cup_i A_i) = \\sum_i P(A_i) \\).</li></ol><b>Why it matters</b>: every other rule (complement, inclusion-exclusion, monotonicity) is derived from these three. They are the minimal rules that make probability behave like proportion.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "axioms"
+      ]
+    },
+    {
+      "uid": "probabilities-01-004",
+      "front": "What is the difference between mutually exclusive and exhaustive events?",
+      "back": "<b>Intuition</b>: mutually exclusive means they cannot happen together; exhaustive means at least one must happen.<br><br><b>Definitions</b>: events are mutually exclusive (disjoint) if \\( A \\cap B = \\emptyset \\), so \\( P(A \\cap B) = 0 \\). A collection is exhaustive if \\( \\cup_i A_i = \\Omega \\).<br><br><b>Partition</b>: a set of events that is both disjoint and exhaustive, cutting \\( \\Omega \\) into non-overlapping pieces that cover everything. Example on a die: \\( \\{1,2\\}, \\{3,4\\}, \\{5,6\\} \\).<br><br><b>Why it matters</b>: partitions are the backbone of the law of total probability.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "mutually-exclusive"
+      ]
+    },
+    {
+      "uid": "probabilities-01-005",
+      "front": "What is the complement rule, and when is it most useful?",
+      "back": "<b>Intuition</b>: the chance something happens plus the chance it does not must add to 1.<br><br><b>Formula</b>: \\( P(A^c) = 1 - P(A) \\).<br><br><b>When to use it</b>: whenever the event is an <i>at least one</i> statement, because the opposite (<i>none</i>) is usually a simple product.<br><br><b>Example</b>: \\( P(\\text{at least one head in 3 flips}) = 1 - (1/2)^3 = 7/8 \\).<br><br><b>Why it matters</b>: reframing to the complement often converts a messy union into one clean subtraction.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "complement"
+      ]
+    },
+    {
+      "uid": "probabilities-01-006",
+      "front": "Why does \\( P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\) subtract the overlap?",
+      "back": "<b>Intuition</b>: if you add the areas of two overlapping circles, the lens-shaped overlap gets counted twice, so you subtract it once.<br><br><b>Formula</b>: \\( P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\). For disjoint events the overlap is 0, recovering plain additivity.<br><br><b>Example</b>: a card that is a heart or a face card: \\( \\tfrac{13}{52} + \\tfrac{12}{52} - \\tfrac{3}{52} = \\tfrac{22}{52} \\).<br><br><b>Why it matters</b>: double counting is the most common counting mistake, and inclusion-exclusion fixes it systematically.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "uid": "probabilities-01-007",
+      "front": "How does inclusion-exclusion extend to three events?",
+      "back": "<b>Intuition</b>: add the singles, subtract the pairwise overlaps you double counted, then add back the triple overlap you removed one time too many.<br><br><b>Formula</b>: \\( P(A\\cup B\\cup C) = P(A)+P(B)+P(C) - P(A\\cap B) - P(A\\cap C) - P(B\\cap C) + P(A\\cap B\\cap C) \\).<br><br><b>Example</b>: integers in 1 to 100 divisible by 2, 3, or 5: \\( 50+33+20-16-10-6+3 = 74 \\).<br><br><b>Why it matters</b>: the alternating add and subtract pattern generalizes to any number of sets and is a staple of counting puzzles.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "uid": "probabilities-01-008",
+      "front": "When can you compute a probability as (favorable outcomes) divided by (total outcomes)?",
+      "back": "<b>Intuition</b>: this shortcut works only when every outcome is equally likely, like a fair die or a well-shuffled deck.<br><br><b>Formula</b>: if \\( \\Omega \\) is finite with equally likely outcomes, \\( P(A) = |A| / |\\Omega| \\).<br><br><b>Example</b>: two dice, \\( P(\\text{sum} = 7) = 6/36 = 1/6 \\).<br><br><b>Trap</b>: if outcomes are not equally likely (for example the sum of two dice), you must count at the equally likely level, the 36 ordered pairs, not at the unequal level of the 11 possible sums.<br><br><b>Why it matters</b>: most counting problems are just this formula plus careful combinatorics.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "classical-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-01-009",
+      "front": "What does it mean, concretely, to say an event has probability 0.3?",
+      "back": "<b>Intuition</b>: imagine repeating the experiment many times independently; the fraction of times the event occurs settles near 0.3.<br><br><b>Frequentist view</b>: probability is the long-run relative frequency of an event.<br><br><b>Consequence</b>: this is why simulation works. Averaging many independent trials estimates a probability, with error shrinking like \\( 1/\\sqrt{N} \\).<br><br><b>Why it matters</b>: it justifies the Monte Carlo checks used throughout this deck. If the math and the simulation disagree, one of them is wrong.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "interpretation"
+      ]
+    },
+    {
+      "uid": "probabilities-01-010",
+      "front": "If event A implies event B, how must their probabilities compare?",
+      "back": "<b>Intuition</b>: a stricter condition can only be rarer, and a broader one is at least as likely.<br><br><b>Result</b> (monotonicity): if \\( A \\subseteq B \\) then \\( P(A) \\le P(B) \\). Consequences include \\( P(\\emptyset) = 0 \\) and \\( 0 \\le P(A) \\le 1 \\).<br><br><b>Example</b>: <i>roll a 6</i> implies <i>roll an even number</i>, and indeed \\( 1/6 \\le 1/2 \\).<br><br><b>Why it matters</b>: it is a fast sanity check. If a sub-event you computed has higher probability than the event containing it, you made an error.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "monotonicity"
+      ]
+    },
+    {
+      "uid": "probabilities-01-011",
+      "front": "What are odds, and how do they convert to and from probability?",
+      "back": "<b>Intuition</b>: odds compare the chance something happens to the chance it does not, the way bookmakers quote bets.<br><br><b>Conversion</b>: odds \\( a : b \\) in favor mean \\( P = \\frac{a}{a+b} \\); conversely a probability \\( P \\) gives odds \\( P : (1-P) \\).<br><br><b>Examples</b>: \\( P = 0.8 \\) is 4 to 1 in favor; 3 to 1 against means \\( P = 1/4 \\).<br><br><b>Why it matters</b>: Bayes' rule is cleanest in odds form, where posterior odds equal prior odds times the likelihood ratio, and interviewers often state problems in odds.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "odds"
+      ]
+    },
+    {
+      "uid": "probabilities-01-012",
+      "front": "What is the fastest way to handle <i>at least one</i> probability questions?",
+      "back": "<b>Intuition</b>: <i>at least one</i> is the opposite of <i>none</i>, and <i>none</i> is usually a simple product of independent failures.<br><br><b>Method</b>: \\( P(\\text{at least one}) = 1 - P(\\text{none}) \\).<br><br><b>Example</b>: the probability of at least one 6 in \\( n \\) die rolls is \\( 1 - (5/6)^n \\), which grows toward 1 as \\( n \\) increases, matching intuition.<br><br><b>Why it matters</b>: summing <i>exactly one, exactly two, and so on</i> is slow and error prone; the complement collapses it to a single line.",
+      "tags": [
+        "ch01",
+        "foundations",
+        "strategy"
+      ]
+    },
+    {
+      "uid": "probabilities-01-013",
+      "front": "Roll two fair dice. What is the probability that at least one die shows a 6?",
+      "back": "<b>Intuition</b>: it is easier to count the opposite, no 6 at all, then subtract from 1.<br><br><b>Setup</b>: each die independently avoids 6 with probability \\( 5/6 \\).<br><br><b>Solution</b>: \\( P(\\text{no 6}) = (5/6)^2 = 25/36 \\), so \\( P(\\text{at least one 6}) = 1 - 25/36 = 11/36 \\). Note it is not \\( 2 \\times 1/6 = 1/3 \\), which double counts the double-six outcome.<br><br><b>Answer</b>: \\( 11/36 \\approx 0.306 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, size=(1_000_000, 2))\nprint(((d == 6).any(axis=1)).mean())  # ~0.306</code></pre>",
+      "tags": [
+        "ch01",
+        "exercises",
+        "complement"
+      ]
+    },
+    {
+      "uid": "probabilities-01-014",
+      "front": "Draw one card from a standard 52-card deck. What is the probability it is a heart or a face card (J, Q, K)?",
+      "back": "<b>Intuition</b>: hearts and face cards overlap in the J, Q, K of hearts, so add the two counts and remove the double-counted overlap.<br><br><b>Setup</b>: 13 hearts, 12 face cards, and 3 cards that are both.<br><br><b>Solution</b>: \\( P = \\frac{13}{52} + \\frac{12}{52} - \\frac{3}{52} = \\frac{22}{52} = \\frac{11}{26} \\).<br><br><b>Answer</b>: \\( 11/26 \\approx 0.423 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nc = rng.integers(0, 52, size=1_000_000)\nheart = (c // 13 == 0)\nface = (c % 13 &gt;= 10)   # ranks 10,11,12 are J,Q,K\nprint((heart | face).mean())  # ~0.423</code></pre>",
+      "tags": [
+        "ch01",
+        "exercises",
+        "inclusion-exclusion"
+      ]
+    }
+  ]
+}

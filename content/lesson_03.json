@@ -1,0 +1,153 @@
+{
+  "id": "03",
+  "title": "Lesson 03: Conditional Probability and Independence",
+  "lesson_title": "Conditional Probability and Independence",
+  "objectives": [
+    "Define and compute conditional probability",
+    "Use the chain rule and the law of total probability",
+    "Distinguish independence from mutual exclusivity",
+    "Understand pairwise, mutual, and conditional independence"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-03-001",
+      "front": "What is conditional probability, and what does \\( P(A \\mid B) = P(A \\cap B)/P(B) \\) capture?",
+      "back": "<b>Intuition</b>: learning that \\( B \\) happened shrinks your world to just the outcomes in \\( B \\); you then ask what fraction of that smaller world also has \\( A \\).<br><br><b>Formula</b>: \\( P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\) for \\( P(B) > 0 \\).<br><br><b>Example</b>: for one die, \\( P(\\text{roll} = 2 \\mid \\text{even}) = \\frac{1/6}{1/2} = 1/3 \\).<br><br><b>Why it matters</b>: conditioning is how evidence updates probabilities, and it is the engine behind Bayes' rule.",
+      "tags": [
+        "ch03",
+        "conditional-probability",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-03-002",
+      "front": "How does the multiplication (chain) rule build the probability of a sequence of events?",
+      "back": "<b>Intuition</b>: the chance of a whole sequence is the chance of the first step, times the chance of the next given the first, and so on.<br><br><b>Formula</b>: \\( P(A \\cap B) = P(A)\\,P(B \\mid A) \\), and in general \\( P(A_1 \\cap \\cdots \\cap A_n) = P(A_1)P(A_2\\mid A_1)\\cdots P(A_n \\mid A_1,\\dots,A_{n-1}) \\).<br><br><b>Example</b>: drawing 2 aces without replacement: \\( \\frac{4}{52} \\times \\frac{3}{51} \\).<br><br><b>Why it matters</b>: it turns <i>and</i> probabilities into a product you can compute one step at a time.",
+      "tags": [
+        "ch03",
+        "conditional-probability",
+        "chain-rule"
+      ]
+    },
+    {
+      "uid": "probabilities-03-003",
+      "front": "What does it mean for two events to be independent?",
+      "back": "<b>Intuition</b>: independence means knowing one event tells you nothing about the other.<br><br><b>Equivalent definitions</b>: \\( P(A \\cap B) = P(A)P(B) \\), or \\( P(A \\mid B) = P(A) \\).<br><br><b>Example</b>: two separate coin flips; the first landing heads does not change the second.<br><br><b>Trap</b>: independence is about information, not physical separation. Events within the same experiment can still be independent.<br><br><b>Why it matters</b>: independence is what lets you multiply probabilities, the most common simplification in the subject.",
+      "tags": [
+        "ch03",
+        "independence",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-03-004",
+      "front": "Why are mutually exclusive events with positive probability necessarily dependent, not independent?",
+      "back": "<b>Intuition</b>: if \\( A \\) and \\( B \\) cannot co-occur, then learning \\( A \\) happened tells you \\( B \\) definitely did not, which is a lot of information, the opposite of independence.<br><br><b>Formally</b>: mutually exclusive means \\( P(A \\cap B) = 0 \\), but independence needs \\( P(A \\cap B) = P(A)P(B) > 0 \\). These clash unless one event has probability 0.<br><br><b>Example</b>: on one die, <i>roll at most 2</i> and <i>roll at least 5</i> are disjoint, hence dependent.<br><br><b>Why it matters</b>: this trap catches most people. Disjoint is maximally dependent, never independent.",
+      "tags": [
+        "ch03",
+        "independence",
+        "common-trap"
+      ]
+    },
+    {
+      "uid": "probabilities-03-005",
+      "front": "How can you compute a conditional probability by restricting the sample space?",
+      "back": "<b>Intuition</b>: instead of the formula, throw away every outcome where \\( B \\) is false and recompute proportions inside what remains.<br><br><b>Method</b>: \\( P(A \\mid B) \\) is the weight of \\( A \\cap B \\) divided by the weight of \\( B \\), computed within the restricted world.<br><br><b>Example</b>: two dice with sum 7 has 6 equally likely outcomes; those containing a 3 are (3,4) and (4,3), so \\( P(\\text{a 3} \\mid \\text{sum 7}) = 2/6 = 1/3 \\).<br><br><b>Why it matters</b>: for equally likely outcomes this is often faster and less error prone than plugging into the formula.",
+      "tags": [
+        "ch03",
+        "conditional-probability",
+        "sample-space"
+      ]
+    },
+    {
+      "uid": "probabilities-03-006",
+      "front": "What is the law of total probability, and when do you reach for it?",
+      "back": "<b>Intuition</b>: to find the chance of \\( A \\), split the world into cases, find \\( A \\)'s chance within each case, and average, weighting by how likely each case is.<br><br><b>Formula</b>: for a partition \\( B_1, \\dots, B_n \\), \\( P(A) = \\sum_i P(A \\mid B_i) P(B_i) \\).<br><br><b>Example</b>: pick one of two urns at random, then draw a ball; \\( P(\\text{red}) \\) averages each urn's red chance.<br><br><b>Why it matters</b>: it is the standard move whenever there is a hidden first stage, such as which urn, which coin, or which machine.",
+      "tags": [
+        "ch03",
+        "conditional-probability",
+        "total-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-03-007",
+      "front": "What is the difference between pairwise and mutual independence?",
+      "back": "<b>Intuition</b>: three events can be independent in every pair yet still constrain one another jointly.<br><br><b>Definitions</b>: pairwise independence requires \\( P(A_i \\cap A_j) = P(A_i)P(A_j) \\) for each pair; mutual independence additionally requires the triple (and every subset) to factor, for example \\( P(A \\cap B \\cap C) = P(A)P(B)P(C) \\).<br><br><b>Example</b>: flip two fair coins; let \\( A \\) be first heads, \\( B \\) second heads, \\( C \\) the two match. Each pair is independent, but \\( C \\) is fixed once \\( A \\) and \\( B \\) are known, so they are not mutually independent.<br><br><b>Why it matters</b>: <i>independent</i> in problems usually means mutual, so check the joint, not just the pairs.",
+      "tags": [
+        "ch03",
+        "independence",
+        "mutual-independence"
+      ]
+    },
+    {
+      "uid": "probabilities-03-008",
+      "front": "What does it mean for A and B to be conditionally independent given C, and why can that differ from ordinary independence?",
+      "back": "<b>Intuition</b>: two effects of a common cause can look correlated, but once you know the cause they carry no extra information about each other.<br><br><b>Definition</b>: \\( P(A \\cap B \\mid C) = P(A \\mid C)\\,P(B \\mid C) \\).<br><br><b>Example</b>: ice cream sales and shark attacks rise together because both are driven by hot weather, yet given the temperature they are roughly independent.<br><br><b>Warning</b>: conditional independence neither implies nor is implied by unconditional independence.<br><br><b>Why it matters</b>: it is the core assumption behind naive Bayes and many graphical models.",
+      "tags": [
+        "ch03",
+        "independence",
+        "conditional-independence"
+      ]
+    },
+    {
+      "uid": "probabilities-03-009",
+      "front": "For independent trials, why does a long run of heads not make tails <i>due</i>?",
+      "back": "<b>Intuition</b>: a fair coin has no memory; each flip is a fresh 50/50 regardless of history.<br><br><b>Fact</b>: for independent events, \\( P(\\text{next} = T \\mid \\text{history}) = P(\\text{next} = T) = 1/2 \\). Expecting past outcomes to balance future ones is the gambler's fallacy.<br><br><b>What actually happens</b>: the running fraction of heads approaches \\( 1/2 \\) not because tails catch up, but because early imbalances get diluted by the sheer number of later flips.<br><br><b>Why it matters</b>: it separates independence from the law of large numbers, a frequent conceptual confusion.",
+      "tags": [
+        "ch03",
+        "independence",
+        "gamblers-fallacy"
+      ]
+    },
+    {
+      "uid": "probabilities-03-010",
+      "front": "Two fair dice are rolled. Given that the sum is 7, what is the probability that at least one die shows a 3?",
+      "back": "<b>Intuition</b>: restrict to the outcomes that make the sum 7, then see which of them contain a 3.<br><br><b>Setup</b>: sum 7 has 6 equally likely ordered outcomes: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1).<br><br><b>Solution</b>: those containing a 3 are (3,4) and (4,3), so \\( P = 2/6 = 1/3 \\).<br><br><b>Answer</b>: \\( 1/3 \\approx 0.333 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, size=(2_000_000, 2))\nmask = d.sum(axis=1) == 7\nprint((d[mask] == 3).any(axis=1).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch03",
+        "exercises",
+        "conditional-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-03-011",
+      "front": "Two cards are drawn without replacement from a 52-card deck. What is the probability that both are aces?",
+      "back": "<b>Intuition</b>: chain the two draws; the second probability shrinks because one ace and one card are already gone.<br><br><b>Setup</b>: 4 aces among 52; after drawing one ace, 3 aces remain among 51 cards.<br><br><b>Solution</b>: \\( P = \\frac{4}{52} \\times \\frac{3}{51} = \\frac{12}{2652} = \\frac{1}{221} \\).<br><br><b>Answer</b>: \\( 1/221 \\approx 0.0045 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nc1 = rng.integers(0, 52, size=N)\nc2 = rng.integers(0, 51, size=N)\nc2 = c2 + (c2 &gt;= c1)          # distinct second card, uniform\nprint(((c1 % 13 == 0) &amp; (c2 % 13 == 0)).mean())  # ~0.0045</code></pre>",
+      "tags": [
+        "ch03",
+        "exercises",
+        "chain-rule"
+      ]
+    },
+    {
+      "uid": "probabilities-03-012",
+      "front": "You draw two cards without replacement. Before looking at the first, what is the probability the second card is an ace?",
+      "back": "<b>Intuition</b>: by symmetry, every position in a shuffled deck is equally likely to hold an ace; the second card is no different from the first.<br><br><b>Setup</b>: 4 aces among 52 equally likely positions for the second card.<br><br><b>Solution</b>: \\( P = 4/52 = 1/13 \\). Conditioning on the unknown first card and averaging gives the same: \\( \\frac{4}{52}\\cdot\\frac{3}{51} + \\frac{48}{52}\\cdot\\frac{4}{51} = \\frac{4}{52} \\).<br><br><b>Answer</b>: \\( 1/13 \\approx 0.077 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(1)\nN = 2_000_000\nc1 = rng.integers(0, 52, size=N)\nc2 = rng.integers(0, 51, size=N)\nc2 = c2 + (c2 &gt;= c1)\nprint((c2 % 13 == 0).mean())  # ~0.077</code></pre>",
+      "tags": [
+        "ch03",
+        "exercises",
+        "symmetry"
+      ]
+    },
+    {
+      "uid": "probabilities-03-013",
+      "front": "Roll two fair dice. Let A be 'the first die is even' and B be 'the sum is 7'. Are A and B independent?",
+      "back": "<b>Intuition</b>: surprising but yes. Conditioning on a sum of 7 leaves the first die uniform over 1 to 6, so its evenness is unaffected.<br><br><b>Setup</b>: \\( P(A) = 1/2 \\) and \\( P(B) = 6/36 = 1/6 \\). Compute \\( P(A \\cap B) \\).<br><br><b>Solution</b>: sum 7 with an even first die means (2,5), (4,3), (6,1), which is \\( 3/36 = 1/12 \\). Since \\( P(A)P(B) = \\frac12 \\cdot \\frac16 = \\frac{1}{12} = P(A \\cap B) \\), they are independent.<br><br><b>Answer</b>: independent, since the equality holds exactly.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, size=(2_000_000, 2))\nA = d[:, 0] % 2 == 0\nB = d.sum(axis=1) == 7\nprint((A &amp; B).mean(), A.mean() * B.mean())  # ~0.083 each</code></pre>",
+      "tags": [
+        "ch03",
+        "exercises",
+        "independence"
+      ]
+    },
+    {
+      "uid": "probabilities-03-014",
+      "front": "Urn 1 has 3 red and 2 blue balls; urn 2 has 1 red and 4 blue. You pick an urn at random (50/50) and draw one ball. What is the probability it is red?",
+      "back": "<b>Intuition</b>: there is a hidden first stage (which urn), so average each urn's red chance, weighting by how often you pick it.<br><br><b>Setup</b>: \\( P(\\text{red} \\mid U_1) = 3/5 \\) and \\( P(\\text{red} \\mid U_2) = 1/5 \\), each urn chosen with probability \\( 1/2 \\).<br><br><b>Solution</b>: \\( P(\\text{red}) = \\tfrac12 \\cdot \\tfrac35 + \\tfrac12 \\cdot \\tfrac15 = \\tfrac{3}{10} + \\tfrac{1}{10} = \\tfrac{4}{10} = 0.4 \\).<br><br><b>Answer</b>: \\( 0.4 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 2_000_000\nurn = rng.integers(0, 2, size=N)\nu = rng.random(N)\nred = np.where(urn == 0, u &lt; 0.6, u &lt; 0.2)  # urn1: 3R2B, urn2: 1R4B\nprint(red.mean())  # ~0.4</code></pre>",
+      "tags": [
+        "ch03",
+        "exercises",
+        "total-probability"
+      ]
+    }
+  ]
+}

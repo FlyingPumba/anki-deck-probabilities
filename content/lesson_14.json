@@ -1,0 +1,143 @@
+{
+  "id": "14",
+  "title": "Lesson 14: Transformations and Order Statistics",
+  "lesson_title": "Transformations and Order Statistics",
+  "objectives": [
+    "Find distributions of transformed variables (CDF and Jacobian methods)",
+    "Use inverse-transform sampling and the probability integral transform",
+    "Derive distributions of maxima, minima, and order statistics",
+    "Compute means of order statistics for uniforms"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-14-001",
+      "front": "What is the CDF method for finding the distribution of \\( Y = g(X) \\)?",
+      "back": "<b>Intuition</b>: chase the probability through the transformation by asking which \\( X \\) values produce \\( Y \\le y \\).<br><br><b>Method</b>: write \\( F_Y(y) = P(g(X) \\le y) \\), solve the inequality for \\( X \\), evaluate using \\( F_X \\), then differentiate to get the density if needed.<br><br><b>Example</b>: for \\( Y = X^2 \\), \\( F_Y(y) = P(-\\sqrt y \\le X \\le \\sqrt y) \\).<br><br><b>Why it matters</b>: it always works, handles non-monotonic transforms, and needs no special formula.",
+      "tags": [
+        "ch14",
+        "transformations",
+        "cdf-method"
+      ]
+    },
+    {
+      "uid": "probabilities-14-002",
+      "front": "For a monotonic transform \\( Y = g(X) \\), how does the change-of-variables (Jacobian) formula give the density of \\( Y \\)?",
+      "back": "<b>Intuition</b>: stretching the axis by \\( g \\) squeezes or spreads the density, so you rescale by how fast \\( g \\) changes.<br><br><b>Formula</b>: \\( f_Y(y) = f_X(x)\\left|\\frac{dx}{dy}\\right| \\), evaluated at \\( x = g^{-1}(y) \\); the \\( |dx/dy| \\) factor conserves total probability.<br><br><b>Example</b>: for \\( Y = e^X \\), \\( f_Y(y) = f_X(\\ln y)/y \\).<br><br><b>Why it matters</b>: it is the fast route for smooth invertible transforms and generalizes to the Jacobian determinant in higher dimensions.",
+      "tags": [
+        "ch14",
+        "transformations",
+        "jacobian"
+      ]
+    },
+    {
+      "uid": "probabilities-14-003",
+      "front": "How does inverse-transform sampling generate a random variable with a given CDF?",
+      "back": "<b>Intuition</b>: the CDF maps values to their cumulative probability; running it backwards turns a uniform probability into a sample.<br><br><b>Method</b>: draw \\( U \\sim \\text{Uniform}(0,1) \\) and set \\( X = F^{-1}(U) \\); then \\( X \\) has CDF \\( F \\).<br><br><b>Example</b>: \\( X = -\\frac{1}{\\lambda}\\ln(1 - U) \\) produces an \\( \\text{Exponential}(\\lambda) \\).<br><br><b>Why it matters</b>: it is the standard way to simulate any distribution from a uniform generator, whenever you can invert the CDF.",
+      "tags": [
+        "ch14",
+        "transformations",
+        "inverse-transform"
+      ]
+    },
+    {
+      "uid": "probabilities-14-004",
+      "front": "What is the probability integral transform, and why is it useful?",
+      "back": "<b>Intuition</b>: feeding a continuous variable through its own CDF flattens it into a uniform, because the CDF spreads probability evenly by construction.<br><br><b>Statement</b>: if \\( X \\) is continuous with CDF \\( F \\), then \\( U = F(X) \\sim \\text{Uniform}(0,1) \\).<br><br><b>Uses</b>: it is the basis of inverse-transform sampling, of p-values (uniform under the null), and of goodness-of-fit tests.<br><br><b>Why it matters</b>: it links any distribution to the uniform, in both directions.",
+      "tags": [
+        "ch14",
+        "transformations",
+        "probability-integral-transform"
+      ]
+    },
+    {
+      "uid": "probabilities-14-005",
+      "front": "What are order statistics, and what are the CDFs of the maximum and minimum?",
+      "back": "<b>Intuition</b>: sort a sample from smallest to largest; the order statistics are those ranked values, with the min and max at the ends.<br><br><b>Definitions</b>: for i.i.d. samples with CDF \\( F \\), the maximum has \\( F_{\\max}(x) = F(x)^n \\) (all below \\( x \\)), and the minimum has \\( F_{\\min}(x) = 1 - (1 - F(x))^n \\) (not all above \\( x \\)).<br><br><b>Example</b>: the max of \\( n \\) uniforms has CDF \\( x^n \\).<br><br><b>Why it matters</b>: maxima and minima drive extreme-value questions, reliability, and auctions.",
+      "tags": [
+        "ch14",
+        "order-statistics",
+        "extremes"
+      ]
+    },
+    {
+      "uid": "probabilities-14-006",
+      "front": "For uniforms on \\( [0,1] \\), what is the distribution of the \\( k \\)-th smallest of \\( n \\), and its mean?",
+      "back": "<b>Intuition</b>: the sorted uniforms split the interval into \\( n+1 \\) gaps of equal average size, so the \\( k \\)-th value sits at a predictable fraction.<br><br><b>Fact</b>: the \\( k \\)-th order statistic of \\( n \\) uniforms follows \\( \\text{Beta}(k, n-k+1) \\), with mean \\( \\frac{k}{n+1} \\).<br><br><b>Example</b>: the median of 3 uniforms is \\( \\text{Beta}(2,2) \\) with mean \\( 1/2 \\).<br><br><b>Why it matters</b>: it gives exact means and densities for sorted samples, useful in quantile estimation and spacing problems.",
+      "tags": [
+        "ch14",
+        "order-statistics",
+        "beta"
+      ]
+    },
+    {
+      "uid": "probabilities-14-007",
+      "front": "Let \\( X \\sim \\text{Uniform}(0,1) \\) and \\( Y = X^2 \\). What is \\( P(Y \\lt 0.25) \\), and what is the density of \\( Y \\)?",
+      "back": "<b>Intuition</b>: squaring is monotonic on \\( [0,1] \\), so \\( Y \\lt 0.25 \\) exactly when \\( X \\lt 0.5 \\).<br><br><b>Setup</b>: \\( F_Y(y) = P(X^2 \\le y) = P(X \\le \\sqrt y) = \\sqrt y \\) for \\( y \\in [0,1] \\).<br><br><b>Solution</b>: \\( P(Y \\lt 0.25) = \\sqrt{0.25} = 0.5 \\); differentiating gives density \\( f_Y(y) = \\frac{1}{2\\sqrt y} \\), which piles up near 0.<br><br><b>Answer</b>: \\( P(Y \\lt 0.25) = 0.5 \\); density \\( \\frac{1}{2\\sqrt y} \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nx = rng.random(4_000_000)\nprint((x**2 &lt; 0.25).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "cdf-method"
+      ]
+    },
+    {
+      "uid": "probabilities-14-008",
+      "front": "How do you turn a \\( \\text{Uniform}(0,1) \\) draw into an \\( \\text{Exponential}(1) \\) sample, and what mean should it have?",
+      "back": "<b>Intuition</b>: invert the exponential CDF \\( F(x) = 1 - e^{-x} \\) to map a uniform probability back to a waiting time.<br><br><b>Setup</b>: solve \\( U = 1 - e^{-X} \\) for \\( X \\), giving \\( X = -\\ln(1 - U) \\); since \\( 1 - U \\) is also uniform, \\( X = -\\ln U \\) works too.<br><br><b>Solution</b>: \\( X = -\\ln(U) \\sim \\text{Exponential}(1) \\), which has mean 1.<br><br><b>Answer</b>: use \\( X = -\\ln(U) \\); the sample mean is about 1.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nu = rng.random(4_000_000)\nprint((-np.log(u)).mean())  # ~1.0</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "inverse-transform"
+      ]
+    },
+    {
+      "uid": "probabilities-14-009",
+      "front": "Let \\( X \\sim \\text{Exponential}(1) \\). What is the distribution of \\( U = 1 - e^{-X} \\)?",
+      "back": "<b>Intuition</b>: \\( 1 - e^{-X} \\) is exactly the exponential CDF applied to \\( X \\), so by the probability integral transform it comes out uniform.<br><br><b>Setup</b>: \\( U = F(X) \\), where \\( F \\) is the CDF of \\( X \\).<br><br><b>Solution</b>: \\( U \\sim \\text{Uniform}(0,1) \\), so its mean is \\( 0.5 \\) and \\( P(U \\lt 0.3) = 0.3 \\).<br><br><b>Answer</b>: \\( \\text{Uniform}(0,1) \\), mean 0.5.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nX = rng.exponential(1, 4_000_000)\nU = 1 - np.exp(-X)\nprint(U.mean(), (U &lt; 0.3).mean())  # ~0.5, ~0.3</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "probability-integral-transform"
+      ]
+    },
+    {
+      "uid": "probabilities-14-010",
+      "front": "What is the expected value of the maximum of 5 independent uniforms on \\( [0,1] \\)?",
+      "back": "<b>Intuition</b>: the largest of several draws sits near the top of the interval; more draws push it closer to 1.<br><br><b>Setup</b>: \\( F_{\\max}(x) = x^5 \\), so the density is \\( 5x^4 \\).<br><br><b>Solution</b>: \\( E[\\max] = \\int_0^1 x \\cdot 5x^4\\,dx = \\frac{5}{6} \\), matching the general \\( \\frac{n}{n+1} \\).<br><br><b>Answer</b>: \\( 5/6 \\approx 0.833 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.random((4_000_000, 5)).max(axis=1).mean())  # ~0.833</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "order-statistics"
+      ]
+    },
+    {
+      "uid": "probabilities-14-011",
+      "front": "What is the expected value of the minimum of 5 independent uniforms on \\( [0,1] \\)?",
+      "back": "<b>Intuition</b>: the smallest of several draws hugs the bottom; more draws push it toward 0, mirroring the maximum by symmetry.<br><br><b>Setup</b>: \\( F_{\\min}(x) = 1 - (1-x)^5 \\), density \\( 5(1-x)^4 \\).<br><br><b>Solution</b>: \\( E[\\min] = \\frac{1}{n+1} = \\frac{1}{6} \\), equivalently \\( 1 - E[\\max] \\).<br><br><b>Answer</b>: \\( 1/6 \\approx 0.167 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(rng.random((4_000_000, 5)).min(axis=1).mean())  # ~0.167</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "order-statistics"
+      ]
+    },
+    {
+      "uid": "probabilities-14-012",
+      "front": "For two independent uniforms on \\( [0,1] \\), what is the expected range (max minus min)?",
+      "back": "<b>Intuition</b>: the range is the gap between the two points; on average they land about a third of the interval apart.<br><br><b>Setup</b>: \\( E[\\text{range}] = E[\\max] - E[\\min] = \\frac{2}{3} - \\frac{1}{3} \\).<br><br><b>Solution</b>: \\( E[\\max - \\min] = \\frac{1}{3} \\).<br><br><b>Answer</b>: \\( 1/3 \\approx 0.333 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nu = rng.random((4_000_000, 2))\nprint((u.max(1) - u.min(1)).mean())  # ~0.333</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "order-statistics"
+      ]
+    },
+    {
+      "uid": "probabilities-14-013",
+      "front": "What is the expected value of the median of 3 independent uniforms on \\( [0,1] \\)?",
+      "back": "<b>Intuition</b>: by symmetry about \\( 1/2 \\), the middle of three draws averages to the center.<br><br><b>Setup</b>: the median is the 2nd order statistic, \\( \\text{Beta}(2,2) \\), with mean \\( \\frac{k}{n+1} = \\frac{2}{4} \\).<br><br><b>Solution</b>: \\( E[\\text{median}] = 1/2 \\).<br><br><b>Answer</b>: \\( 1/2 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nprint(np.median(rng.random((4_000_000, 3)), axis=1).mean())  # ~0.5</code></pre>",
+      "tags": [
+        "ch14",
+        "exercises",
+        "order-statistics"
+      ]
+    }
+  ]
+}

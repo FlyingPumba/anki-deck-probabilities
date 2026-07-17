@@ -1,0 +1,153 @@
+{
+  "id": "05",
+  "title": "Lesson 05: Discrete Random Variables",
+  "lesson_title": "Discrete Random Variables",
+  "objectives": [
+    "Define random variables, PMFs, and CDFs",
+    "Compute expectation, variance, and E[g(X)] via LOTUS",
+    "Exploit linearity of expectation and indicator variables",
+    "Track how linear transformations change mean and variance"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-05-001",
+      "front": "What is a random variable, and how does it differ from an ordinary variable?",
+      "back": "<b>Intuition</b>: a random variable is a rule that attaches a number to each outcome, turning messy outcomes into numbers you can average and compare.<br><br><b>Definition</b>: a function \\( X : \\Omega \\to \\mathbb{R} \\).<br><br><b>Example</b>: flip 3 coins and let \\( X \\) be the number of heads, so \\( HHT \\mapsto 2 \\).<br><br><b>Discrete vs continuous</b>: discrete takes countably many values (counts); continuous takes values across a range (measurements).<br><br><b>Why it matters</b>: it lets you summarize an experiment with a distribution, a mean, and a variance instead of listing outcomes.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-05-002",
+      "front": "What is a probability mass function (PMF), and what two properties must it satisfy?",
+      "back": "<b>Intuition</b>: the PMF says how much probability sits on each possible value, like weights placed on a number line.<br><br><b>Definition</b>: \\( p_X(x) = P(X = x) \\).<br><br><b>Properties</b>: \\( p_X(x) \\ge 0 \\) for all \\( x \\), and \\( \\sum_x p_X(x) = 1 \\).<br><br><b>Example</b>: one die has \\( p_X(k) = 1/6 \\) for \\( k = 1, \\dots, 6 \\).<br><br><b>Why it matters</b>: the PMF fully specifies a discrete distribution; every probability, mean, and variance follows from it.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "pmf"
+      ]
+    },
+    {
+      "uid": "probabilities-05-003",
+      "front": "What is the cumulative distribution function (CDF), and what does it look like for a discrete variable?",
+      "back": "<b>Intuition</b>: the CDF accumulates probability from the left, answering how likely \\( X \\) is to be at most \\( x \\).<br><br><b>Definition</b>: \\( F_X(x) = P(X \\le x) \\).<br><br><b>Shape</b>: for a discrete variable it is a right-continuous staircase that jumps by \\( p_X(x) \\) at each value and is flat between values; non-decreasing from 0 up to 1.<br><br><b>Why it matters</b>: the CDF exists for every random variable, so it is the common tool for comparing distributions and for \\( P(a \\lt X \\le b) = F(b) - F(a) \\).",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "cdf"
+      ]
+    },
+    {
+      "uid": "probabilities-05-004",
+      "front": "What is the expected value of a discrete random variable, intuitively?",
+      "back": "<b>Intuition</b>: the long-run average over many repetitions, and equivalently the balance point of the probability mass, like a center of gravity of weights on a ruler.<br><br><b>Definition</b>: \\( E[X] = \\sum_x x\\,p_X(x) \\).<br><br><b>Example</b>: a fair die has \\( E[X] = \\frac{1+2+\\cdots+6}{6} = 3.5 \\), a value you never actually roll.<br><br><b>Why it matters</b>: expectation is the most used one-number summary and the basis of decision making under uncertainty.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "expectation"
+      ]
+    },
+    {
+      "uid": "probabilities-05-005",
+      "front": "How do you compute \\( E[g(X)] \\) without first finding the distribution of \\( g(X) \\)?",
+      "back": "<b>Intuition</b>: average the transformed values directly, weighting each by the original probability, so you never derive a new distribution.<br><br><b>Rule</b> (law of the unconscious statistician): \\( E[g(X)] = \\sum_x g(x)\\,p_X(x) \\).<br><br><b>Example</b>: for a die, \\( E[X^2] = \\sum_k k^2/6 = 91/6 \\approx 15.17 \\).<br><br><b>Warning</b>: in general \\( E[g(X)] \\ne g(E[X]) \\); here \\( 91/6 \\ne 3.5^2 \\).<br><br><b>Why it matters</b>: it saves the work of deriving a distribution just to take an average.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "lotus"
+      ]
+    },
+    {
+      "uid": "probabilities-05-006",
+      "front": "What do the variance and standard deviation measure?",
+      "back": "<b>Intuition</b>: variance measures how spread out values are around the mean; small variance means tight clustering, large variance means wide scatter.<br><br><b>Definition</b>: \\( \\text{Var}(X) = E[(X - \\mu)^2] \\) with \\( \\mu = E[X] \\); the standard deviation \\( \\sigma = \\sqrt{\\text{Var}(X)} \\) restores the original units.<br><br><b>Example</b>: a fair die has variance \\( 35/12 \\approx 2.92 \\), so \\( \\sigma \\approx 1.71 \\).<br><br><b>Why it matters</b>: the mean alone hides risk; variance quantifies how far outcomes typically stray.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "variance"
+      ]
+    },
+    {
+      "uid": "probabilities-05-007",
+      "front": "Why is \\( \\text{Var}(X) = E[X^2] - (E[X])^2 \\), and why is it handy?",
+      "back": "<b>Intuition</b>: expand the square in the definition and apply linearity.<br><br><b>Derivation</b>: \\( E[(X-\\mu)^2] = E[X^2 - 2\\mu X + \\mu^2] = E[X^2] - 2\\mu E[X] + \\mu^2 = E[X^2] - \\mu^2 \\).<br><br><b>Example</b>: die, \\( E[X^2] = 91/6 \\) and \\( (E[X])^2 = 49/4 \\), difference \\( = 35/12 \\).<br><br><b>Why it matters</b>: you often already have \\( E[X] \\) and can get \\( E[X^2] \\) from LOTUS in one pass, avoiding deviation-by-deviation work.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "variance"
+      ]
+    },
+    {
+      "uid": "probabilities-05-008",
+      "front": "Why is linearity of expectation, \\( E[aX + bY] = aE[X] + bE[Y] \\), so powerful?",
+      "back": "<b>Intuition</b>: averages add, and they add even when the variables are dependent, because expectation is just a weighted sum.<br><br><b>Fact</b>: \\( E[aX + bY + c] = aE[X] + bE[Y] + c \\), with no independence required.<br><br><b>Technique</b>: to find an expected count, write it as a sum of indicator variables and add their individual probabilities.<br><br><b>Example</b>: the expected number of people who get their own hat back in a random handout is \\( n \\times \\frac{1}{n} = 1 \\), for any \\( n \\).<br><br><b>Why it matters</b>: it turns hard joint problems into easy one-variable pieces, the workhorse of expected-value puzzles.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "linearity"
+      ]
+    },
+    {
+      "uid": "probabilities-05-009",
+      "front": "How do the mean and variance change under a linear transformation \\( Y = aX + b \\)?",
+      "back": "<b>Intuition</b>: shifting by \\( b \\) slides the whole distribution without changing spread; scaling by \\( a \\) stretches distances from the mean.<br><br><b>Formulas</b>: \\( E[aX + b] = aE[X] + b \\) and \\( \\text{Var}(aX + b) = a^2\\,\\text{Var}(X) \\).<br><br><b>Note</b>: the additive constant \\( b \\) drops out of the variance, and the scale enters squared.<br><br><b>Why it matters</b>: it underlies standardization \\( Z = (X - \\mu)/\\sigma \\), which has mean 0 and variance 1.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "transformations"
+      ]
+    },
+    {
+      "uid": "probabilities-05-010",
+      "front": "What is an indicator random variable, and why is it a probability in disguise?",
+      "back": "<b>Intuition</b>: an indicator is a yes/no switch, 1 when an event happens and 0 otherwise.<br><br><b>Definition</b>: \\( \\mathbf{1}_A = 1 \\) if \\( A \\) occurs, else 0.<br><br><b>Key fact</b>: \\( E[\\mathbf{1}_A] = P(A) \\), so the expectation of an indicator equals the event's probability.<br><br><b>Technique</b>: write a count as a sum of indicators, then use linearity. Example: the number of sixes in \\( n \\) rolls is \\( \\sum_i \\mathbf{1}_{\\text{roll } i = 6} \\), with expectation \\( n/6 \\).<br><br><b>Why it matters</b>: indicators bridge events and expectations and make counting expectations trivial.",
+      "tags": [
+        "ch05",
+        "random-variables",
+        "indicators"
+      ]
+    },
+    {
+      "uid": "probabilities-05-011",
+      "front": "For a single roll of a fair six-sided die, compute the expected value and the variance.",
+      "back": "<b>Intuition</b>: the mean is the balance point 3.5; the variance measures spread around it.<br><br><b>Setup</b>: \\( X \\) uniform on \\( \\{1,\\dots,6\\} \\), each value with probability \\( 1/6 \\).<br><br><b>Solution</b>: \\( E[X] = \\frac{1+2+3+4+5+6}{6} = 3.5 \\); \\( E[X^2] = \\frac{1+4+9+16+25+36}{6} = \\frac{91}{6} \\); \\( \\text{Var}(X) = \\frac{91}{6} - 3.5^2 = \\frac{35}{12} \\approx 2.92 \\).<br><br><b>Answer</b>: \\( E[X] = 3.5 \\), \\( \\text{Var}(X) = 35/12 \\approx 2.92 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, size=4_000_000)\nprint(d.mean(), d.var())  # ~3.5, ~2.92</code></pre>",
+      "tags": [
+        "ch05",
+        "exercises",
+        "variance"
+      ]
+    },
+    {
+      "uid": "probabilities-05-012",
+      "front": "n people each randomly grab one hat from the pile of their n hats. What is the expected number of people who get their own hat back?",
+      "back": "<b>Intuition</b>: do not track the messy joint arrangement; add up each person's individual chance using indicators.<br><br><b>Setup</b>: let \\( \\mathbf{1}_i \\) indicate that person \\( i \\) gets their own hat; by symmetry \\( P(\\mathbf{1}_i = 1) = 1/n \\).<br><br><b>Solution</b>: \\( E[\\text{matches}] = \\sum_i E[\\mathbf{1}_i] = n \\cdot \\frac{1}{n} = 1 \\), independent of \\( n \\).<br><br><b>Answer</b>: exactly 1, for every \\( n \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM, n = 1_000_000, 7\nperms = np.argsort(rng.random((M, n)), axis=1)\nprint((perms == np.arange(n)).sum(axis=1).mean())  # ~1.0</code></pre>",
+      "tags": [
+        "ch05",
+        "exercises",
+        "indicators"
+      ]
+    },
+    {
+      "uid": "probabilities-05-013",
+      "front": "What is the variance of the sum of two independent fair dice?",
+      "back": "<b>Intuition</b>: for independent variables, variances add (standard deviations and ranges do not).<br><br><b>Setup</b>: each die has variance \\( 35/12 \\), and independence lets you add.<br><br><b>Solution</b>: \\( \\text{Var}(X_1 + X_2) = \\frac{35}{12} + \\frac{35}{12} = \\frac{35}{6} \\approx 5.83 \\).<br><br><b>Answer</b>: \\( 35/6 \\approx 5.83 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ns = rng.integers(1, 7, size=(4_000_000, 2)).sum(axis=1)\nprint(s.var())  # ~5.83</code></pre>",
+      "tags": [
+        "ch05",
+        "exercises",
+        "variance"
+      ]
+    },
+    {
+      "uid": "probabilities-05-014",
+      "front": "You roll a fair die and see the value. You may keep it or reroll once and take the second roll. Playing optimally, what is your expected payoff?",
+      "back": "<b>Intuition</b>: reroll only when the current value is below what a fresh roll averages, namely 3.5, so keep 4, 5, 6 and reroll 1, 2, 3.<br><br><b>Setup</b>: with probability \\( 1/2 \\) the first roll is in \\( \\{4,5,6\\} \\) (keep, average 5); otherwise reroll a fresh die (average 3.5).<br><br><b>Solution</b>: \\( E = \\tfrac12 \\times 5 + \\tfrac12 \\times 3.5 = 4.25 \\).<br><br><b>Answer</b>: \\( 4.25 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 5_000_000\nfirst = rng.integers(1, 7, size=N)\nsecond = rng.integers(1, 7, size=N)\npayoff = np.where(first &gt;= 4, first, second)\nprint(payoff.mean())  # ~4.25</code></pre>",
+      "tags": [
+        "ch05",
+        "exercises",
+        "optimal-stopping"
+      ]
+    }
+  ]
+}

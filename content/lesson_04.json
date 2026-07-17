@@ -1,0 +1,143 @@
+{
+  "id": "04",
+  "title": "Lesson 04: Bayes' Theorem",
+  "lesson_title": "Bayes' Theorem",
+  "objectives": [
+    "State Bayes' theorem and its prior, likelihood, posterior structure",
+    "Understand base rate neglect and the false positive paradox",
+    "Use the odds form for fast and sequential updates",
+    "Avoid confusing P(H|E) with P(E|H)"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-04-001",
+      "front": "What is Bayes' theorem, and how does it follow from the definition of conditional probability?",
+      "back": "<b>Intuition</b>: it reverses a conditional, turning <i>probability of the evidence given a cause</i> into <i>probability of the cause given the evidence</i>.<br><br><b>Derivation</b>: since \\( P(A\\cap B) = P(A\\mid B)P(B) = P(B\\mid A)P(A) \\), rearranging gives \\( P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)} \\).<br><br><b>Why it matters</b>: you usually know how likely the evidence is under each hypothesis (the forward direction) but want the hypothesis given the evidence (the reverse). Bayes flips it.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "definition"
+      ]
+    },
+    {
+      "uid": "probabilities-04-002",
+      "front": "In Bayes' theorem, what are the prior, likelihood, evidence, and posterior?",
+      "back": "With \\( P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)} \\):<ul><li><b>Prior</b> \\( P(H) \\): belief in the hypothesis before seeing evidence.</li><li><b>Likelihood</b> \\( P(E \\mid H) \\): how well the hypothesis predicts the evidence.</li><li><b>Evidence</b> \\( P(E) \\): total probability of the data, a normalizing constant.</li><li><b>Posterior</b> \\( P(H \\mid E) \\): updated belief after seeing the evidence.</li></ul><b>Intuition</b>: posterior is proportional to prior times likelihood; the evidence term just rescales so the probabilities sum to 1.<br><br><b>Why it matters</b>: this vocabulary is the shared language of all Bayesian reasoning.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "terminology"
+      ]
+    },
+    {
+      "uid": "probabilities-04-003",
+      "front": "Why can a 99% accurate test still make a positive result more likely to be a false alarm than a true one?",
+      "back": "<b>Intuition</b>: if a condition is rare, the few true positives are swamped by the many false positives drawn from the huge healthy majority.<br><br><b>Mechanism</b>: with prevalence \\( p \\) small, true positives scale with \\( p \\) while false positives scale with \\( 1-p \\); when \\( p \\) is tiny the latter dominates.<br><br><b>Example</b>: prevalence 1%, sensitivity 99%, false positive rate 5% gives \\( P(\\text{disease} \\mid +) = 1/6 \\), not 99%.<br><br><b>Why it matters</b>: anchoring on test accuracy while ignoring the prior is base rate neglect, the most common Bayesian error.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "base-rate"
+      ]
+    },
+    {
+      "uid": "probabilities-04-004",
+      "front": "What is the odds form of Bayes' theorem, and why is it convenient?",
+      "back": "<b>Intuition</b>: the evidence simply multiplies your betting odds by how much more it favors one hypothesis over the other.<br><br><b>Formula</b>: (posterior odds) = (prior odds) times (likelihood ratio), that is \\( \\frac{P(H \\mid E)}{P(H^c \\mid E)} = \\frac{P(H)}{P(H^c)} \\times \\frac{P(E \\mid H)}{P(E \\mid H^c)} \\). The term \\( P(E) \\) cancels.<br><br><b>Example</b>: prior odds \\( 1:99 \\), likelihood ratio \\( 19.8 \\), gives posterior odds \\( \\approx 0.2 \\), so \\( P \\approx 1/6 \\).<br><br><b>Why it matters</b>: it removes the annoying denominator and makes sequential updates a plain multiplication.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "odds-form"
+      ]
+    },
+    {
+      "uid": "probabilities-04-005",
+      "front": "How do you update beliefs with several independent pieces of evidence in sequence?",
+      "back": "<b>Intuition</b>: yesterday's posterior becomes today's prior; each new independent observation multiplies the odds again.<br><br><b>Method</b>: for conditionally independent evidence, posterior odds = prior odds times the likelihood ratio of \\( E_1 \\) times the likelihood ratio of \\( E_2 \\), and so on.<br><br><b>Example</b>: two independent positive tests multiply the likelihood ratio twice, pushing the posterior far above what one test gives.<br><br><b>Why it matters</b>: it shows how evidence accumulates and why repeated independent confirmations are powerful.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "sequential-updating"
+      ]
+    },
+    {
+      "uid": "probabilities-04-006",
+      "front": "How do you compute the evidence term \\( P(E) \\) in the denominator of Bayes' theorem?",
+      "back": "<b>Intuition</b>: the evidence can occur under any hypothesis, so sum its probability across all of them.<br><br><b>Method</b> (law of total probability): \\( P(E) = \\sum_i P(E \\mid H_i)\\,P(H_i) \\). For a hypothesis and its complement, \\( P(E) = P(E \\mid H)P(H) + P(E \\mid H^c)P(H^c) \\).<br><br><b>Example</b>: \\( P(\\text{positive}) = (\\text{sensitivity})(\\text{prevalence}) + (\\text{false positive rate})(1 - \\text{prevalence}) \\).<br><br><b>Why it matters</b>: forgetting the false positive branch in the denominator is a frequent slip.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "total-probability"
+      ]
+    },
+    {
+      "uid": "probabilities-04-007",
+      "front": "Why is \\( P(H \\mid E) \\) generally not equal to \\( P(E \\mid H) \\)?",
+      "back": "<b>Intuition</b>: <i>probability of the evidence if the hypothesis holds</i> is not <i>probability of the hypothesis given the evidence</i>; swapping them ignores the base rate.<br><br><b>Example</b> (prosecutor's fallacy): a DNA match may have \\( P(\\text{match} \\mid \\text{innocent}) = 1/\\text{million} \\), yet with millions of people the posterior \\( P(\\text{innocent} \\mid \\text{match}) \\) can still be substantial.<br><br><b>Relationship</b>: Bayes shows the two directions differ by the factor \\( P(E)/P(H) \\).<br><br><b>Why it matters</b>: conflating the two is a costly real-world error, in court and in medicine.",
+      "tags": [
+        "ch04",
+        "bayes",
+        "common-trap"
+      ]
+    },
+    {
+      "uid": "probabilities-04-008",
+      "front": "A disease affects 1% of a population. A test has 99% sensitivity (true positive rate) and a 5% false positive rate. If someone tests positive, what is the probability they have the disease?",
+      "back": "<b>Intuition</b>: the disease is rare, so the many false positives from the 99% who are healthy rival the few true positives.<br><br><b>Setup</b>: prior \\( P(D) = 0.01 \\); \\( P(+ \\mid D) = 0.99 \\); \\( P(+ \\mid D^c) = 0.05 \\).<br><br><b>Solution</b>: \\( P(D \\mid +) = \\frac{0.99 \\times 0.01}{0.99 \\times 0.01 + 0.05 \\times 0.99} = \\frac{0.0099}{0.0594} = \\frac{1}{6} \\).<br><br><b>Answer</b>: \\( 1/6 \\approx 0.167 \\). A positive test still leaves an 83% chance of being healthy.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\ndisease = rng.random(N) &lt; 0.01\npos = np.where(disease, rng.random(N) &lt; 0.99, rng.random(N) &lt; 0.05)\nprint((disease &amp; pos).sum() / pos.sum())  # ~0.167</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "base-rate"
+      ]
+    },
+    {
+      "uid": "probabilities-04-009",
+      "front": "You have two coins: one fair, one two-headed. You pick one at random and flip it 3 times, getting 3 heads. What is the probability you picked the two-headed coin?",
+      "back": "<b>Intuition</b>: three heads is much easier for the two-headed coin, so the evidence pushes the posterior well above the 1/2 prior.<br><br><b>Setup</b>: prior \\( P(TH) = P(F) = 1/2 \\); \\( P(3H \\mid TH) = 1 \\); \\( P(3H \\mid F) = (1/2)^3 = 1/8 \\).<br><br><b>Solution</b>: \\( P(TH \\mid 3H) = \\frac{1 \\cdot \\tfrac12}{1 \\cdot \\tfrac12 + \\tfrac18 \\cdot \\tfrac12} = \\frac{1}{1 + 1/8} = \\frac{8}{9} \\).<br><br><b>Answer</b>: \\( 8/9 \\approx 0.889 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\ntwo_headed = rng.random(N) &lt; 0.5\np_head = np.where(two_headed, 1.0, 0.5)\nthree_heads = (rng.random((N, 3)) &lt; p_head[:, None]).all(axis=1)\nprint((two_headed &amp; three_heads).sum() / three_heads.sum())  # ~0.889</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "bayes"
+      ]
+    },
+    {
+      "uid": "probabilities-04-010",
+      "front": "A box has three cards: one red on both sides, one black on both sides, one red on one side and black on the other. You draw a card, look at one side, and it is red. What is the probability the other side is also red?",
+      "back": "<b>Intuition</b>: a shown red side is twice as likely to come from the double-red card (two red faces) as from the mixed card (one red face), so the answer is not 1/2.<br><br><b>Setup</b>: condition on faces, not cards. The box has 3 red faces: two on the red-red card, one on the mixed card, and a shown red face is equally likely to be any of them.<br><br><b>Solution</b>: of those 3 red faces, 2 have red on the reverse, so \\( P = 2/3 \\).<br><br><b>Answer</b>: \\( 2/3 \\approx 0.667 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\ncard = rng.integers(0, 3, N)     # 0 = red-red, 1 = black-black, 2 = mixed\nside = rng.integers(0, 2, N)     # which face is shown\nshown_red = (card == 0) | ((card == 2) &amp; (side == 0))\nother_red = (card == 0) | ((card == 2) &amp; (side == 1))\nprint(other_red[shown_red].mean())  # ~0.667</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "bayes"
+      ]
+    },
+    {
+      "uid": "probabilities-04-011",
+      "front": "Using the earlier test (1% prevalence, 99% sensitivity, 5% false positive rate), someone takes it twice independently and both results are positive. What is the probability they have the disease?",
+      "back": "<b>Intuition</b>: each positive multiplies the odds by the same likelihood ratio, so two positives shift belief much more than one.<br><br><b>Setup</b>: prior odds \\( = \\frac{0.01}{0.99} \\); likelihood ratio per test \\( = \\frac{0.99}{0.05} = 19.8 \\).<br><br><b>Solution</b>: posterior odds \\( = \\frac{0.01}{0.99} \\times 19.8^2 \\approx 3.96 \\), so \\( P = \\frac{3.96}{1 + 3.96} \\approx 0.798 \\).<br><br><b>Answer</b>: about \\( 0.798 \\), up from \\( 1/6 \\) after a single positive.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\ndisease = rng.random(N) &lt; 0.01\ndef test(d):\n    return np.where(d, rng.random(N) &lt; 0.99, rng.random(N) &lt; 0.05)\nboth = test(disease) &amp; test(disease)\nprint((disease &amp; both).sum() / both.sum())  # ~0.798</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "sequential-updating"
+      ]
+    },
+    {
+      "uid": "probabilities-04-012",
+      "front": "Factory A makes 60% of all widgets with a 1% defect rate; factory B makes the other 40% with a 3% defect rate. A randomly chosen widget is defective. What is the probability it came from factory B?",
+      "back": "<b>Intuition</b>: B makes fewer widgets but is 3 times as defect prone, so among the defectives B is overrepresented.<br><br><b>Setup</b>: \\( P(A) = 0.6, P(B) = 0.4 \\); \\( P(\\text{def} \\mid A) = 0.01, P(\\text{def} \\mid B) = 0.03 \\).<br><br><b>Solution</b>: \\( P(\\text{def}) = 0.6(0.01) + 0.4(0.03) = 0.018 \\), so \\( P(B \\mid \\text{def}) = \\frac{0.012}{0.018} = \\frac{2}{3} \\).<br><br><b>Answer</b>: \\( 2/3 \\approx 0.667 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\nfromB = rng.random(N) &lt; 0.4\ndefective = np.where(fromB, rng.random(N) &lt; 0.03, rng.random(N) &lt; 0.01)\nprint((fromB &amp; defective).sum() / defective.sum())  # ~0.667</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "bayes"
+      ]
+    },
+    {
+      "uid": "probabilities-04-013",
+      "front": "In a city 85% of taxis are green and 15% are blue. A witness identifies a cab as blue, and in tests the witness correctly names a cab's color 80% of the time. What is the probability the cab was actually blue?",
+      "back": "<b>Intuition</b>: blue cabs are rare, so many of the witness's blue calls are actually mistaken green cabs; the reliable-sounding 80% is dragged down by the base rate.<br><br><b>Setup</b>: \\( P(\\text{blue}) = 0.15 \\); \\( P(\\text{says blue} \\mid \\text{blue}) = 0.8 \\); \\( P(\\text{says blue} \\mid \\text{green}) = 0.2 \\).<br><br><b>Solution</b>: \\( P(\\text{blue} \\mid \\text{says blue}) = \\frac{0.8 \\times 0.15}{0.8 \\times 0.15 + 0.2 \\times 0.85} = \\frac{0.12}{0.29} = \\frac{12}{29} \\).<br><br><b>Answer</b>: \\( 12/29 \\approx 0.414 \\). Despite an 80% reliable witness, the cab was more likely green.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nN = 4_000_000\nblue = rng.random(N) &lt; 0.15\nsays_blue = np.where(blue, rng.random(N) &lt; 0.8, rng.random(N) &lt; 0.2)\nprint((blue &amp; says_blue).sum() / says_blue.sum())  # ~0.414</code></pre>",
+      "tags": [
+        "ch04",
+        "exercises",
+        "base-rate"
+      ]
+    }
+  ]
+}

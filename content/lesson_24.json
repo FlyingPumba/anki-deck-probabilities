@@ -1,0 +1,133 @@
+{
+  "id": "24",
+  "title": "Lesson 24: Counting and Combinatorial Puzzles",
+  "lesson_title": "Counting and Combinatorial Puzzles",
+  "objectives": [
+    "Explain the birthday paradox via pairs and complements",
+    "Count series, dice orderings, and poker hands",
+    "Use derangements and circular arrangements",
+    "Apply hypergeometric counting to committees and card hands"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-24-001",
+      "front": "Why does a room of just 23 people give better-than-even odds that two share a birthday?",
+      "back": "<b>Intuition</b>: what matters is the number of pairs, not people; 23 people form \\( \\binom{23}{2} = 253 \\) pairs, each a fresh chance to collide.<br><br><b>Setup</b>: compute the complement, all 23 birthdays distinct.<br><br><b>Solution</b>: \\( P(\\text{all distinct}) = \\prod_{i=0}^{22} \\frac{365-i}{365} \\approx 0.493 \\), so \\( P(\\text{shared}) \\approx 0.507 \\).<br><br><b>Answer</b>: about \\( 0.507 \\), just over even odds.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ndays = rng.integers(0, 365, (1_000_000, 23))\ndays.sort(axis=1)\nprint((np.diff(days, axis=1) == 0).any(axis=1).mean())  # ~0.507</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "birthday"
+      ]
+    },
+    {
+      "uid": "probabilities-24-002",
+      "front": "In a room of 23 people, what is the expected number of pairs that share a birthday, and why does it explain the paradox?",
+      "back": "<b>Intuition</b>: use indicators over the \\( \\binom{23}{2} = 253 \\) pairs; each pair matches with probability \\( 1/365 \\).<br><br><b>Setup</b>: \\( E[\\text{matching pairs}] = \\binom{23}{2}\\cdot\\frac{1}{365} \\).<br><br><b>Solution</b>: \\( 253/365 \\approx 0.69 \\).<br><br><b>Answer</b>: about \\( 0.69 \\) expected collisions, so a match at 23 people is unsurprising rather than magical.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 100_000\nd = rng.integers(0, 365, (M, 23))\ni, j = np.triu_indices(23, 1)          # all 253 pairs\nprint((d[:, i] == d[:, j]).sum(1).mean())  # ~0.69</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "birthday"
+      ]
+    },
+    {
+      "uid": "probabilities-24-003",
+      "front": "How many people are needed for a 99% chance that two share a birthday?",
+      "back": "<b>Intuition</b>: the probability climbs steeply; having passed 50% at 23 people, it reaches 99% surprisingly soon after.<br><br><b>Setup</b>: find the smallest \\( n \\) with \\( 1 - \\prod_{i=0}^{n-1}\\frac{365-i}{365} \\ge 0.99 \\).<br><br><b>Solution</b>: at \\( n = 57 \\) the probability first exceeds 0.99.<br><br><b>Answer</b>: \\( 57 \\) people (and 70 gives about 99.9%).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ndays = rng.integers(0, 365, (1_000_000, 57))\ndays.sort(axis=1)\nprint((np.diff(days, axis=1) == 0).any(axis=1).mean())  # ~0.99</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "birthday"
+      ]
+    },
+    {
+      "uid": "probabilities-24-004",
+      "front": "A best-of-seven series between evenly matched teams: what is the probability it goes the full seven games?",
+      "back": "<b>Intuition</b>: game 7 is played exactly when the first six games split 3-3, since otherwise one team already has 4 wins.<br><br><b>Setup</b>: \\( P(3\\text{-}3 \\text{ after 6}) = \\binom{6}{3}(1/2)^6 \\).<br><br><b>Solution</b>: \\( \\frac{20}{64} = \\frac{5}{16} = 0.3125 \\).<br><br><b>Answer</b>: \\( 0.3125 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\ngames = rng.random((2_000_000, 6)) &lt; 0.5   # team A wins each game\nprint((games.sum(1) == 3).mean())  # ~0.3125</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "counting"
+      ]
+    },
+    {
+      "uid": "probabilities-24-005",
+      "front": "Roll three dice one after another. What is the probability the values come out strictly increasing?",
+      "back": "<b>Intuition</b>: strictly increasing means 3 distinct values appearing in exactly one of their orderings; count distinct triples over all ordered outcomes.<br><br><b>Setup</b>: favorable outcomes choose 3 distinct values (each with exactly one increasing order); total is \\( 6^3 \\).<br><br><b>Solution</b>: \\( \\frac{\\binom{6}{3}}{6^3} = \\frac{20}{216} \\approx 0.0926 \\).<br><br><b>Answer</b>: about \\( 0.0926 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nd = rng.integers(1, 7, (2_000_000, 3))\nprint(((d[:, 0] &lt; d[:, 1]) &amp; (d[:, 1] &lt; d[:, 2])).mean())  # ~0.0926</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "counting"
+      ]
+    },
+    {
+      "uid": "probabilities-24-006",
+      "front": "What is the probability that a random 5-card poker hand is a full house (three of one rank, two of another)?",
+      "back": "<b>Intuition</b>: pick the rank for the triple and a different rank for the pair, then choose their suits.<br><br><b>Setup</b>: favorable \\( = 13 \\binom{4}{3} \\times 12 \\binom{4}{2} \\), over \\( \\binom{52}{5} \\).<br><br><b>Solution</b>: \\( \\frac{13 \\cdot 4 \\cdot 12 \\cdot 6}{2{,}598{,}960} = \\frac{3744}{2{,}598{,}960} \\approx 0.00144 \\).<br><br><b>Answer</b>: about \\( 0.00144 \\), roughly 1 in 694.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\nranks = np.argsort(rng.random((M, 52)), axis=1)[:, :5] % 13\ncounts = (ranks[:, :, None] == np.arange(13)).sum(1)\nfull = (counts == 3).any(1) &amp; (counts == 2).any(1)\nprint(full.mean())  # ~0.00144</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "poker"
+      ]
+    },
+    {
+      "uid": "probabilities-24-007",
+      "front": "What is the probability a random 5-card poker hand contains exactly one pair (and nothing better)?",
+      "back": "<b>Intuition</b>: choose the pair's rank and its two suits, then three distinct other ranks each with a single suit.<br><br><b>Setup</b>: favorable \\( = 13 \\binom{4}{2} \\times \\binom{12}{3} \\times 4^3 \\), over \\( \\binom{52}{5} \\).<br><br><b>Solution</b>: \\( \\frac{13 \\cdot 6 \\cdot 220 \\cdot 64}{2{,}598{,}960} = \\frac{1098240}{2{,}598{,}960} \\approx 0.4226 \\).<br><br><b>Answer</b>: about \\( 0.4226 \\), the most common made hand.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 500_000\nranks = np.argsort(rng.random((M, 52)), axis=1)[:, :5] % 13\ncounts = (ranks[:, :, None] == np.arange(13)).sum(1)\none_pair = ((counts == 2).sum(1) == 1) &amp; (~(counts &gt;= 3).any(1))\nprint(one_pair.mean())  # ~0.4226</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "poker"
+      ]
+    },
+    {
+      "uid": "probabilities-24-008",
+      "front": "Four people randomly grab one of their four hats. What is the probability nobody gets their own hat (a derangement)?",
+      "back": "<b>Intuition</b>: subtract, via inclusion-exclusion, all the arrangements in which at least one person matches their own hat.<br><br><b>Setup</b>: count derangements \\( D_4 \\) out of \\( 4! \\) total arrangements.<br><br><b>Solution</b>: \\( D_4 = 9 \\), so \\( P = 9/24 = 3/8 = 0.375 \\). As \\( n \\) grows this approaches \\( 1/e \\approx 0.368 \\).<br><br><b>Answer</b>: \\( 3/8 = 0.375 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nperm = np.argsort(rng.random((2_000_000, 4)), axis=1)\nprint((~(perm == np.arange(4)).any(1)).mean())  # ~0.375</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "derangement"
+      ]
+    },
+    {
+      "uid": "probabilities-24-009",
+      "front": "Ten people sit randomly around a round table. What is the probability two specific people sit next to each other?",
+      "back": "<b>Intuition</b>: fix one person; the other lands in one of the 9 remaining seats, 2 of which are adjacent.<br><br><b>Setup</b>: on a circle each person has 2 neighbors out of the \\( n-1 \\) possible seats for the other.<br><br><b>Solution</b>: \\( P = \\frac{2}{n-1} = \\frac{2}{9} \\approx 0.222 \\).<br><br><b>Answer</b>: \\( 2/9 \\approx 0.222 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nseats = np.argsort(rng.random((2_000_000, 10)), axis=1)\npa = (seats == 0).argmax(1); pb = (seats == 1).argmax(1)\ndiff = np.abs(pa - pb)\nprint(((diff == 1) | (diff == 9)).mean())  # ~0.222</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "counting"
+      ]
+    },
+    {
+      "uid": "probabilities-24-010",
+      "front": "From 5 women and 5 men you pick a committee of 5 at random. What is the probability it has exactly 3 women?",
+      "back": "<b>Intuition</b>: choose 3 of the 5 women and 2 of the 5 men, over all 5-person committees; this is sampling without replacement.<br><br><b>Setup</b>: favorable \\( = \\binom{5}{3}\\binom{5}{2} \\), total \\( = \\binom{10}{5} \\).<br><br><b>Solution</b>: \\( \\frac{10 \\cdot 10}{252} = \\frac{100}{252} \\approx 0.397 \\).<br><br><b>Answer</b>: about \\( 0.397 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nw = rng.hypergeometric(5, 5, 5, 2_000_000)   # 5 women, 5 men, pick 5\nprint((w == 3).mean())  # ~0.397</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "hypergeometric"
+      ]
+    },
+    {
+      "uid": "probabilities-24-011",
+      "front": "A drawer has 10 black and 10 white socks. You pull two at random in the dark. What is the probability they match?",
+      "back": "<b>Intuition</b>: whatever the first sock's color, of the 19 remaining socks 9 match it.<br><br><b>Setup</b>: \\( P(\\text{match}) = P(\\text{second same color as first}) \\), or \\( \\frac{2\\binom{10}{2}}{\\binom{20}{2}} \\).<br><br><b>Solution</b>: \\( \\frac{9}{19} \\approx 0.474 \\).<br><br><b>Answer</b>: \\( 9/19 \\approx 0.474 \\).<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\nM = 2_000_000\nc1 = rng.integers(0, 20, M); c2 = rng.integers(0, 19, M); c2 = c2 + (c2 &gt;= c1)\nmatch = ((c1 &lt; 10) &amp; (c2 &lt; 10)) | ((c1 &gt;= 10) &amp; (c2 &gt;= 10))\nprint(match.mean())  # ~0.474</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "counting"
+      ]
+    },
+    {
+      "uid": "probabilities-24-012",
+      "front": "In bridge you are dealt 13 cards from 52. What is the probability your hand holds all four aces?",
+      "back": "<b>Intuition</b>: force the 4 aces into your hand, then fill the other 9 cards from the remaining 48.<br><br><b>Setup</b>: favorable \\( = \\binom{48}{9} \\), total \\( = \\binom{52}{13} \\).<br><br><b>Solution</b>: \\( \\frac{\\binom{48}{9}}{\\binom{52}{13}} \\approx 0.00264 \\).<br><br><b>Answer</b>: about \\( 0.00264 \\), roughly 1 in 378.<br><br><b>Simulation check</b>:<br><pre><code>import numpy as np\nrng = np.random.default_rng(0)\na = rng.hypergeometric(4, 48, 13, 2_000_000)   # aces among 13 cards\nprint((a == 4).mean())  # ~0.00264</code></pre>",
+      "tags": [
+        "ch24",
+        "puzzles",
+        "hypergeometric"
+      ]
+    }
+  ]
+}
