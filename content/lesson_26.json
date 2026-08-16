@@ -1,0 +1,91 @@
+{
+  "id": "26",
+  "title": "Lesson 26: Statistical Inference",
+  "lesson_title": "Statistical Inference",
+  "objectives": [
+    "Reason about estimators via bias, variance, and consistency",
+    "Construct and interpret confidence intervals and the bootstrap",
+    "Run and interpret hypothesis tests, p-values, and their errors",
+    "Apply t-tests, multiple-comparison corrections, and A/B testing"
+  ],
+  "cards": [
+    {
+      "uid": "probabilities-26-001",
+      "front": "How do you judge an estimator: bias, variance, and consistency?",
+      "back": "An estimator \\( \\hat{\\theta} \\) is a recipe that turns data into a guess for a parameter \\( \\theta \\). Judge it by:<ul><li><b>Bias</b> \\( = E[\\hat{\\theta}] - \\theta \\): does it hit the target <b>on average</b>? Zero bias = unbiased.</li><li><b>Variance</b> \\( = \\text{Var}(\\hat{\\theta}) \\): how much does it wobble from sample to sample?</li><li><b>Consistency</b>: does \\( \\hat{\\theta} \\to \\theta \\) as \\( n \\to \\infty \\)?</li></ul><b>They combine</b> as \\( \\text{MSE}(\\hat{\\theta}) = \\text{Bias}^2 + \\text{Variance} \\).<br><br><b>Intuition (darts)</b>: bias is aiming off-center; variance is a shaky hand. A slightly biased but low-variance estimator can beat an unbiased noisy one on MSE, which is exactly the bias-variance trade-off behind regularization.",
+      "tags": ["ch26", "estimators", "bias-variance"]
+    },
+    {
+      "uid": "probabilities-26-002",
+      "front": "What is maximum likelihood estimation as a procedure?",
+      "back": "Pick the parameter that makes the observed data <b>most probable</b>. The recipe:<ol><li>Write the likelihood \\( L(\\theta) = \\prod_i p(x_i \\mid \\theta) \\) (data assumed i.i.d.).</li><li>Take the <b>log</b> (sums are easier than products, and it is monotonic so the argmax is unchanged).</li><li>Differentiate, set to zero, and solve for \\( \\theta \\).</li></ol><b>Example (Bernoulli)</b>: with \\( k \\) successes in \\( n \\) trials the MLE is \\( \\hat{p} = k/n \\); 7 heads in 10 flips -> \\( \\hat{p} = 0.7 \\).<br><br><b>Other standard results</b>: Gaussian MLE gives \\( \\hat{\\mu} = \\bar{x} \\) and \\( \\hat{\\sigma}^2 = \\frac{1}{n}\\sum (x_i - \\bar{x})^2 \\) (note the \\( \\frac{1}{n} \\), which is biased low); exponential gives \\( \\hat{\\lambda} = 1/\\bar{x} \\). MLE is consistent and, for large \\( n \\), efficient.",
+      "tags": ["ch26", "mle", "estimation"]
+    },
+    {
+      "uid": "probabilities-26-003",
+      "front": "What is the standard error, and how does it differ from the standard deviation?",
+      "back": "<b>Standard deviation (SD)</b> measures the spread of the <b>data</b>. <b>Standard error (SE)</b> measures the spread of an <b>estimate</b> (a statistic) across hypothetical repeated samples.<br><br>For the sample mean, \\( \\text{SE} = \\dfrac{\\sigma}{\\sqrt{n}} \\) (estimated by \\( s/\\sqrt{n} \\)).<br><br><b>Key point</b>: SE shrinks like \\( 1/\\sqrt{n} \\), so to <b>halve</b> your uncertainty you need <b>4x</b> the data. SD does not shrink with more data (it is a property of the population).<br><br><b>Example</b>: \\( s = 10 \\), \\( n = 100 \\) -> SE \\( = 1 \\). Collecting more data does not make individuals less variable; it makes your <b>estimate of the mean</b> more precise. SE is the workhorse behind confidence intervals and test statistics.",
+      "tags": ["ch26", "standard-error", "sampling"]
+    },
+    {
+      "uid": "probabilities-26-004",
+      "front": "How do you build and interpret a confidence interval for a mean?",
+      "back": "\\( \\bar{x} \\pm z_{\\alpha/2}\\,\\dfrac{s}{\\sqrt{n}} \\) (use the \\( t \\)-distribution's critical value for small \\( n \\)). For 95%, \\( z = 1.96 \\).<br><br><b>Example</b>: \\( \\bar{x}=50 \\), \\( s=10 \\), \\( n=100 \\) -> SE \\( =1 \\), 95% CI \\( = [48.04,\\ 51.96] \\). (With the \\( t \\) critical value \\( 1.984 \\) for \\( df=99 \\) it is \\( [48.02, 51.98] \\), almost identical once \\( n \\) is large.)<br><br><b>Correct interpretation</b>: if you repeated the whole experiment many times, about 95% of the intervals so constructed would contain the true mean. It is <b>not</b> \"95% probability the true mean is in this particular interval\" (in the frequentist view the true mean is fixed, so it either is or is not). The interval's width is set by the SE, so it too shrinks like \\( 1/\\sqrt{n} \\).",
+      "tags": ["ch26", "confidence-interval", "mean"]
+    },
+    {
+      "uid": "probabilities-26-005",
+      "front": "How do you build a confidence interval for a proportion?",
+      "back": "For a sample proportion \\( \\hat{p} \\) from \\( n \\) trials, the (Wald) interval is<br>\\( \\hat{p} \\pm z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}} \\).<br><br><b>Example</b>: \\( \\hat{p}=0.6 \\), \\( n=100 \\) -> SE \\( = \\sqrt{0.6\\cdot 0.4/100} = 0.049 \\), 95% CI \\( = [0.504,\\ 0.696] \\).<br><br><b>Sample size planning</b>: to estimate a proportion within a margin \\( E \\) at 95%, \\( n \\approx \\left(\\dfrac{1.96}{E}\\right)^2 p(1-p) \\), worst case \\( p=0.5 \\). For \\( E = 1\\% \\) that is \\( n \\approx 9604 \\).<br><br><b>Caveats</b>: the Wald interval is poor for small \\( n \\) or \\( \\hat{p} \\) near 0 or 1 (it can exit \\( [0,1] \\)); use Wilson or Agresti-Coull there.",
+      "tags": ["ch26", "confidence-interval", "proportion"]
+    },
+    {
+      "uid": "probabilities-26-006",
+      "front": "What is the bootstrap, and when is it useful?",
+      "back": "The bootstrap estimates the sampling distribution of <b>any</b> statistic by <b>resampling the data with replacement</b>:<ol><li>Draw a resample of size \\( n \\) from your data, with replacement.</li><li>Compute the statistic on it.</li><li>Repeat thousands of times.</li></ol>The spread of those values estimates the statistic's standard error; the 2.5th-97.5th percentiles give a 95% CI.<br><br><b>Example</b>: for the mean of 200 samples, the bootstrap SE (\\( \\approx 0.68 \\)) matches the analytic \\( s/\\sqrt{n} \\) (\\( \\approx 0.68 \\)).<br><br><b>Why it is powerful</b>: it needs <b>no formula</b> for the statistic's distribution, so it works for medians, correlations, ratios, or anything where the math is hard or unknown. <b>Cost</b>: compute; and it cannot rescue a tiny or biased sample (it can only reuse the data you have).",
+      "tags": ["ch26", "bootstrap", "resampling"]
+    },
+    {
+      "uid": "probabilities-26-007",
+      "front": "What is the framework of a hypothesis test?",
+      "back": "<ol><li><b>Null hypothesis</b> \\( H_0 \\): the boring default (no effect, no difference). <b>Alternative</b> \\( H_1 \\): what you suspect.</li><li>Choose a <b>test statistic</b> whose distribution is known <b>if \\( H_0 \\) is true</b>.</li><li>Compute how extreme your observed statistic is under \\( H_0 \\) (the <b>p-value</b>).</li><li>If it is more extreme than a preset threshold \\( \\alpha \\) (say 0.05), <b>reject \\( H_0 \\)</b>; otherwise <b>fail to reject</b>.</li></ol><b>Logic</b>: assume the null, then ask \"would data this extreme be surprising?\" If yes, doubt the null. It is <b>proof by contradiction with probabilities</b>.<br><br><b>Crucial</b>: you never \"accept\" or \"prove\" \\( H_0 \\); you only fail to find evidence against it. And statistical significance is not the same as a large or important effect.",
+      "tags": ["ch26", "hypothesis-testing", "framework"]
+    },
+    {
+      "uid": "probabilities-26-008",
+      "front": "What does a p-value actually mean, and how is it misread?",
+      "back": "The p-value is \\( P(\\text{data at least this extreme} \\mid H_0 \\text{ true}) \\): if the null were true, how often would you see a result this surprising by chance?<br><br><b>It is NOT</b>:<ul><li>the probability that \\( H_0 \\) is true (that is \\( P(H_0 \\mid \\text{data}) \\), a Bayesian posterior, and not what the test gives);</li><li>the probability your result is due to chance;</li><li>a measure of effect size (a tiny, useless effect gets a small p-value with enough \\( n \\)).</li></ul><b>Example</b>: \\( p = 0.03 \\) means data this extreme would occur 3% of the time <b>if there were no real effect</b>. <b>Pitfalls</b>: p-hacking (testing until something is significant), and confusing \"not significant\" with \"no effect\" (may just be low power). Report effect sizes and CIs alongside p-values.",
+      "tags": ["ch26", "p-value", "interpretation"]
+    },
+    {
+      "uid": "probabilities-26-009",
+      "front": "What are Type I and Type II errors, and what is statistical power?",
+      "back": "<ul><li><b>Type I error</b> (false positive): reject \\( H_0 \\) when it is actually true. Its rate is \\( \\alpha \\) (the significance level you set).</li><li><b>Type II error</b> (false negative): fail to reject \\( H_0 \\) when \\( H_1 \\) is true. Its rate is \\( \\beta \\).</li><li><b>Power</b> \\( = 1 - \\beta \\): the probability of <b>detecting</b> a real effect.</li></ul><b>Levers on power</b>: larger sample size, larger true effect, lower noise, and a larger \\( \\alpha \\) (which trades off more Type I errors). Studies commonly target 80% power.<br><br><b>Intuition (smoke alarm)</b>: Type I is the alarm going off with no fire; Type II is staying silent during a real fire. Lowering \\( \\alpha \\) (fewer false alarms) raises \\( \\beta \\) unless you add data. An <b>underpowered</b> \"null result\" is uninformative, not evidence of no effect.",
+      "tags": ["ch26", "errors", "power"]
+    },
+    {
+      "uid": "probabilities-26-010",
+      "front": "When and how do you use a t-test?",
+      "back": "A t-test compares means when the population variance is <b>unknown</b> (estimated from the sample).<ul><li><b>One-sample</b>: is a mean different from a fixed value? \\( t = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} \\), with \\( n-1 \\) degrees of freedom.</li><li><b>Two-sample</b>: do two groups' means differ? (Welch's t-test does not assume equal variances and is the safe default.)</li><li><b>Paired</b>: for before/after on the same units, test the mean of the differences.</li></ul><b>Example (one-sample)</b>: 10 values with mean 5.05 vs \\( \\mu_0 = 5.0 \\) give \\( t = 0.73 \\), \\( p = 0.49 \\): fail to reject. Two groups with means 5.02 and 5.62 give \\( t = -4.93 \\), \\( p = 0.001 \\): reject.<br><br><b>Assumptions</b>: roughly normal data (or large \\( n \\) via the CLT) and independent observations. The \\( t \\)-distribution's heavier tails account for estimating \\( \\sigma \\).",
+      "tags": ["ch26", "t-test", "hypothesis-testing"]
+    },
+    {
+      "uid": "probabilities-26-011",
+      "front": "What is the difference between a z-test and a t-test?",
+      "back": "Both compare means; the question is whether you <b>know</b> the population standard deviation.<ul><li><b>z-test</b>: use when \\( \\sigma \\) is <b>known</b> (rare), or \\( n \\) is large enough that \\( s \\) is essentially \\( \\sigma \\). Uses the normal distribution; \\( z_{.975} = 1.96 \\).</li><li><b>t-test</b>: use when \\( \\sigma \\) is <b>unknown</b> and estimated by \\( s \\) (the usual case). Uses the \\( t \\)-distribution with \\( n-1 \\) df, whose <b>heavier tails</b> add a safety margin for the extra uncertainty in \\( s \\).</li></ul><b>Convergence</b>: as \\( n \\) grows the \\( t \\)-distribution approaches the normal (at \\( df=99 \\) the critical value is \\( 1.984 \\) vs \\( 1.96 \\)), so the two tests nearly coincide for large samples.<br><br><b>Rule of thumb</b>: in practice you almost always use the t-test, because you almost never know \\( \\sigma \\).",
+      "tags": ["ch26", "z-test", "t-test"]
+    },
+    {
+      "uid": "probabilities-26-012",
+      "front": "What is the multiple comparisons problem, and how do you correct for it?",
+      "back": "Each test at \\( \\alpha = 0.05 \\) has a 5% false-positive rate. Run <b>many</b> tests and false positives pile up: with 20 independent tests, \\( P(\\text{at least one false positive}) = 1 - 0.95^{20} \\approx 0.64 \\). Test enough things and something looks \"significant\" by pure chance.<br><br><b>Corrections</b>:<ul><li><b>Bonferroni</b>: use \\( \\alpha / m \\) for \\( m \\) tests (e.g. \\( 0.05/20 = 0.0025 \\)). Simple, controls the family-wise error rate, but conservative (low power).</li><li><b>Benjamini-Hochberg (FDR)</b>: controls the <b>expected fraction of false discoveries</b>; far more powerful when you run many tests (genomics, feature screening).</li></ul><b>Real-world cost</b>: this is why exploratory \"try every subgroup\" analyses and unregistered A/B dashboards produce phantom effects. Decide your tests in advance and correct.",
+      "tags": ["ch26", "multiple-comparisons", "bonferroni", "fdr"]
+    },
+    {
+      "uid": "probabilities-26-013",
+      "front": "How is an A/B test designed and analyzed?",
+      "back": "An A/B test is a randomized experiment comparing a control (A) and a variant (B).<ol><li><b>Pick one metric</b> and a minimum effect worth detecting.</li><li><b>Power analysis up front</b>: compute the sample size needed for, say, 80% power at that effect and \\( \\alpha = 0.05 \\). Undersized tests waste traffic.</li><li><b>Randomize</b> users to A or B (randomization is what licenses a causal claim).</li><li><b>Run to the planned \\( n \\)</b>, then test the difference (two-sample / two-proportion test) and report the effect size with a CI, not just a p-value.</li></ol><b>Pitfalls</b>: <b>peeking</b> and stopping as soon as \\( p &lt; 0.05 \\) inflates false positives (use sequential/Bayesian methods if you must peek); testing many metrics needs multiple-comparison control; watch for novelty effects, sample-ratio mismatch, and network interference between users.<br><br><b>Essence</b>: it turns \"which is better?\" into a hypothesis test whose randomization supports causation.",
+      "tags": ["ch26", "ab-testing", "experiment-design"]
+    }
+  ]
+}
